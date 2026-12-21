@@ -6,12 +6,12 @@
     <description>Verified deals on APIs, hosting, databases, and AI tools. Free credits, lifetime discounts, and limited offers curated weekly. Some links are affiliate links (disclosed at https://devcheap.click/disclosure/).</description>
     <copyright>DevCheap. Some links are affiliate links.</copyright>
     <language>en-us</language>
-    <lastBuildDate>Wed, 25 Nov 2026 17:50:45 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 10:15:30 GMT</lastBuildDate>
     <atom:link href="https://devcheap.click/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>AI21 Studio — $10 Free Credits (3 Months)</title>
+      <title>AI21 Studio — $10 Free Credits (7-Day Trial)</title>
       <link>https://devcheap.click/deals/ai21/</link>
-      <description>$10 free Jamba API credits for 3 months — test 256K-context models at no cost Jamba family LLM API (Jamba Large 398B, Jamba Mini 52B, Jamba 3B) all with 256K context window. $10 free credits valid for 3 months. No permanent free tier — credit card required after trial.</description>
+      <description>$10 of Jamba credits for a week, no card needed — enough to test a 256K-context model against your own prompts. AI21 Studio gives new accounts $10 in credits for 7 days with no credit card required. The Jamba family is covered: Jamba Large 398B, Jamba Mini 52B and Jamba 3B, all with a 256K context window. After the week ends, usage bills at list price — $0.20 per 1M input and $0.40 per 1M output on Jamba Mini, $2 and $8 on Jamba Large.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">ai21</guid>
       <category>AI & LLM</category>
@@ -137,9 +137,9 @@
       <category>Storage & Cloud</category>
     </item>
     <item>
-      <title>Baseten — $30 Free GPU Credits (One-Time)</title>
+      <title>Baseten — $30 Free GPU Credits (One-Time) — Retired</title>
       <link>https://devcheap.click/deals/baseten/</link>
-      <description>$30 free GPU credits for model deployment — test custom LLM inference on A100s/H100s GPU model deployment platform. $30 one-time free credits for deploying custom models or using the Model Library. Pay-per-minute GPU billing (T4: $0.63/hr, A100: $4.00/hr, H100: $6.50/hr). Credit card required after credits are exhausted.</description>
+      <description>Retired: Baseten no longer publishes the $30 signup credit; pricing is per-token and per-GPU-second from prepaid credits. Baseten&apos;s pricing page no longer states a $30 signup credit. It lists per-token and per-GPU-second rates drawn from prepaid credits instead, so the offer this entry described is unpublished and there is nothing a reader can go claim.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">baseten</guid>
       <category>AI & LLM</category>
@@ -203,7 +203,7 @@
     <item>
       <title>Cerebras Inference — $5 Free Credit (Expires in 30 Days)</title>
       <link>https://devcheap.click/deals/cerebras/</link>
-      <description>$5 is enough to benchmark the fastest public inference properly before committing — but the free tier needs a card, so read the terms first One-time $5 promotional credit on a new account, granted after adding a valid payment method, expiring 30 days after activation. Paid usage starts at $10 top-ups, which also raise rate limits above the free tier. Inference runs on Wafer-Scale Engine hardware at speeds no other public API currently matches.</description>
+      <description>$5 of Wafer-Scale inference is enough to benchmark the fastest public API before committing, but the card gate and 30-day expiry make it a trial. Cerebras hands out a one-time $5 promotional credit once you add a payment method, and the credit expires 30 days after activation. Its rate-limit docs confirm the free trial tier applies only while that credit lasts: 1 RPM for most models and 1M tokens per day. After it lapses, you buy PayGo credits. $5 on Wafer-Scale inference is enough for a benchmark, but expect the card gate first.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cerebras</guid>
       <category>AI & LLM</category>
@@ -475,7 +475,7 @@
     <item>
       <title>Fireworks — $1 Free Credits</title>
       <link>https://devcheap.click/deals/fireworks/</link>
-      <description>$1 free inference credits — test fast open model API at near-zero cost Fast LLM inference API with $1 free credits on signup. Access to various open-source models including Llama, Mistral, and Qwen. Optimized for low-latency inference.</description>
+      <description>A $1 starter credit (unconfirmed on the current pricing page) covers a few minutes of testing; the real value is the card-free rate limit. Fireworks runs serverless inference on open models with per-token billing drawn from prepaid credits. New accounts have historically started with a $1 credit and a 10-requests-per-minute ceiling; the current pricing page does not restate that figure, and a card lifts the ceiling to 600 RPM. $1 buys a few minutes of a frontier model at list price.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">fireworks</guid>
       <category>AI & LLM</category>
@@ -625,17 +625,17 @@
       <category>APIs & Email</category>
     </item>
     <item>
-      <title>HuggingFace Inference Providers — $0.10/Month Free Credits</title>
+      <title>HuggingFace Inference Providers — Free Inference Credits — Withdrawn</title>
       <link>https://devcheap.click/deals/huggingface-providers/</link>
-      <description>$0.10/mo free inference credits — token-level pricing on thousands of open models from HuggingFace HuggingFace&apos;s official inference API with $0.10/month in free credits. Access to thousands of open-source models via serverless inference (limited to models under 10GB; some popular larger models also supported).</description>
+      <description>Retired: free accounts get no inference credits, and the $2/month allowance needs a $9/month PRO plan. Hugging Face&apos;s Inference Providers now include monthly credits only for PRO accounts ($2.00) and Team or Enterprise organizations ($2.00 per seat). Free accounts get none and must buy credits before the API works. The $0.10/month allowance this entry carried has been withdrawn, and paying $9/month for $2 of credits is a subscription perk rather than a deal.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">huggingface-providers</guid>
       <category>AI & LLM</category>
     </item>
     <item>
-      <title>Hyperbolic — $1 Free Credit</title>
+      <title>Hyperbolic — $1 Free Credit — Retired</title>
       <link>https://devcheap.click/deals/hyperbolic/</link>
-      <description>$1 free inference credit — test DeepSeek and Llama models at near-zero cost, no CC needed LLM inference API with $1 free credit on signup. Access to DeepSeek V3, Llama 3.3 70B, DeepSeek-R1, and Qwen models. No credit card needed.</description>
+      <description>Retired: Hyperbolic sells credits at a $5 minimum and documents no signup credit. Hyperbolic bills inference per token against a prepaid balance. Its account docs state that you purchase compute credits yourself at a $5 minimum and that inference requires a balance of at least $5 — there is no signup credit. The old pricing URL now 404s as well.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">hyperbolic</guid>
       <category>AI & LLM</category>
@@ -867,7 +867,7 @@
     <item>
       <title>Novita — $0.50 Free Credits (1 Year)</title>
       <link>https://devcheap.click/deals/novita/</link>
-      <description>$0.50 free inference credits valid for 1 year — minimal but enough for a quick API test LLM inference API with $0.50 free credits valid for 1 year. Access to various open-source models. Minimal but usable for a quick API test.</description>
+      <description>Trial credits cover a few test calls on open models; the pricing page does not publish a fixed signup amount. Novita AI sells usage-based LLM inference and says accounts with eligible trial credits can use them against the listed per-token rates. The pricing page does not state a signup amount, so treat the credit as variable and small — DeepSeek V4.1 Flash runs $0.30 per 1M input tokens and $1.20 per 1M output, which puts a sub-dollar credit in the range of a few test calls.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">novita</guid>
       <category>AI & LLM</category>
@@ -1257,9 +1257,9 @@
       <category>Customer Support</category>
     </item>
     <item>
-      <title>VocalBridge — 1 Month Free Developer Plan ($49 Value)</title>
+      <title>VocalBridge — 1 Month Free Developer Plan ($49 Value) — Retired</title>
       <link>https://devcheap.click/deals/vocalbridge/</link>
-      <description>1 month free VocalBridge Developer plan ($49 value) — 1,000 voice minutes, 5 agents, use code VBHACKMONTH Voice AI platform for building voice agents with 1,000 voice minutes, 5 agents, and 10 calls/day. 1-month free trial of the Developer plan ($49/mo) using code VBHACKMONTH from the DeepLearning.AI Voice AI Hackathon. Credit card required.</description>
+      <description>Retired: the $49 Developer plan and the VBHACKMONTH code are gone; Developer is $19/month now. VocalBridge&apos;s pricing page now lists Free (50 voice minutes a year), Starter at $9/month, Developer at $19/month and Pro at $99/month. There is no $49 Developer plan, and the VBHACKMONTH code from the DeepLearning.AI voice hackathon does not map to a current tier.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">vocalbridge</guid>
       <category>AI & LLM</category>
@@ -1673,49 +1673,49 @@
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>StepFun — StepAudio 3 Series Free (Limited Time)</title>
+      <title>StepFun — StepAudio 3 Series Free (Limited Time) — Retired</title>
       <link>https://devcheap.click/deals/stepfun/</link>
-      <description>StepAudio 3 speech models free on StepFun API — latest speech AI at no cost StepFun offers the StepAudio 3 series speech models free on the StepFun API for a limited time, covering speech-to-speech and text-to-speech use cases with no credit card required.</description>
+      <description>Retired: the StepAudio 3 free window closed November 23, 2026, and the API bills at standard rates now. StepFun&apos;s StepAudio 3 speech models were free on the StepFun API for a limited window that closed on November 23, 2026. The platform is still running and now bills speech and LLM usage at standard rates, so there is no free offer left to claim.</description>
       <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">stepfun</guid>
       <category>AI & LLM</category>
     </item>
     <item>
-      <title>IteraCompute — Up to 30M Free Tokens/Month via Auto Model</title>
+      <title>IteraCompute — Up to 30M Free Tokens/Month via Auto Model — Retired</title>
       <link>https://devcheap.click/deals/iteracompute/</link>
-      <description>Up to 30M free tokens/month via Auto routing — open models, 128K context, no card IteraCompute offers up to 30M free tokens per month via the Auto model ID, routing across open models including Qwen3.8-27B and DeepSeek V4.1, with 128K context and no credit card required.</description>
+      <description>Retired: the 30M-tokens-a-month Auto-model promotion closed November 24, 2026. The IteraCompute Auto-model promotion gave up to 30M free tokens a month across open models with no card. That window closed on November 24, 2026.</description>
       <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">iteracompute</guid>
       <category>AI & LLM</category>
     </item>
     <item>
-      <title>Meta Muse Ember Hackathon — $10 Meta Model API Credits + $5K Prize Pool</title>
+      <title>Meta Muse Ember Hackathon — $10 Meta Model API Credits + $5K Prize Pool — Retired</title>
       <link>https://devcheap.click/deals/meta-muse-ember-hackathon-credits/</link>
-      <description>$10 Meta API credit + $5K prize pool for Muse Ember hackathon builders Meta&apos;s solo hackathon with Cerebral Valley gives selected participants $10 in Meta Model API credits to build on Muse Ember, plus a share of $5,000 in prizes, with an application deadline of Nov 25, 2026.</description>
+      <description>Retired: the Muse Ember hackathon closed applications on November 25, 2026. $10 in Meta Model API credits plus a share of a $5,000 prize pool were tied to the Muse Ember solo hackathon with Cerebral Valley. Applications closed on November 25, 2026.</description>
       <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">meta-muse-ember-hackathon-credits</guid>
       <category>AI & LLM</category>
     </item>
     <item>
-      <title>Devin SWE-2 Free Use — Free SWE-2 Model Use on Paid Plans</title>
+      <title>Devin SWE-2 Free Use — Free SWE-2 Model Use on Paid Plans — Retired</title>
       <link>https://devcheap.click/deals/devin-swe-2-free-use/</link>
-      <description>Free SWE-2 access in Devin Desktop/CLI on Pro $20/mo plans through Nov 30 Devin offers free use of the SWE-2 model in Devin Desktop and Devin CLI on paid self-serve plans (Pro $20/month and up) through Nov 30, 2026.</description>
+      <description>Retired: free SWE-2 use on paid plans ended November 30, 2026. Free SWE-2 model use in Devin Desktop and Devin CLI ran on paid self-serve plans through November 30, 2026. Devin still sells Free, Pro at $20/month, Max at $200/month and Teams at $80/month, but the free SWE-2 window has closed.</description>
       <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">devin-swe-2-free-use</guid>
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>Napster Ignite Hackathon — $250 Napster API Credits for Hackathon Entrants</title>
+      <title>Napster Ignite Hackathon — $250 Napster API Credits for Hackathon Entrants — Retired</title>
       <link>https://devcheap.click/deals/napster-ignite-hackathon-api-credits/</link>
-      <description>$250 Napster API credits for hackathon completion Hackathon entrants who complete a submission receive $250 in Napster API credits, supporting AI music/content use cases.</description>
+      <description>Retired: the Napster Ignite hackathon closed on November 30, 2026. The $250 Napster API credit went to entrants who completed a Napster Ignite hackathon submission. That hackathon closed on November 30, 2026.</description>
       <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">napster-ignite-hackathon-api-credits</guid>
       <category>AI & LLM</category>
     </item>
     <item>
-      <title>PolyAI Dialog-RSN-1 — $100 Free Dialog-RSN-1 API Credit (Was $20)</title>
+      <title>PolyAI Dialog-RSN-1 — $100 Free Dialog-RSN-1 API Credit (Was $20) — Retired</title>
       <link>https://devcheap.click/deals/polyai-dialog-rsn-1-signup-credit/</link>
-      <description>$100 PolyAI Dialog-RSN-1 voice API credit before Dec 1 — raised from $20 PolyAI offers new accounts a $100 credit for the Dialog-RSN-1 voice model API before Dec 1 (raised from $20), with two concurrent calls until a card is added and free voice output until Dec 1.</description>
+      <description>Retired: the $100 Dialog-RSN-1 signup credit expired December 1, 2026. PolyAI raised the new-account credit for its Dialog-RSN-1 voice model from $20 to $100, but only until December 1, 2026. The deadline has passed and the API now bills at standard rates.</description>
       <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">polyai-dialog-rsn-1-signup-credit</guid>
       <category>AI & LLM</category>
@@ -1793,9 +1793,9 @@
       <category>Hosting & Cloud</category>
     </item>
     <item>
-      <title>Langfuse Research Fast Grant — US $200 Monthly Credit Towards Langfuse Cloud</title>
+      <title>Langfuse Research Fast Grant — US$2,000 Cloud Credits (12 Months)</title>
       <link>https://devcheap.click/deals/langfuse-research-fast-grant/</link>
-      <description>$200/mo Langfuse Cloud credit for research and education The research fast-grant page this entry originally cited no longer resolves, and Langfuse publishes no grant terms anywhere on the live site. The self-hostable open source product and the cloud free tier both still exist at the pricing page below — treat the grant as unconfirmed until Langfuse documents it again.</description>
+      <description>$2,000 in Langfuse Cloud credits for academic and research work, redeemable over 12 months. Langfuse gives researchers, academics, students and teachers US$2,000 in Langfuse Cloud credits valid for 12 months, plus an enterprise licence for larger self-hosted academic projects. Redeeming the coupon needs an active billing account, which means paying the first invoice of a paid plan (Core is $29/month); that invoice is not covered by the credits and is not refunded.</description>
       <pubDate>Mon, 22 Nov 2027 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">langfuse-research-fast-grant</guid>
       <category>Monitoring</category>
@@ -2003,7 +2003,7 @@
     <item>
       <title>Hugging Face Free Tier — Free Inference Credits + Spaces</title>
       <link>https://devcheap.click/deals/huggingface-free/</link>
-      <description>Free model hosting, inference credits, and demo Spaces for prototypes The free Hugging Face account includes monthly inference credits, free CPU Spaces for demos, unlimited public model and dataset hosting, and access to community inference endpoints. Paid dedicated endpoints start around $0.033/hour.</description>
+      <description>Free model and dataset hosting plus CPU Spaces and ZeroGPU quota for prototypes; inference credits are a PRO perk, not a free-account one. A free Hugging Face account includes free CPU Spaces for demos, unlimited public model and dataset hosting, ZeroGPU quota on Spaces, and pay-as-you-go access to Inference Providers if you buy credits. Monthly inference credits are not part of the free account — those come with PRO ($2/month) or Team and Enterprise ($2 per seat). Dedicated Inference Endpoints start around $0.033/hour.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">huggingface-free</guid>
       <category>GPU Compute</category>

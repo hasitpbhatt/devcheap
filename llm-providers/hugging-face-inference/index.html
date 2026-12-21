@@ -9,16 +9,16 @@
   <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme:dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
   <title>Hugging Face Inference — LLM Provider Detail | DevCheap</title>
-  <meta name="description" content="Hugging Face Inference — Ease 100, free tier: $0.10/mo routing + serverless, RPM: 300/hr, context: 128K. Gates: none.">
+  <meta name="description" content="Hugging Face Inference — Ease 60, free tier: $2/mo with PRO ($9/mo), RPM: 300/hr, context: 128K. Gates: card.">
   <meta property="og:title" content="Hugging Face Inference — LLM Provider Detail">
-  <meta property="og:description" content="Ease 100/100. $0.10/mo routing + serverless. 300/hr RPM. Context: 128K. Gates: none.">
+  <meta property="og:description" content="Ease 60/100. $2/mo with PRO ($9/mo). 300/hr RPM. Context: 128K. Gates: card.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://devcheap.click/llm-providers/hugging-face-inference/">
   <meta property="og:site_name" content="DevCheap">
   <meta property="og:image" content="https://devcheap.click/images/og-llm-providers.svg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hugging Face Inference">
-  <meta name="twitter:description" content="Ease 100/100. $0.10/mo routing + serverless. Gates: none.">
+  <meta name="twitter:description" content="Ease 60/100. $2/mo with PRO ($9/mo). Gates: card.">
   <meta name="twitter:image" content="https://devcheap.click/images/og-llm-providers.svg">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -90,12 +90,12 @@
       <div class="lpd-hero">
         <span class="lpd-type">LLM-Gateway</span>
         <h1>Hugging Face Inference</h1>
-        <p>Ease score 100/100 — how fast you get a working API key. $0.10/mo routing + serverless. 300/hr RPM. Context: 128K. Gates: none.</p>
+        <p>Ease score 60/100 — how fast you get a working API key. $2/mo with PRO ($9/mo). 300/hr RPM. Context: 128K. Gates: card.</p>
         <div class="lpd-stats">
-          <span class="lpd-stat"><strong>100</strong>Ease score</span>
+          <span class="lpd-stat"><strong>60</strong>Ease score</span>
           <span class="lpd-stat"><strong>300/hr</strong>RPM</span>
           <span class="lpd-stat"><strong>128K</strong>Context</span>
-          <span class="lpd-stat"><strong>active</strong>Status</span>
+          <span class="lpd-stat"><strong>gated</strong>Status</span>
         </div>
         <div class="lpd-gates">
           {{#each PROVIDER_GATES}}
@@ -108,12 +108,12 @@
         <div>
           <div class="lpd-card">
             <h2>Free tier details</h2>
-            <p>$0.10/mo routing + serverless at 300/hr requests/min. Context window: 128K. {{#if (gt PROVIDER_EASE 90)}}Zero-friction signup — email only, no card, no phone, no KYC.{{else if (gt PROVIDER_EASE 70)}}Low friction — minor gate (oauth or similar).{{else}}Higher friction — card, phone, or KYC required.{{/if}}</p>
+            <p>$2/mo with PRO ($9/mo) at 300/hr requests/min. Context window: 128K. {{#if (gt PROVIDER_EASE 90)}}Zero-friction signup — email only, no card, no phone, no KYC.{{else if (gt PROVIDER_EASE 70)}}Low friction — minor gate (oauth or similar).{{else}}Higher friction — card, phone, or KYC required.{{/if}}</p>
           </div>
 
           <div class="lpd-card" style="margin-top:24px;">
             <h2>Where it fits</h2>
-            <p>Category: LLM. Type: LLM-Gateway. Status: active ({{#if (eq PROVIDER_STATUS 'active')}}currently available{{else if (eq PROVIDER_STATUS 'beta')}}beta — may change{{else if (eq PROVIDER_STATUS 'warning')}}caveats apply{{else if (eq PROVIDER_STATUS 'retired')}}no longer recommended{{else}}active{{/if}}). Gates: none.</p>
+            <p>Category: LLM. Type: LLM-Gateway. Status: gated ({{#if (eq PROVIDER_STATUS 'active')}}currently available{{else if (eq PROVIDER_STATUS 'beta')}}beta — may change{{else if (eq PROVIDER_STATUS 'warning')}}caveats apply{{else if (eq PROVIDER_STATUS 'retired')}}no longer recommended{{else}}active{{/if}}). Gates: card.</p>
           </div>
         </div>
 
@@ -122,7 +122,7 @@
             <h2>Quick links</h2>
             <div class="lpd-actions">
               <a class="lpd-btn lpd-btn-primary" href="https://huggingface.co" target="_blank" rel="noopener noreferrer" data-llm="hugging-face-inference">Get API key →</a>
-              <a class="lpd-btn lpd-btn-ghost" href="/deals/huggingface-providers/">View DevCheap deal page →</a>
+              <a class="lpd-btn lpd-btn-ghost" href="/deals/huggingface-free/">View DevCheap deal page →</a>
             </div>
           </div>
 
@@ -131,11 +131,11 @@
             <div class="lpd-meta">
               <div class="lpd-meta-item">
                 <span class="lpd-meta-label">Ease score</span>
-                <span class="lpd-meta-value">100/100</span>
+                <span class="lpd-meta-value">60/100</span>
               </div>
               <div class="lpd-meta-item">
                 <span class="lpd-meta-label">Free tier</span>
-                <span class="lpd-meta-value">$0.10/mo routing + serverless</span>
+                <span class="lpd-meta-value">$2/mo with PRO ($9/mo)</span>
               </div>
               <div class="lpd-meta-item">
                 <span class="lpd-meta-label">RPM</span>
@@ -147,11 +147,11 @@
               </div>
               <div class="lpd-meta-item">
                 <span class="lpd-meta-label">Gates</span>
-                <span class="lpd-meta-value">none</span>
+                <span class="lpd-meta-value">card</span>
               </div>
               <div class="lpd-meta-item">
                 <span class="lpd-meta-label">Status</span>
-                <span class="lpd-meta-value">active</span>
+                <span class="lpd-meta-value">gated</span>
               </div>
             </div>
           </div>

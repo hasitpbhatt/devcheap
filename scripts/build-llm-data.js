@@ -14,11 +14,11 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const RAW = [
   // Tier 0 — Zero Friction (Ease 100)
   { name: "BlockRun", domain: "blockrun.ai", isLLM: true, type: "LLM-Gateway", gates: "", ease: 100, freeTier: "8 models unlimited, no throttle", rpm: "∞", rpd: "∞", context: "131K–256K", expiry: "Never", status: "active", dealId: null },
-  { name: "Cerebras", domain: "inference.cerebras.ai", isLLM: true, type: "LLM", gates: "", ease: 100, freeTier: "quota ~1M tokens/day (≈$15/mo)", rpm: "5–30", rpd: "—", context: "8K (free)", expiry: "Daily refresh", status: "active", dealId: "cerebras" },
+  { name: "Cerebras", domain: "inference.cerebras.ai", isLLM: true, type: "LLM", gates: "card", ease: 60, freeTier: "$5 promo credit (card, 30 days)", rpm: "1–5 (free trial)", rpd: "—", context: "8K (free)", expiry: "30 days after activation", status: "trial", dealId: "cerebras" },
   { name: "Glhf.chat", domain: "glhf.chat", isLLM: true, type: "LLM-Gateway", gates: "", ease: 100, freeTier: "2 models unlimited", rpm: "∞", rpd: "∞", context: "131K", expiry: "Never", status: "warning", dealId: null },
   { name: "Google AI Studio", domain: "aistudio.google.com", isLLM: true, type: "LLM", gates: "oauth,phone", ease: 80, freeTier: "quota 15 RPM / 1.5K RPD (≈$20+/mo)", rpm: "5–30", rpd: "25–1,500", context: "1M–2M", expiry: "Permanent", status: "active", dealId: "google-ai-studio" },
   { name: "Groq", domain: "console.groq.com", isLLM: true, type: "LLM", gates: "", ease: 100, freeTier: "quota 30 RPM / 14.4K RPD (≈$15–50/mo)", rpm: "30–60", rpd: "250–14,400", context: "128K–131K", expiry: "Permanent", status: "active", dealId: "groq" },
-  { name: "Hugging Face Inference", domain: "huggingface.co", isLLM: true, type: "LLM-Gateway", gates: "", ease: 100, freeTier: "$0.10/mo routing + serverless", rpm: "300/hr", rpd: "—", context: "128K", expiry: "Monthly reset", status: "active", dealId: "huggingface-providers" },
+  { name: "Hugging Face Inference", domain: "huggingface.co", isLLM: true, type: "LLM-Gateway", gates: "card", ease: 60, freeTier: "$2/mo with PRO ($9/mo)", rpm: "300/hr", rpd: "—", context: "128K", expiry: "Monthly reset", status: "gated", dealId: "huggingface-free" },
   { name: "Lepton AI", domain: "lepton.ai", isLLM: true, type: "LLM", gates: "", ease: 100, freeTier: "free tier available", rpm: "—", rpd: "—", context: "128K", expiry: "—", status: "active", dealId: null },
   { name: "OpenRouter", domain: "openrouter.ai", isLLM: true, type: "LLM-Gateway", gates: "", ease: 100, freeTier: "25+ :free models, 50 RPD → 1K RPD after $10", rpm: "20", rpd: "50 (1K w/ $10)", context: "128K–262K", expiry: "Permanent", status: "active", dealId: "openrouter" },
   { name: "Pollinations AI", domain: "pollinations.ai", isLLM: true, type: "LLM-Gateway", gates: "", ease: 100, freeTier: "unlimited, no auth", rpm: "—", rpd: "fair use", context: "128K", expiry: "Never", status: "active", dealId: null },
@@ -73,7 +73,7 @@ const RAW = [
   { name: "You.com", domain: "you.com", isLLM: true, type: "LLM", gates: "cloudflare", ease: 85, freeTier: "free tier", rpm: "—", rpd: "—", context: "128K", expiry: "—", status: "active", dealId: null },
   { name: "Baidu Qianfan", domain: "qianfan.cloud.baidu.com", isLLM: true, type: "LLM", gates: "phone", ease: 80, freeTier: "ERNIE Speed/Lite uncapped (real-name)", rpm: "—", rpd: "—", context: "128K", expiry: "—", status: "gated", dealId: null },
   { name: "Fireworks AI", domain: "fireworks.ai", isLLM: true, type: "LLM", gates: "cloudflare,oauth", ease: 80, freeTier: "$1 starter + startup $5K–100K", rpm: "10 (no card) → 600 (card)", rpd: "—", context: "128K", expiry: "Until exhausted", status: "active", dealId: "fireworks" },
-  { name: "Hyperbolic", domain: "hyperbolic.xyz", isLLM: true, type: "LLM", gates: "captcha,oauth", ease: 80, freeTier: "free tier", rpm: "—", rpd: "—", context: "128K", expiry: "—", status: "active", dealId: "hyperbolic" },
+  { name: "Hyperbolic", domain: "hyperbolic.xyz", isLLM: true, type: "LLM", gates: "card", ease: 50, freeTier: "No free tier — credits from $5", rpm: "—", rpd: "—", context: "128K", expiry: "Credits never expire", status: "gated", signupUrl: "https://www.hyperbolic.ai", dealId: "hyperbolic" },
   { name: "OctoAI", domain: "octo.ai", isLLM: true, type: "LLM", gates: "phone", ease: 80, freeTier: "free tier", rpm: "—", rpd: "—", context: "128K", expiry: "—", status: "active", dealId: null },
   { name: "Replicate", domain: "replicate.com", isLLM: true, type: "LLM", gates: "cloudflare,oauth", ease: 80, freeTier: "limited free runs + $10 referral", rpm: "1/sec → 6/min (no billing)", rpd: "—", context: "128K", expiry: "12 months", status: "active", dealId: null },
   { name: "Together AI", domain: "together.ai", isLLM: true, type: "LLM", gates: "cloudflare,oauth", ease: 80, freeTier: "-Free suffix models free + $1 trial", rpm: "—", rpd: "free-tier models", context: "128K", expiry: "3 months", status: "trial", dealId: "together-ai" },
@@ -228,7 +228,7 @@ const providers = RAW.map((r) => {
     context: r.context,
     expiry: r.expiry,
     status: r.status,
-    signupUrl: `https://${r.domain}`,
+    signupUrl: r.signupUrl || `https://${r.domain}`,
     dealId: r.dealId || null,
   };
 });

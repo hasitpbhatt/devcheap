@@ -25,15 +25,15 @@
     "isLLM": true,
     "type": "LLM",
     "gates": [
-      "none"
+      "card"
     ],
-    "ease": 100,
-    "freeTier": "quota ~1M tokens/day (≈$15/mo)",
-    "rpm": "5–30",
+    "ease": 60,
+    "freeTier": "$5 promo credit (card, 30 days)",
+    "rpm": "1–5 (free trial)",
     "rpd": "—",
     "context": "8K (free)",
-    "expiry": "Daily refresh",
-    "status": "active",
+    "expiry": "30 days after activation",
+    "status": "trial",
     "signupUrl": "https://inference.cerebras.ai",
     "dealId": "cerebras"
   },
@@ -102,17 +102,17 @@
     "isLLM": true,
     "type": "LLM-Gateway",
     "gates": [
-      "none"
+      "card"
     ],
-    "ease": 100,
-    "freeTier": "$0.10/mo routing + serverless",
+    "ease": 60,
+    "freeTier": "$2/mo with PRO ($9/mo)",
     "rpm": "300/hr",
     "rpd": "—",
     "context": "128K",
     "expiry": "Monthly reset",
-    "status": "active",
+    "status": "gated",
     "signupUrl": "https://huggingface.co",
-    "dealId": "huggingface-providers"
+    "dealId": "huggingface-free"
   },
   {
     "id": "lepton-ai",
@@ -1034,17 +1034,16 @@
     "isLLM": true,
     "type": "LLM",
     "gates": [
-      "captcha",
-      "oauth"
+      "card"
     ],
-    "ease": 80,
-    "freeTier": "free tier",
+    "ease": 50,
+    "freeTier": "No free tier — credits from $5",
     "rpm": "—",
     "rpd": "—",
     "context": "128K",
-    "expiry": "—",
-    "status": "active",
-    "signupUrl": "https://hyperbolic.xyz",
+    "expiry": "Credits never expire",
+    "status": "gated",
+    "signupUrl": "https://www.hyperbolic.ai",
     "dealId": "hyperbolic"
   },
   {

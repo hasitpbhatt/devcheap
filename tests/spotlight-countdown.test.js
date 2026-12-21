@@ -103,8 +103,9 @@ describe('updateExpiryCountdowns', () => {
   });
 
   it('renders "~Nmo" for dates beyond 30 days out', () => {
-    const future = new Date();
-    future.setMonth(future.getMonth() + 3);
+    // 95 days out, not "setMonth(+3)": calendar months can be exactly 90 days,
+    // and a few milliseconds of elapsed time would floor that to ~2mo.
+    const future = new Date(Date.now() + 95 * 86400000);
     const span = makeCard(future.toISOString());
     window.updateExpiryCountdowns();
     expect(span.textContent).toMatch(/Expires in ~3mo/);

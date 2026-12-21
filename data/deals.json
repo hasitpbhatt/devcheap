@@ -46,20 +46,20 @@
     "name": "AI21 Studio",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "$10 Free Credits (3 Months)",
+    "deal": "$10 Free Credits (7-Day Trial)",
     "code": "Automatic (Link)",
     "url": "https://studio.ai21.com",
     "affiliate_url": "",
     "tracking_id": "ai21",
     "has_affiliate": false,
-    "desc": "Jamba family LLM API (Jamba Large 398B, Jamba Mini 52B, Jamba 3B) all with 256K context window. $10 free credits valid for 3 months. No permanent free tier — credit card required after trial.",
+    "desc": "AI21 Studio gives new accounts $10 in credits for 7 days with no credit card required. The Jamba family is covered: Jamba Large 398B, Jamba Mini 52B and Jamba 3B, all with a 256K context window. After the week ends, usage bills at list price — $0.20 per 1M input and $0.40 per 1M output on Jamba Mini, $2 and $8 on Jamba Large.",
     "tags": "llm,api,jamba,ai21,limited-audience",
-    "why": "$10 free Jamba API credits for 3 months — test 256K-context models at no cost",
+    "why": "$10 of Jamba credits for a week, no card needed — enough to test a 256K-context model against your own prompts.",
     "expires": null,
-    "rating": 6.8,
+    "rating": 7.1,
     "offer_type": "credits",
     "value": {
-      "headline": "$10 Free Credits (3 Months)",
+      "headline": "$10 Free Credits (7-Day Trial)",
       "usd": 10,
       "unit": "usd"
     },
@@ -69,7 +69,7 @@
       ]
     },
     "gates": {
-      "card": true,
+      "card": false,
       "phone": null,
       "kyc": null,
       "oauth": null,
@@ -81,7 +81,12 @@
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://www.ai21.com/pricing/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "aikido",
@@ -1339,20 +1344,20 @@
     "name": "Baseten",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "$30 Free GPU Credits (One-Time)",
+    "deal": "$30 Free GPU Credits (One-Time) — Retired",
     "code": "Automatic (Link)",
     "url": "https://www.baseten.co",
     "affiliate_url": "",
     "tracking_id": "baseten",
     "has_affiliate": false,
-    "desc": "GPU model deployment platform. $30 one-time free credits for deploying custom models or using the Model Library. Pay-per-minute GPU billing (T4: $0.63/hr, A100: $4.00/hr, H100: $6.50/hr). Credit card required after credits are exhausted.",
-    "tags": "llm,api,deployment,gpu,baseten,limited-audience",
-    "why": "$30 free GPU credits for model deployment — test custom LLM inference on A100s/H100s",
+    "desc": "Baseten's pricing page no longer states a $30 signup credit. It lists per-token and per-GPU-second rates drawn from prepaid credits instead, so the offer this entry described is unpublished and there is nothing a reader can go claim.",
+    "tags": "llm,api,deployment,gpu,baseten,limited-audience,retired",
+    "why": "Retired: Baseten no longer publishes the $30 signup credit; pricing is per-token and per-GPU-second from prepaid credits.",
     "expires": null,
     "rating": 6.8,
     "offer_type": "credits",
     "value": {
-      "headline": "$30 Free GPU Credits (One-Time)",
+      "headline": "$30 Free GPU Credits (One-Time) — Retired",
       "usd": 30,
       "unit": "usd"
     },
@@ -1371,10 +1376,15 @@
     },
     "claim": {
       "url": "https://www.baseten.co",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://www.baseten.co",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "beam",
@@ -2106,9 +2116,9 @@
     "affiliate_url": "",
     "tracking_id": "cerebras",
     "has_affiliate": false,
-    "desc": "One-time $5 promotional credit on a new account, granted after adding a valid payment method, expiring 30 days after activation. Paid usage starts at $10 top-ups, which also raise rate limits above the free tier. Inference runs on Wafer-Scale Engine hardware at speeds no other public API currently matches.",
+    "desc": "Cerebras hands out a one-time $5 promotional credit once you add a payment method, and the credit expires 30 days after activation. Its rate-limit docs confirm the free trial tier applies only while that credit lasts: 1 RPM for most models and 1M tokens per day. After it lapses, you buy PayGo credits. $5 on Wafer-Scale inference is enough for a benchmark, but expect the card gate first.",
     "tags": "cerebras,ai,llm,inference,fast,wafer-scale,recommended",
-    "why": "$5 is enough to benchmark the fastest public inference properly before committing — but the free tier needs a card, so read the terms first",
+    "why": "$5 of Wafer-Scale inference is enough to benchmark the fastest public API before committing, but the card gate and 30-day expiry make it a trial.",
     "expires": null,
     "rating": 7,
     "offer_type": "credits",
@@ -2131,7 +2141,7 @@
       "ease_score": null
     },
     "verification": {
-      "verified_at": "2026-11-24",
+      "verified_at": "2026-12-17",
       "source_url": "https://www.cerebras.ai/pricing",
       "verified_by": "editorial"
     },
@@ -4055,20 +4065,20 @@
     "name": "Devin SWE-2 Free Use",
     "category": "Developer Tools",
     "pricing": "free",
-    "deal": "Free SWE-2 Model Use on Paid Plans",
+    "deal": "Free SWE-2 Model Use on Paid Plans — Retired",
     "code": "Automatic (Link)",
     "url": "https://devin.ai/pricing",
     "affiliate_url": "",
     "tracking_id": "devin-swe-2-free-use",
     "has_affiliate": false,
-    "desc": "Devin offers free use of the SWE-2 model in Devin Desktop and Devin CLI on paid self-serve plans (Pro $20/month and up) through Nov 30, 2026.",
-    "tags": "devin,swe,ai,coding,model,free",
-    "why": "Free SWE-2 access in Devin Desktop/CLI on Pro $20/mo plans through Nov 30",
+    "desc": "Free SWE-2 model use in Devin Desktop and Devin CLI ran on paid self-serve plans through November 30, 2026. Devin still sells Free, Pro at $20/month, Max at $200/month and Teams at $80/month, but the free SWE-2 window has closed.",
+    "tags": "devin,swe,ai,coding,model,free,retired",
+    "why": "Retired: free SWE-2 use on paid plans ended November 30, 2026.",
     "expires": "2026-11-30",
     "rating": 7.8,
     "offer_type": "free_plan",
     "value": {
-      "headline": "Free SWE-2 Model Use on Paid Plans",
+      "headline": "Free SWE-2 Model Use on Paid Plans — Retired",
       "usd": null,
       "unit": null
     },
@@ -4086,15 +4096,15 @@
       "ease_score": null
     },
     "verification": {
-      "verified_at": "2026-11-24",
+      "verified_at": "2026-12-17",
       "source_url": "https://devin.ai/pricing",
       "verified_by": "editorial"
     },
     "claim": {
       "url": "https://devin.ai/pricing",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
+    "status": "retired",
     "disclosure": "editorial"
   },
   {
@@ -4939,9 +4949,9 @@
     "affiliate_url": "",
     "tracking_id": "fireworks",
     "has_affiliate": false,
-    "desc": "Fast LLM inference API with $1 free credits on signup. Access to various open-source models including Llama, Mistral, and Qwen. Optimized for low-latency inference.",
+    "desc": "Fireworks runs serverless inference on open models with per-token billing drawn from prepaid credits. New accounts have historically started with a $1 credit and a 10-requests-per-minute ceiling; the current pricing page does not restate that figure, and a card lifts the ceiling to 600 RPM. $1 buys a few minutes of a frontier model at list price.",
     "tags": "llm,api,inference,fireworks",
-    "why": "$1 free inference credits — test fast open model API at near-zero cost",
+    "why": "A $1 starter credit (unconfirmed on the current pricing page) covers a few minutes of testing; the real value is the card-free rate limit.",
     "expires": null,
     "rating": 7,
     "offer_type": "credits",
@@ -4967,7 +4977,7 @@
       "url": "https://fireworks.ai",
       "method": "link"
     },
-    "status": "active",
+    "status": "unverified",
     "disclosure": "editorial"
   },
   {
@@ -6575,9 +6585,9 @@
     "affiliate_url": "",
     "tracking_id": "huggingfacefree",
     "has_affiliate": false,
-    "desc": "The free Hugging Face account includes monthly inference credits, free CPU Spaces for demos, unlimited public model and dataset hosting, and access to community inference endpoints. Paid dedicated endpoints start around $0.033/hour.",
+    "desc": "A free Hugging Face account includes free CPU Spaces for demos, unlimited public model and dataset hosting, ZeroGPU quota on Spaces, and pay-as-you-go access to Inference Providers if you buy credits. Monthly inference credits are not part of the free account — those come with PRO ($2/month) or Team and Enterprise ($2 per seat). Dedicated Inference Endpoints start around $0.033/hour.",
     "tags": "ai,inference,models,hosting,free",
-    "why": "Free model hosting, inference credits, and demo Spaces for prototypes",
+    "why": "Free model and dataset hosting plus CPU Spaces and ZeroGPU quota for prototypes; inference credits are a PRO perk, not a free-account one.",
     "expires": null,
     "rating": 8.2,
     "offer_type": "credits",
@@ -6604,29 +6614,34 @@
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://huggingface.co/docs/inference-providers/pricing",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "huggingface-providers",
     "name": "HuggingFace Inference Providers",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "$0.10/Month Free Credits",
+    "deal": "Free Inference Credits — Withdrawn",
     "code": "Automatic (Link)",
     "url": "https://huggingface.co/docs/inference-providers/en/index",
     "affiliate_url": "",
     "tracking_id": "huggingfaceproviders",
     "has_affiliate": false,
-    "desc": "HuggingFace's official inference API with $0.10/month in free credits. Access to thousands of open-source models via serverless inference (limited to models under 10GB; some popular larger models also supported).",
-    "tags": "llm,api,inference,huggingface,open-source",
-    "why": "$0.10/mo free inference credits — token-level pricing on thousands of open models from HuggingFace",
+    "desc": "Hugging Face's Inference Providers now include monthly credits only for PRO accounts ($2.00) and Team or Enterprise organizations ($2.00 per seat). Free accounts get none and must buy credits before the API works. The $0.10/month allowance this entry carried has been withdrawn, and paying $9/month for $2 of credits is a subscription perk rather than a deal.",
+    "tags": "llm,api,inference,huggingface,open-source,retired",
+    "why": "Retired: free accounts get no inference credits, and the $2/month allowance needs a $9/month PRO plan.",
     "expires": null,
     "rating": 7.3,
     "offer_type": "credits",
     "value": {
-      "headline": "$0.10/Month Free Credits",
-      "usd": 0.1,
-      "unit": "usd"
+      "headline": "Free Inference Credits — Withdrawn",
+      "usd": null,
+      "unit": null
     },
     "eligibility": {
       "audience": [
@@ -6643,30 +6658,35 @@
     },
     "claim": {
       "url": "https://huggingface.co/docs/inference-providers/en/index",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://huggingface.co/docs/inference-providers/en/index",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "hyperbolic",
     "name": "Hyperbolic",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "$1 Free Credit",
+    "deal": "$1 Free Credit — Retired",
     "code": "Automatic (Link)",
-    "url": "https://app.hyperbolic.ai",
+    "url": "https://www.hyperbolic.ai/",
     "affiliate_url": "",
     "tracking_id": "hyperbolic",
     "has_affiliate": false,
-    "desc": "LLM inference API with $1 free credit on signup. Access to DeepSeek V3, Llama 3.3 70B, DeepSeek-R1, and Qwen models. No credit card needed.",
-    "tags": "llm,api,inference,hyperbolic",
-    "why": "$1 free inference credit — test DeepSeek and Llama models at near-zero cost, no CC needed",
+    "desc": "Hyperbolic bills inference per token against a prepaid balance. Its account docs state that you purchase compute credits yourself at a $5 minimum and that inference requires a balance of at least $5 — there is no signup credit. The old pricing URL now 404s as well.",
+    "tags": "llm,api,inference,hyperbolic,retired",
+    "why": "Retired: Hyperbolic sells credits at a $5 minimum and documents no signup credit.",
     "expires": null,
     "rating": 7.3,
     "offer_type": "credits",
     "value": {
-      "headline": "$1 Free Credit",
+      "headline": "$1 Free Credit — Retired",
       "usd": 1,
       "unit": "usd"
     },
@@ -6685,10 +6705,15 @@
     },
     "claim": {
       "url": "https://app.hyperbolic.ai",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://app.hyperbolic.ai",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "hyperbrowser-free-plan",
@@ -7117,20 +7142,20 @@
     "name": "IteraCompute",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "Up to 30M Free Tokens/Month via Auto Model",
+    "deal": "Up to 30M Free Tokens/Month via Auto Model — Retired",
     "code": "Automatic (Link)",
     "url": "https://that.promo/iteracompute-free-qwen-api",
     "affiliate_url": "",
     "tracking_id": "iteracompute",
     "has_affiliate": false,
-    "desc": "IteraCompute offers up to 30M free tokens per month via the Auto model ID, routing across open models including Qwen3.8-27B and DeepSeek V4.1, with 128K context and no credit card required.",
-    "tags": "llm,api,tokens,qwen,deepseek,free",
-    "why": "Up to 30M free tokens/month via Auto routing — open models, 128K context, no card",
+    "desc": "The IteraCompute Auto-model promotion gave up to 30M free tokens a month across open models with no card. That window closed on November 24, 2026.",
+    "tags": "llm,api,tokens,qwen,deepseek,free,retired",
+    "why": "Retired: the 30M-tokens-a-month Auto-model promotion closed November 24, 2026.",
     "expires": "2026-11-24",
     "rating": 7.7,
     "offer_type": "free_plan",
     "value": {
-      "headline": "Up to 30M Free Tokens/Month via Auto Model",
+      "headline": "Up to 30M Free Tokens/Month via Auto Model — Retired",
       "usd": null,
       "unit": null
     },
@@ -7149,10 +7174,15 @@
     },
     "claim": {
       "url": "https://that.promo/iteracompute-free-qwen-api",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://that.promo/iteracompute-free-qwen-api",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "jetbrains-students",
@@ -7707,30 +7737,31 @@
     "name": "Langfuse Research Fast Grant",
     "category": "Monitoring",
     "pricing": "free",
-    "deal": "US $200 Monthly Credit Towards Langfuse Cloud",
-    "code": "Automatic (Link)",
-    "url": "https://langfuse.com/pricing",
+    "deal": "US$2,000 Cloud Credits (12 Months)",
+    "code": "",
+    "url": "https://langfuse.com/research",
     "affiliate_url": "",
     "tracking_id": "langfuse-research-fast-grant",
     "has_affiliate": false,
-    "desc": "The research fast-grant page this entry originally cited no longer resolves, and Langfuse publishes no grant terms anywhere on the live site. The self-hostable open source product and the cloud free tier both still exist at the pricing page below — treat the grant as unconfirmed until Langfuse documents it again.",
-    "tags": "langfuse,monitoring,llm-observability,research,free",
-    "why": "$200/mo Langfuse Cloud credit for research and education",
+    "desc": "Langfuse gives researchers, academics, students and teachers US$2,000 in Langfuse Cloud credits valid for 12 months, plus an enterprise licence for larger self-hosted academic projects. Redeeming the coupon needs an active billing account, which means paying the first invoice of a paid plan (Core is $29/month); that invoice is not covered by the credits and is not refunded.",
+    "tags": "langfuse,monitoring,llm-observability,research,students,credits",
+    "why": "$2,000 in Langfuse Cloud credits for academic and research work, redeemable over 12 months.",
     "expires": "2027-11-22",
-    "rating": 7.5,
+    "rating": 7.8,
     "offer_type": "credits",
     "value": {
-      "headline": "US $200 Monthly Credit Towards Langfuse Cloud",
-      "usd": 200,
+      "headline": "US$2,000 Cloud Credits (12 Months)",
+      "usd": 2000,
       "unit": "usd"
     },
     "eligibility": {
       "audience": [
-        "researcher"
+        "researcher",
+        "student"
       ]
     },
     "gates": {
-      "card": null,
+      "card": true,
       "phone": null,
       "kyc": null,
       "oauth": null,
@@ -7738,15 +7769,15 @@
       "ease_score": null
     },
     "verification": {
-      "verified_at": "2026-11-24",
-      "source_url": "https://langfuse.com/pricing",
+      "verified_at": "2026-12-17",
+      "source_url": "https://langfuse.com/research",
       "verified_by": "editorial"
     },
     "claim": {
-      "url": "https://langfuse.com/pricing",
-      "method": "link"
+      "url": "https://langfuse.com/research",
+      "method": "form"
     },
-    "status": "unverified",
+    "status": "active",
     "disclosure": "editorial"
   },
   {
@@ -8595,20 +8626,20 @@
     "name": "Meta Muse Ember Hackathon",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "$10 Meta Model API Credits + $5K Prize Pool",
+    "deal": "$10 Meta Model API Credits + $5K Prize Pool — Retired",
     "code": "Automatic (Link)",
     "url": "https://that.promo/meta-muse-ember-hackathon-credits",
     "affiliate_url": "",
     "tracking_id": "meta-muse-ember-hackathon-credits",
     "has_affiliate": false,
-    "desc": "Meta's solo hackathon with Cerebral Valley gives selected participants $10 in Meta Model API credits to build on Muse Ember, plus a share of $5,000 in prizes, with an application deadline of Nov 25, 2026.",
-    "tags": "meta,llm,api,hackathon,credits,ai",
-    "why": "$10 Meta API credit + $5K prize pool for Muse Ember hackathon builders",
+    "desc": "$10 in Meta Model API credits plus a share of a $5,000 prize pool were tied to the Muse Ember solo hackathon with Cerebral Valley. Applications closed on November 25, 2026.",
+    "tags": "meta,llm,api,hackathon,credits,ai,retired",
+    "why": "Retired: the Muse Ember hackathon closed applications on November 25, 2026.",
     "expires": "2026-11-25",
     "rating": 7.4,
     "offer_type": "credits",
     "value": {
-      "headline": "$10 Meta Model API Credits + $5K Prize Pool",
+      "headline": "$10 Meta Model API Credits + $5K Prize Pool — Retired",
       "usd": 5000,
       "unit": "usd"
     },
@@ -8627,10 +8658,15 @@
     },
     "claim": {
       "url": "https://that.promo/meta-muse-ember-hackathon-credits",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://that.promo/meta-muse-ember-hackathon-credits",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "metabase",
@@ -9272,20 +9308,20 @@
     "name": "Napster Ignite Hackathon",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "$250 Napster API Credits for Hackathon Entrants",
+    "deal": "$250 Napster API Credits for Hackathon Entrants — Retired",
     "code": "Automatic (Link)",
     "url": "https://that.promo/napster-ignite-hackathon-api-credits",
     "affiliate_url": "",
     "tracking_id": "napster-ignite-hackathon-api-credits",
     "has_affiliate": false,
-    "desc": "Hackathon entrants who complete a submission receive $250 in Napster API credits, supporting AI music/content use cases.",
-    "tags": "napster,api,hackathon,credits,ai",
-    "why": "$250 Napster API credits for hackathon completion",
+    "desc": "The $250 Napster API credit went to entrants who completed a Napster Ignite hackathon submission. That hackathon closed on November 30, 2026.",
+    "tags": "napster,api,hackathon,credits,ai,retired",
+    "why": "Retired: the Napster Ignite hackathon closed on November 30, 2026.",
     "expires": "2026-11-30",
     "rating": 7,
     "offer_type": "credits",
     "value": {
-      "headline": "$250 Napster API Credits for Hackathon Entrants",
+      "headline": "$250 Napster API Credits for Hackathon Entrants — Retired",
       "usd": 250,
       "unit": "usd"
     },
@@ -9304,10 +9340,15 @@
     },
     "claim": {
       "url": "https://that.promo/napster-ignite-hackathon-api-credits",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://that.promo/napster-ignite-hackathon-api-credits",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "native-builder",
@@ -10058,9 +10099,9 @@
     "affiliate_url": "",
     "tracking_id": "novita",
     "has_affiliate": false,
-    "desc": "LLM inference API with $0.50 free credits valid for 1 year. Access to various open-source models. Minimal but usable for a quick API test.",
+    "desc": "Novita AI sells usage-based LLM inference and says accounts with eligible trial credits can use them against the listed per-token rates. The pricing page does not state a signup amount, so treat the credit as variable and small — DeepSeek V4.1 Flash runs $0.30 per 1M input tokens and $1.20 per 1M output, which puts a sub-dollar credit in the range of a few test calls.",
     "tags": "llm,api,inference,novita",
-    "why": "$0.50 free inference credits valid for 1 year — minimal but enough for a quick API test",
+    "why": "Trial credits cover a few test calls on open models; the pricing page does not publish a fixed signup amount.",
     "expires": null,
     "rating": 7,
     "offer_type": "credits",
@@ -10087,7 +10128,12 @@
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://novita.ai/pricing",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "nvidia-inception",
@@ -11030,20 +11076,20 @@
     "name": "PolyAI Dialog-RSN-1",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "$100 Free Dialog-RSN-1 API Credit (Was $20)",
+    "deal": "$100 Free Dialog-RSN-1 API Credit (Was $20) — Retired",
     "code": "Automatic (Link)",
     "url": "https://poly.ai/",
     "affiliate_url": "",
     "tracking_id": "polyai-dialog-rsn-1-signup-credit",
     "has_affiliate": false,
-    "desc": "PolyAI offers new accounts a $100 credit for the Dialog-RSN-1 voice model API before Dec 1 (raised from $20), with two concurrent calls until a card is added and free voice output until Dec 1.",
-    "tags": "polyai,voice,api,llm,speech,free",
-    "why": "$100 PolyAI Dialog-RSN-1 voice API credit before Dec 1 — raised from $20",
+    "desc": "PolyAI raised the new-account credit for its Dialog-RSN-1 voice model from $20 to $100, but only until December 1, 2026. The deadline has passed and the API now bills at standard rates.",
+    "tags": "polyai,voice,api,llm,speech,free,retired",
+    "why": "Retired: the $100 Dialog-RSN-1 signup credit expired December 1, 2026.",
     "expires": "2026-12-01",
     "rating": 7.5,
     "offer_type": "credits",
     "value": {
-      "headline": "$100 Free Dialog-RSN-1 API Credit (Was $20)",
+      "headline": "$100 Free Dialog-RSN-1 API Credit (Was $20) — Retired",
       "usd": 100,
       "unit": "usd"
     },
@@ -11062,10 +11108,15 @@
     },
     "claim": {
       "url": "https://poly.ai/",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://poly.ai/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "portkey",
@@ -13097,20 +13148,20 @@
     "name": "StepFun",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "StepAudio 3 Series Free (Limited Time)",
+    "deal": "StepAudio 3 Series Free (Limited Time) — Retired",
     "code": "Automatic (Link)",
     "url": "https://stepfun.com/",
     "affiliate_url": "",
     "tracking_id": "stepfun",
     "has_affiliate": false,
-    "desc": "StepFun offers the StepAudio 3 series speech models free on the StepFun API for a limited time, covering speech-to-speech and text-to-speech use cases with no credit card required.",
-    "tags": "speech,audio,tts,speech-to-speech,llm,api,free",
-    "why": "StepAudio 3 speech models free on StepFun API — latest speech AI at no cost",
+    "desc": "StepFun's StepAudio 3 speech models were free on the StepFun API for a limited window that closed on November 23, 2026. The platform is still running and now bills speech and LLM usage at standard rates, so there is no free offer left to claim.",
+    "tags": "speech,audio,tts,speech-to-speech,llm,api,free,retired",
+    "why": "Retired: the StepAudio 3 free window closed November 23, 2026, and the API bills at standard rates now.",
     "expires": "2026-11-23",
     "rating": 7.5,
     "offer_type": "free_plan",
     "value": {
-      "headline": "StepAudio 3 Series Free (Limited Time)",
+      "headline": "StepAudio 3 Series Free (Limited Time) — Retired",
       "usd": null,
       "unit": null
     },
@@ -13129,10 +13180,15 @@
     },
     "claim": {
       "url": "https://stepfun.com/",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://stepfun.com/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "stripe",
@@ -14603,20 +14659,20 @@
     "name": "VocalBridge",
     "category": "AI & LLM",
     "pricing": "trial",
-    "deal": "1 Month Free Developer Plan ($49 Value)",
+    "deal": "1 Month Free Developer Plan ($49 Value) — Retired",
     "code": "VBHACKMONTH",
     "url": "https://vocalbridgeai.com",
     "affiliate_url": "",
     "tracking_id": "vocalbridge",
     "has_affiliate": false,
-    "desc": "Voice AI platform for building voice agents with 1,000 voice minutes, 5 agents, and 10 calls/day. 1-month free trial of the Developer plan ($49/mo) using code VBHACKMONTH from the DeepLearning.AI Voice AI Hackathon. Credit card required.",
-    "tags": "voice,ai,agents,voice-agents,api",
-    "why": "1 month free VocalBridge Developer plan ($49 value) — 1,000 voice minutes, 5 agents, use code VBHACKMONTH",
+    "desc": "VocalBridge's pricing page now lists Free (50 voice minutes a year), Starter at $9/month, Developer at $19/month and Pro at $99/month. There is no $49 Developer plan, and the VBHACKMONTH code from the DeepLearning.AI voice hackathon does not map to a current tier.",
+    "tags": "voice,ai,agents,voice-agents,api,retired",
+    "why": "Retired: the $49 Developer plan and the VBHACKMONTH code are gone; Developer is $19/month now.",
     "expires": null,
     "rating": 6.5,
     "offer_type": "discount",
     "value": {
-      "headline": "1 Month Free Developer Plan ($49 Value)",
+      "headline": "1 Month Free Developer Plan ($49 Value) — Retired",
       "usd": null,
       "unit": null
     },
@@ -14635,10 +14691,15 @@
     },
     "claim": {
       "url": "https://vocalbridgeai.com",
-      "method": "coupon"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-17",
+      "source_url": "https://vocalbridgeai.com",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "vultr",

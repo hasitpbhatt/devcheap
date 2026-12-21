@@ -13,9 +13,9 @@ DevCheap tracks **355 deals** across **26 categories**. Every deal is manually r
 - Total deals: **355**
 - Categories: **26**
 - Top-rated deals (≥ 8.0): **58**
-- Expired deals: **336**
+- Expired deals: **339**
 - Pricing: free: 326, paid: 17, trial: 12
-- Last updated: 2026-11-25
+- Last updated: 2026-12-21
 
 ## Top Deals
 - [GitHub Student Developer Pack](https://education.github.com/pack) — The anchor student bundle. Verified students get GitHub Copilot, 1TB of storage, $200 in DigitalOcean credit, a free .TE… [rating: 9] [free] (no expiry) — [Details](https://devcheap.click/deals/github-student-pack/)
@@ -39,7 +39,7 @@ DevCheap tracks **355 deals** across **26 categories**. Every deal is manually r
 - **Developer Tools** (57 deals, free: 53, paid: 3, trial: 1) — [Credit for Startups](https://devcheap.click/deals/credit-for-startups/) [rating: 8.5, free]; [Postman](https://devcheap.click/deals/postman-free/) [rating: 8.5, free]; [LaunchDarkly](https://devcheap.click/deals/launchdarkly/) [rating: 8.4, free]
 - **Database** (43 deals, free: 39, paid: 2, trial: 2) — [Neon Startup Credits](https://devcheap.click/deals/neon-startup-credits/) [rating: 8.3, free]; [Supabase](https://devcheap.click/deals/supabase/) [rating: 8.2, free]; [Turbopuffer for Startups](https://devcheap.click/deals/turbopuffer-startup-credits/) [rating: 8.2, free]
 - **Hosting & Cloud** (33 deals, free: 32, paid: 1) — [Netlify](https://devcheap.click/deals/netlify/) [rating: 8.4, free]; [Cloudflare](https://devcheap.click/deals/cloudflare/) [rating: 8.1, free]; [AWS Activate](https://devcheap.click/deals/aws-activate/) [rating: 8, free]
-- **Monitoring** (19 deals, free: 18, trial: 1) — [Sentry](https://devcheap.click/deals/sentry-free/) [rating: 8.2, free]; [Axiom](https://devcheap.click/deals/axiom/) [rating: 7.8, free]; [SigNoz](https://devcheap.click/deals/signoz/) [rating: 7.7, free]
+- **Monitoring** (19 deals, free: 18, trial: 1) — [Sentry](https://devcheap.click/deals/sentry-free/) [rating: 8.2, free]; [Langfuse Research Fast Grant](https://devcheap.click/deals/langfuse-research-fast-grant/) [rating: 7.8, free]; [Axiom](https://devcheap.click/deals/axiom/) [rating: 7.8, free]
 - **Auth** (14 deals, free: 14) — [WorkOS](https://devcheap.click/deals/workos/) [rating: 7.9, free]; [Auth0](https://devcheap.click/deals/auth0/) [rating: 7.8, free]; [Clerk](https://devcheap.click/deals/clerk/) [rating: 7.8, free]
 - **GPU Compute** (14 deals, free: 9, paid: 4, trial: 1) — [Google TPU Research Cloud](https://devcheap.click/deals/google-tpu-research-cloud/) [rating: 8.8, free]; [EuroHPC AI Factories](https://devcheap.click/deals/eurohpc-ai-factories/) [rating: 8.6, free]; [Kaggle GPU Quota](https://devcheap.click/deals/kaggle-gpu/) [rating: 8.4, free]
 - **Open Source Programs** (13 deals, free: 13) — [GitLab for Open Source](https://devcheap.click/deals/gitlab-open-source/) [rating: 8.7, free]; [SignPath Foundation](https://devcheap.click/deals/signpath-foundation/) [rating: 8.4, free]; [Read the Docs Community](https://devcheap.click/deals/read-the-docs-community/) [rating: 8.3, free]
@@ -99,15 +99,15 @@ A directory of LLM, image, speech, and embedding API providers ranked by an Ease
 - [How to pick a free LLM API](https://devcheap.click/articles/how-to-pick-free-llm-api/): framework for choosing a free LLM API by Ease, rate limits, and gates
 - [Raw provider data (JSON)](https://devcheap.click/data/llm-providers.json): machine-readable dataset of all 181 providers for programmatic use
 - [BlockRun](https://devcheap.click/llm-providers/) — Ease 100, 8 models unlimited, no throttle [none]
-- [Cerebras](https://devcheap.click/llm-providers/) — Ease 100, quota ~1M tokens/day (≈$15/mo) [none]
 - [Glhf.chat](https://devcheap.click/llm-providers/) — Ease 100, 2 models unlimited [none]
 - [Groq](https://devcheap.click/llm-providers/) — Ease 100, quota 30 RPM / 14.4K RPD (≈$15–50/mo) [none]
-- [Hugging Face Inference](https://devcheap.click/llm-providers/) — Ease 100, $0.10/mo routing + serverless [none]
 - [Lepton AI](https://devcheap.click/llm-providers/) — Ease 100, free tier available [none]
 - [OpenRouter](https://devcheap.click/llm-providers/) — Ease 100, 25+ :free models, 50 RPD → 1K RPD after $10 [none]
 - [Pollinations AI](https://devcheap.click/llm-providers/) — Ease 100, unlimited, no auth [none]
 - [bazaarlink](https://devcheap.click/llm-providers/) — Ease 100, instant key, no auth [none]
 - [GitHub Models](https://devcheap.click/llm-providers/) — Ease 100, retired Jul 30, 2026 — service discontinued [none]
+- [Kilo Code Gateway](https://devcheap.click/llm-providers/) — Ease 95, 11 models, no key, per-IP [none]
+- [LLM7.io](https://devcheap.click/llm-providers/) — Ease 95, 500K/day anon → 1M/day w/ token [none]
 
 ## How to Use This Site
 - **Browse**: Visit the [homepage](https://devcheap.click/) to see all active deals. Use category buttons and search to filter.

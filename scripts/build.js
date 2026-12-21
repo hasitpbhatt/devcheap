@@ -320,6 +320,7 @@ function renderDealCard(deal, isNested = false) {
   const folderPrefix = isNested ? '../' : 'deals/';
   const trackedUrl = buildTrackedUrl(deal);
   const isPromoAutomatic = deal.code ? (deal.code.toLowerCase().includes('automatic') || deal.code.toLowerCase().includes('link')) : false;
+  const hasCode = typeof deal.code === 'string' && deal.code.trim() !== '';
 
   let tagsHTML = '';
   if (deal.tags) {
@@ -328,9 +329,13 @@ function renderDealCard(deal, isNested = false) {
     ).join('');
   }
 
-  const couponBtn = isPromoAutomatic
-    ? `<button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> ${escapeHtml(deal.code)}</button>`
-    : `<button class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Code</button>`;
+  // Deals claimed by form/application carry no code at all — an empty
+  // "Copy Code" button is a dead control, so render nothing instead.
+  const couponBtn = !hasCode
+    ? ''
+    : isPromoAutomatic
+      ? `<button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> ${escapeHtml(deal.code)}</button>`
+      : `<button class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Code</button>`;
 
   const expiresHTML = deal.expires ? `<span class="deal-card-expires">Expires ${escapeHtml(deal.expires)}</span>` : '';
   const whyHTML = deal.why ? `<p class="deal-card-why">${escapeHtml(deal.why)}</p>` : '';
@@ -712,9 +717,12 @@ async function generateAlternativePages(ROOT_DIR, deals) {
   const altSlugs = computeAlternativeSlugs(deals);
 
   // Remove orphaned alternative directories (deal removed from deals.jsonl).
+  // Compare against the slug *values*: the map is keyed by deal id, so testing
+  // altSlugs.has(dirName) marked every slug directory orphaned and deleted it.
+  const altSlugSet = new Set(altSlugs.values());
   const existingDirs = await fs.readdir(altDir, { withFileTypes: true });
   const removalPromises = existingDirs
-    .filter(entry => entry.isDirectory() && !altSlugs.has(entry.name))
+    .filter(entry => entry.isDirectory() && !altSlugSet.has(entry.name))
     .map(async (entry) => {
       await fs.rm(path.join(altDir, entry.name), { recursive: true, force: true });
       console.log(`🗑️  Removed orphaned alternative directory: alternatives/${entry.name}/`);
@@ -1715,9 +1723,12 @@ console.log('✅ Main index.html updated.');
       : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" aria-label="Claim ${escapeHtml(deal.name)} deal - opens in new tab">Claim Deal</a>`;
 
     const isPromoAutomatic = deal.code ? (deal.code.toLowerCase().includes('automatic') || deal.code.toLowerCase().includes('link')) : false;
-    const couponButton = isPromoAutomatic
-      ? `<button class="sidebar-btn sidebar-btn-secondary" style="opacity:0.5;cursor:default" disabled aria-label="${escapeHtml(deal.name)} discount is automatic, no code needed"><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic Discount</button>`
-      : `<button id="copy-coupon-btn" class="sidebar-btn sidebar-btn-secondary" data-code="${escapeHtml(deal.code)}" aria-label="Copy coupon code ${escapeHtml(deal.code)} for ${escapeHtml(deal.name)}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Coupon (${escapeHtml(deal.code)})</button>`;
+    const hasCode = typeof deal.code === 'string' && deal.code.trim() !== '';
+    const couponButton = !hasCode
+      ? ''
+      : isPromoAutomatic
+        ? `<button class="sidebar-btn sidebar-btn-secondary" style="opacity:0.5;cursor:default" disabled aria-label="${escapeHtml(deal.name)} discount is automatic, no code needed"><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic Discount</button>`
+        : `<button id="copy-coupon-btn" class="sidebar-btn sidebar-btn-secondary" data-code="${escapeHtml(deal.code)}" aria-label="Copy coupon code ${escapeHtml(deal.code)} for ${escapeHtml(deal.name)}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Coupon (${escapeHtml(deal.code)})</button>`;
 
     let related = deals.filter(d => d.category === deal.category && d.id !== deal.id && !isRetiredDeal(d));
     if (related.length < 3) {

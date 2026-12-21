@@ -138,7 +138,7 @@ Beyond the catalog fields, each deal may carry a structured eligibility block. I
 Two rules matter more than the rest:
 
 1. **A gate you have not established stays `null`, never `false`.** Card, phone, and KYC badges render only for a known value, so the absence of a "No credit card" chip is never read as a promise.
-2. **A gate you know is `true` is published anyway.** Eight deals require a card; those get a "Card required" badge instead of being quietly omitted.
+2. **A gate you know is `true` is published anyway.** Six live deals require a card (two retired rows keep the gate on record); those get a "Card required" badge instead of being quietly omitted.
 
 `status: "retired"` is how a dead offer is handled. The deal keeps its detail page, its `/r/` redirect, its `/alternatives/` page, and its sitemap entries — that URL has SEO value and inbound links — but it drops out of the homepage grid, Top Picks, comparison pages, and related-deals lists. It stays in the archive list carrying a **Retired** badge, and its claim button is replaced with a non-clickable "No longer available". Retiring a deal is therefore *not* the same as deleting it, and the build does not prune its directories.
 
