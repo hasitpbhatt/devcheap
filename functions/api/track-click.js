@@ -102,7 +102,6 @@ export async function onRequest(context) {
           await env.SUBSCRIBERS.put(rateKey, String(rateCur + 1), { expirationTtl: 60 * 60 * 24 * 90 });
         }
 
-      const eventKey = `click:${today}:${dealId}:${linkType}:${Date.now()}`;
       const dailyKey = `click_count:${today}:${dealId}:${linkType}`;
       const dailyTotal = `click_total:${today}`;
 
