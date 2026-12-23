@@ -528,6 +528,9 @@ async function generateAggregatePages(ROOT_DIR, deals) {
   <link rel="stylesheet" href="/css/style.css">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-9QV2CZSZP4"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QV2CZSZP4');</script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7046934020222763"
+     crossorigin="anonymous"></script>
   <style>
     .article-page { padding-top: var(--nav-height); min-height: 100vh; display: flex; flex-direction: column; }
     .article-page main { flex: 1; }
@@ -857,6 +860,9 @@ const archived = deals
   gtag('js', new Date());
   gtag('config', 'G-9QV2CZSZP4');
 </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7046934020222763"
+     crossorigin="anonymous"></script>
 </head>
 <body>
   <nav class="nav" aria-label="Main navigation">
@@ -1236,6 +1242,17 @@ async function generateStartupProgramsPage(ROOT_DIR, deals) {
     .sp-empty { font-size: 14px; color: var(--text-tertiary); padding: 16px 0; }
     .sp-back { padding: 24px; max-width: 1100px; margin: 0 auto; font-size: 14px; }
   </style>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9QV2CZSZP4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-9QV2CZSZP4');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7046934020222763"
+     crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="sp-hero">
