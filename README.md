@@ -4,7 +4,7 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/hasitpbhatt/devcheap)](https://github.com/hasitpbhatt/devcheap/commits/main)
 [![Deployed](https://img.shields.io/badge/Cloudflare%20Pages-Deployed-brightgreen)](https://devcheap.click)
 
-Curated developer deals, promos, and free tiers for cloud, databases, APIs, AI & LLM, and dev tools — **355 deals** across **26 categories**. Six **Top Picks** (hand-curated, affiliate-supported) sit above the full grid.
+Curated developer deals, promos, and free tiers for cloud, databases, APIs, AI & LLM, and dev tools — **381 deals** across **26 categories**. Six **Top Picks** (hand-curated, affiliate-supported) sit above the full grid.
 
 The site is built and operated under a documented 6-month strategy with a 5-person committee model (Mitchell / Dharmesh / Lenny / Bret / Sahil). For the strategic frame, decision criteria, and the editorial voice rules, see:
 
@@ -29,7 +29,7 @@ devcheap/
 ├── .github/workflows/   # CI/deploy pipelines (Cloudflare Pages)
 ├── css/                 # Stylesheets (light/dark theme)
 ├── data/
-│   ├── deals.jsonl      # Deal database (JSONL format, 355 lines)
+│   ├── deals.jsonl      # Deal database (JSONL format, 381 lines)
 │   └── deals.json       # Same data as a plain JSON array (auto-generated via build.js — do not hand-edit)
 ├── functions/api/       # Cloudflare Functions (email subscribe)
 ├── js/                  # Search, category filter, affiliate tracking
@@ -53,14 +53,14 @@ devcheap/
 
 | Category | Deals |
 |---|---|
-| AI & LLM | 58 |
+| AI & LLM | 68 |
 | Developer Tools | 57 |
 | Database | 43 |
-| Hosting & Cloud | 33 |
+| Hosting & Cloud | 36 |
 | Monitoring | 19 |
 | Auth | 14 |
-| GPU Compute | 14 |
-| Open Source Programs | 13 |
+| GPU Compute | 15 |
+| Open Source Programs | 16 |
 | Students & Education | 12 |
 | APIs & Email | 11 |
 | APIs & Payments | 9 |
@@ -69,7 +69,7 @@ devcheap/
 | Design & Collaboration | 8 |
 | Security | 8 |
 | Productivity | 6 |
-| APIs & Search | 5 |
+| APIs & Search | 13 |
 | CI/CD | 5 |
 | Customer Support | 4 |
 | Startup Perks | 4 |
@@ -77,7 +77,7 @@ devcheap/
 | Testing & QA | 3 |
 | AI | 2 |
 | Domains & Hosting | 2 |
-| Media & Images | 2 |
+| Media & Images | 3 |
 | Sales & Marketing | 1 |
 
 ---

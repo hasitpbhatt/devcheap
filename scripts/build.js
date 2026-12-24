@@ -489,14 +489,14 @@ async function generateAggregatePages(ROOT_DIR, deals) {
     // Collect relevant deal links for this article
     const articleDealSlugs = {
       'best-free-cloud-credits': ['aws-activate','google-cloud-startups','microsoft-for-startups','cloudflare-for-startups','digitalocean-startups','netlify','vercel','flyio','cloudflare'],
-      'best-free-ai-apis': ['github-models','google-ai-studio','cloudflare-workers-ai','openrouter','groq','cerebras','sambanova-cloud','together-ai','deepgram','assemblyai','openai-startup-credits','anthropic-claude-startups'],
-      'how-to-pick-free-llm-api': ['google-ai-studio','groq','openrouter','cerebras','huggingface-providers','together-ai'],
+      'best-free-ai-apis': ['google-ai-studio','cloudflare-workers-ai','openrouter','groq','megaseek','zhipu-bigmodel','sambanova-cloud','together-ai','deepgram','assemblyai','openai-startup-credits','anthropic-claude-startups'],
+      'how-to-pick-free-llm-api': ['google-ai-studio','groq','openrouter','megaseek','zhipu-bigmodel','cerebras','huggingface-free','together-ai'],
       'free-developer-tools-2026': ['github-copilot','codeium','bruno','hoppscotch','posthog','grafana-cloud','better-stack','neon','supabase','appwrite','launchdarkly','retool'],
       'startup-credit-programs': ['aws-activate','google-cloud-startups','microsoft-for-startups','cloudflare-for-startups','digitalocean-startups','openai-startup-credits','anthropic-claude-startups','neon-startup-credits','circleci-startup','credit-for-startups','saasoffers','fin-ai-startup-pack','kong-for-startups'],
       'best-lifetime-deals-developers': ['polypane','n8nitiator','screpy','fastestvpn','stickypassword','adguard','sendfox','emailit','tidycal','rocketscrape','senderstack','teable'],
       'saas-zero-budget': ['aws-activate','google-cloud-startups','microsoft-for-startups','cloudflare-for-startups','digitalocean-startups','neon','neon-startup-credits','supabase','cockroachdb-cloud','planetscale','turso','auth0','clerk','posthog','sentry','netlify','vercel'],
       'auth-database-setup': ['neon','supabase','planetscale','upstash','redis-cloud','cockroachdb-cloud','appwrite','pocketbase','auth0','clerk','turso'],
-      'ai-feature-cheap': ['github-models','openrouter','groq','cerebras','together-ai','anthropic-claude-startups','openai-startup-credits','cloudflare-workers-ai','deepgram','elevenlabs']
+      'ai-feature-cheap': ['openrouter','groq','megaseek','zhipu-bigmodel','cerebras','together-ai','anthropic-claude-startups','openai-startup-credits','cloudflare-workers-ai','deepgram','elevenlabs']
     };
 
     const relatedDealIds = articleDealSlugs[article.slug] || [];
@@ -1035,7 +1035,12 @@ async function generateLlmProviderPages(ROOT_DIR) {
   const lastVerified = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
 
   const buildTop5 = (list) => {
-    const top = [...list].sort((a, b) => b.ease - a.ease).slice(0, 5);
+    // Rank only live LLM providers: retired and warning-status entries must not
+    // sit in the "fastest free LLM APIs" strip.
+    const top = list
+      .filter(d => d.isLLM && d.status !== 'retired' && d.status !== 'warning')
+      .sort((a, b) => b.ease - a.ease)
+      .slice(0, 5);
     return `<div class="hub-top5">${top.map((d, i) => {
       const href = d.dealId ? `/deals/${escapeHtml(d.dealId)}/` : escapeHtml(d.signupUrl);
       const target = d.dealId ? '' : ' target="_blank" rel="noopener noreferrer"';

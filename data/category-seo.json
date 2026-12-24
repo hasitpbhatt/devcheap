@@ -40,11 +40,11 @@
     "faqs": [
       {
         "q": "How can I get free GPT-4/Claude API credits?",
-        "a": "Anthropic offers up to $25,000 in Claude API credits for startups. OpenAI provides $5,000-$50,000+ for qualifying startups. GitHub Models gives free rate-limited access to 40+ models including GPT-4o."
+        "a": "Anthropic offers up to $25,000 in Claude API credits for startups. OpenAI provides $5,000-$50,000+ for qualifying startups. For zero-signup friction, Megaseek serves DeepSeek V4.1 Flash with 100M free tokens/day at 10 RPM (no card)."
       },
       {
         "q": "Are there free AI APIs that don't require a startup?",
-        "a": "Yes! Cloudflare Workers AI gives 10,000 free neurons/day. GitHub Models offers free access to GPT-4o, DeepSeek-R1, and Llama 3.3. Cerebras provides 1M free tokens/day at 2,100 tok/s."
+        "a": "Yes! Cloudflare Workers AI gives 10,000 free neurons/day. Z.AI's open platform makes GLM-4.7-Flash and GLM-4.6V-Flash free, and SambaNova offers $5 credits plus an ongoing free tier. GitHub Models was retired on July 30, 2026, and Cerebras is now a $5 credit that expires in 30 days and requires a card."
       }
     ]
   },
@@ -218,17 +218,6 @@
       }
     ]
   },
-  "api & search": {
-    "title": "Best Search API Deals 2026 — Free Search & Discovery",
-    "h1": "Search API Deals for Developers",
-    "intro": "Add powerful search to your apps with free search APIs. Algolia and other search platforms offer free tiers with thousands of records included.",
-    "faqs": [
-      {
-        "q": "What is the best free search API?",
-        "a": "Algolia offers a free tier with 10,000 records and typo-tolerant search. Their startup program provides $10,000 in API credits for qualifying startups."
-      }
-    ]
-  },
   "customer support": {
     "title": "Best Customer Support Deals 2026 — Free Helpdesk & Support Tools",
     "h1": "Customer Support Deals for Developers",
@@ -343,6 +332,17 @@
       {
         "q": "What does self-hosting actually cost?",
         "a": "Usually the VPS and your time. Most of these ship a Docker image or a one-command installer, and platforms like Dokploy or CapRover turn a single server into a one-click deployment target with automatic SSL, so you are not hand-managing containers."
+      }
+    ]
+  },
+  "apis & search": {
+    "title": "Best Search API Deals 2026 — Free Search & Discovery",
+    "h1": "Search API Deals for Developers",
+    "intro": "Add powerful search to your apps with free search APIs. Algolia and other search platforms offer free tiers with thousands of records included.",
+    "faqs": [
+      {
+        "q": "What is the best free search API?",
+        "a": "Algolia offers a free tier with 10,000 records and typo-tolerant search. Their startup program provides $10,000 in API credits for qualifying startups."
       }
     ]
   }

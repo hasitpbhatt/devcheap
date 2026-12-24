@@ -29,7 +29,7 @@
     "sections": [
       {
         "h2": "Free Access to Frontier LLMs",
-        "content": "GitHub Models gives free rate-limited access to 40+ models including GPT-4o and GPT-5 with just a GitHub account. Google AI Studio offers 1.5M free tokens/day on Gemini Flash with no credit card (a Google account is required, and new Google accounts need a phone number). Cloudflare Workers AI provides 10,000 free neurons/day across 50+ models. OpenRouter gives free access to 30+ models at 20 RPM."
+        "content": "Google AI Studio offers 1.5M free tokens/day on Gemini Flash with no credit card (a Google account is required, and new Google accounts need a phone number). Cloudflare Workers AI provides 10,000 free neurons/day across 50+ models. OpenRouter gives free access to 30+ models at 20 RPM. Megaseek serves DeepSeek V4.1 Flash with 100M free tokens/day at 10 RPM and no card (its terms allow data use), and Z.AI's open platform makes GLM-4.7-Flash free with a 200K context. GitHub Models, long the default no-cost path to GPT-4o, was retired on July 30, 2026."
       },
       {
         "h2": "Startup Credits for AI APIs",
@@ -37,7 +37,7 @@
       },
       {
         "h2": "Free LLM Inference on Specialized Hardware",
-        "content": "Groq offers 14,400 free requests/day at 240 tok/s on custom LPU hardware. Cerebras gives 1M free tokens/day at 2,100 tok/s. SambaNova provides $5 credits + ongoing free tier at ~200K tok/day. Together AI gives $5 free credits covering millions of tokens across 50+ models."
+        "content": "Groq offers 14,400 free requests/day at 240 tok/s on custom LPU hardware. SambaNova provides $5 credits + ongoing free tier at ~200K tok/day. Together AI gives $5 free credits covering millions of tokens across 50+ models. Cerebras no longer has a standing free tier: it is a $5 credit that expires in 30 days and requires a card — fast Wafer-Scale inference, but plan for it as a short trial. Hugging Face's inference credits are PRO-only ($2 included on the $9/mo plan); free accounts get Static Spaces plus up to two ZeroGPU Spaces at 5 GPU-minutes/day."
       },
       {
         "h2": "Free Audio, Speech & Multimodal AI",
@@ -54,11 +54,11 @@
     "sections": [
       {
         "h2": "Start with Ease, not the model",
-        "content": "The model barely matters at the free tier. What matters is how fast you get a key. I rank providers by Ease: 100 means email signup, instant key, no card. Groq, OpenRouter, Cerebras, and Hugging Face all score 100 — you are sending requests in two minutes. Google AI Studio is close but needs a Google account (phone-verified for new users), so it sits a tier lower. Lower scores mean a gate (card, phone, KYC, or captcha) sits between you and production. Pick Ease 100 unless you have a reason not to."
+        "content": "The model barely matters at the free tier. What matters is how fast you get a key. I rank providers by Ease: 100 means email signup, instant key, no card. Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun all score 100 — you are sending requests in two minutes. Two names that used to sit in that tier have moved down: Cerebras now asks for a card for its $5 credit (30-day expiry, Ease 60), and Hugging Face inference credits are PRO-only ($9/mo includes $2), with free accounts keeping Static Spaces and up to two ZeroGPU Spaces (5 GPU-minutes/day). Google AI Studio is close to the top but needs a Google account (phone-verified for new users), so it sits a tier lower. Lower scores mean a gate (card, phone, KYC, or captcha) sits between you and production. Pick Ease 100 unless you have a reason not to."
       },
       {
         "h2": "Count the rate limits like they are money",
-        "content": "Free tiers are not equal. Groq gives 14,400 requests/day at low latency. Google AI Studio gives 1,500 requests/day on Gemini with a Google account (no card). Cerebras gives about 1M tokens/day. OpenRouter gives 20 RPM and 50 RPD, rising to 1,000 after a $10 top-up. Cloudflare Workers AI gives 10,000 neurons/day. The RPM column is your real ceiling — a free tier that throttles at 1 request/minute is a demo, not a product. Match the limit to your traffic, not your ambition."
+        "content": "Free tiers are not equal. Groq gives 14,400 requests/day at low latency. Google AI Studio gives 1,500 requests/day on Gemini with a Google account (no card). OpenRouter gives 20 RPM and 50 RPD, rising to 1,000 after a $10 top-up. Cloudflare Workers AI gives 10,000 neurons/day. Cerebras is no longer a daily free allowance — it is a $5 credit that expires in 30 days and requires a card, so treat it as a trial. Megaseek offers 100M DeepSeek V4.1 Flash tokens a day at 10 RPM with no card (its terms allow data use, so keep sensitive prompts off it), and Z.AI's GLM-4.7-Flash is free on the open platform. The RPM column is your real ceiling — a free tier that throttles at 1 request/minute is a demo, not a product. Match the limit to your traffic, not your ambition."
       },
       {
         "h2": "Watch the context window and the gate behind it",
@@ -66,7 +66,7 @@
       },
       {
         "h2": "Use a gateway until you know what you need",
-        "content": "Do not marry a model on day one. OpenRouter puts 25+ free models behind one OpenAI-compatible endpoint and one key. LiteLLM, Portkey, OrcaRouter, and Pollinations do the same, several with their own free tiers. A gateway lets you swap models without rewiring your code. When one provider rate-limits you, you already have a dozen drop-in alternatives wired. Graduate to a direct provider — Groq for speed, Cerebras for throughput — only once the traffic shows your real shape."
+        "content": "Do not marry a model on day one. OpenRouter puts 25+ free models behind one OpenAI-compatible endpoint and one key. LiteLLM, Portkey, OrcaRouter, Pollinations AI, and bazaarlink do the same, several with their own free tiers. A gateway lets you swap models without rewiring your code. When one provider rate-limits you, you already have a dozen drop-in alternatives wired. Graduate to a direct provider — Groq for speed, Z.AI or Megaseek for a free daily allowance — only once the traffic shows your real shape."
       },
       {
         "h2": "The move I would actually make",
@@ -198,17 +198,17 @@
   {
     "slug": "ai-feature-cheap",
     "title": "Add an AI Feature Without Burning Cash (2026)",
-    "metaDesc": "Prototype and ship AI features on free tiers. Use GitHub Models, Groq, Cerebras, Together AI, Anthropic, and OpenAI startup credits to keep inference costs near zero.",
+    "metaDesc": "Prototype and ship AI features on free tiers. Use Google AI Studio, Groq, OpenRouter, Together AI, Anthropic, and OpenAI startup credits to keep inference costs near zero.",
     "h1": "Add an AI Feature Without Burning Cash",
     "intro": "Every founder wants an AI feature until they see the invoice. The trick is to prototype free, pay for speed only when latency hurts, and reach for startup credits only when real users show up.",
     "sections": [
       {
-        "h2": "Prototype on GitHub Models",
-        "content": "GitHub Models gives rate-limited access to 40+ frontier models — GPT-4o, GPT-5, DeepSeek-R1, Llama 3.3 — with nothing but a GitHub account. OpenRouter exposes 30+ models at 20 requests a minute free. Both are perfect for clicking through an idea before you commit to a provider."
+        "h2": "Prototype on free tiers, not credit cards",
+        "content": "Google AI Studio gives a free Gemini key with 1.5K requests/day (Google account, phone verification for new users). OpenRouter exposes 30+ models at 20 requests a minute free, and Cloudflare Workers AI runs 50+ models at 10K neurons/day with no card. Both are perfect for clicking through an idea before you commit to a provider. GitHub Models, the old default starting point, was retired on July 30, 2026 — move prototypes off it."
       },
       {
         "h2": "Pay for speed, not for tokens",
-        "content": "Groq's free tier is 14,400 requests a day at low latency — great for chat and classification. Cerebras throws in 1 million tokens a day at 2,100 tokens a second on Wafer-Scale hardware. Together AI gives $5 in free credits on signup, enough for several million tokens across 50+ open models. Cloudflare Workers AI runs 50+ models at the edge with 10,000 free neurons a day, no card needed."
+        "content": "Groq's free tier is 14,400 requests a day at low latency — great for chat and classification. Together AI gives $5 in free credits on signup, enough for several million tokens across 50+ open models. Cloudflare Workers AI runs 50+ models at the edge with 10,000 free neurons a day, no card needed. Cerebras is now a $5 credit that expires in 30 days and needs a card (Ease 60) — a short trial of Wafer-Scale speed, not a free tier to build on. For a daily allowance without a card, Megaseek offers 100M DeepSeek V4.1 Flash tokens/day at 10 RPM, though its terms allow data use."
       },
       {
         "h2": "When you're shipping to real users",

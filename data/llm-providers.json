@@ -105,11 +105,11 @@
       "card"
     ],
     "ease": 60,
-    "freeTier": "$2/mo with PRO ($9/mo)",
-    "rpm": "300/hr",
+    "freeTier": "Static Spaces + 2 ZeroGPU Spaces (5 GPU-min/day); $2/mo credits with PRO ($9/mo)",
+    "rpm": "—",
     "rpd": "—",
     "context": "128K",
-    "expiry": "Monthly reset",
+    "expiry": "Daily ZeroGPU quota / monthly credits",
     "status": "gated",
     "signupUrl": "https://huggingface.co",
     "dealId": "huggingface-free"
@@ -124,7 +124,7 @@
       "none"
     ],
     "ease": 100,
-    "freeTier": "free tier available",
+    "freeTier": "retired — service discontinued",
     "rpm": "—",
     "rpd": "—",
     "context": "128K",
@@ -162,11 +162,11 @@
       "none"
     ],
     "ease": 100,
-    "freeTier": "unlimited, no auth",
+    "freeTier": "key required; free balance via Quests",
     "rpm": "—",
     "rpd": "fair use",
     "context": "128K",
-    "expiry": "Never",
+    "expiry": "—",
     "status": "active",
     "signupUrl": "https://pollinations.ai",
     "dealId": null
@@ -523,14 +523,14 @@
       "none"
     ],
     "ease": 90,
-    "freeTier": "20M signup, 1 conc. req",
+    "freeTier": "GLM-4.7-Flash & GLM-4.6V-Flash free; 20M signup tokens",
     "rpm": "1 conc.",
     "rpd": "~1K",
     "context": "200K–1M",
     "expiry": "Varies",
     "status": "gated",
     "signupUrl": "https://open.bigmodel.cn",
-    "dealId": null
+    "dealId": "zhipu-bigmodel"
   },
   {
     "id": "agentrouter",
@@ -1347,14 +1347,14 @@
       "phone"
     ],
     "ease": 80,
-    "freeTier": "1M tokens free",
+    "freeTier": "10M tokens per API key (non-commercial)",
     "rpm": "500",
     "rpd": "—",
-    "context": "1M tokens",
+    "context": "10M tokens",
     "expiry": "—",
     "status": "active",
     "signupUrl": "https://jina.ai",
-    "dealId": null
+    "dealId": "jina-embeddings"
   },
   {
     "id": "voyage-ai",
@@ -1366,14 +1366,14 @@
       "cloudflare"
     ],
     "ease": 85,
-    "freeTier": "50M tokens free",
+    "freeTier": "200M tokens free (Voyage-4 family)",
     "rpm": "—",
     "rpd": "—",
-    "context": "50M",
+    "context": "200M",
     "expiry": "—",
     "status": "active",
     "signupUrl": "https://voyageai.com",
-    "dealId": null
+    "dealId": "voyage-ai"
   },
   {
     "id": "codeium",
@@ -1991,14 +1991,14 @@
       "none"
     ],
     "ease": 70,
-    "freeTier": "free tier",
+    "freeTier": "20K credits/mo",
     "rpm": "—",
-    "rpd": "—",
+    "rpd": "20K/mo",
     "context": "—",
-    "expiry": "—",
+    "expiry": "Monthly",
     "status": "active",
     "signupUrl": "https://cartesia.ai",
-    "dealId": null
+    "dealId": "cartesia"
   },
   {
     "id": "elevenlabs",

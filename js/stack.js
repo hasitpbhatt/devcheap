@@ -40,7 +40,7 @@
       label: 'AI app',
       blurb: 'An inference provider, an API key, plus the SaaS plumbing around it.',
       roles: [
-        { role: 'LLM API', match: { category: ['AI & LLM'], tag: 'llm' }, prefer: ['groq', 'cerebras', 'google-ai-studio', 'github-models', 'openrouter', 'together-ai'], must: true },
+        { role: 'LLM API', match: { category: ['AI & LLM'], tag: 'llm' }, prefer: ['groq', 'google-ai-studio', 'openrouter', 'megaseek', 'together-ai'], must: true },
         { role: 'Gateway', match: { type: 'LLM-Gateway' }, prefer: ['openrouter', 'litellm', 'pollinations'], must: false },
         { role: 'Database', match: { category: ['Database'] }, prefer: ['neon', 'supabase', 'turso'], must: true },
         { role: 'Hosting', match: { category: ['Hosting & Cloud'] }, prefer: ['cloudflare', 'vercel', 'render'], must: false },

@@ -71,13 +71,13 @@
     {
       "@type": "ListItem",
       "position": 6,
-      "url": "https://jina.ai",
+      "url": "https://devcheap.click/deals/jina-embeddings/",
       "name": "Jina Embeddings"
     },
     {
       "@type": "ListItem",
       "position": 7,
-      "url": "https://voyageai.com",
+      "url": "https://devcheap.click/deals/voyage-ai/",
       "name": "Voyage AI"
     },
     {
@@ -179,7 +179,7 @@
     {
       "@type": "ListItem",
       "position": 24,
-      "url": "https://cartesia.ai",
+      "url": "https://devcheap.click/deals/cartesia/",
       "name": "Cartesia"
     },
     {
@@ -270,9 +270,9 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "What is the easiest free LLM API to get started with?", "acceptedAnswer": { "@type": "Answer", "text": "The providers at the top of the table score 100 on Ease — you sign up with an email and get a key with no credit card or phone. Groq, OpenRouter, Cerebras, and Hugging Face Inference are the fastest paths from zero to a working chat/completions call. Google AI Studio also gives a free Gemini key, but it requires a Google account, and Google asks for a phone number on new accounts, so it sits one tier lower. Groq gives 14,400 requests/day on custom LPU hardware; Google AI Studio gives 1.5K requests/day on Gemini with a Google login." } },
-      { "@type": "Question", "name": "Which LLM APIs need no credit card?", "acceptedAnswer": { "@type": "Answer", "text": "Filter the table by 'No credit card' to see them all. The zero-friction tier (Ease 100) is entirely card-free: Groq, OpenRouter, Cerebras, Hugging Face, Pollinations, Lepton, and the gateway routers (bazaarlink, OrcaRouter, ZeroLimitAI) all issue keys without billing. Most 'no card' providers still ask for a payment method only when you exceed the free tier." } },
-      { "@type": "Question", "name": "What are the real rate limits on free LLM tiers?", "acceptedAnswer": { "@type": "Answer", "text": "They vary wildly and change often. As of our last check: Groq ~30–60 RPM / 14.4K RPD, Google AI Studio 5–30 RPM / 1.5K RPD, Cerebras ~1M tokens/day, OpenRouter 20 RPM / 50 RPD (1K after a $10 top-up), Cloudflare Workers AI 10K neurons/day. The RPM column is the free-tier request rate; always confirm on the provider's pricing page before you build a product on it." } },
+      { "@type": "Question", "name": "What is the easiest free LLM API to get started with?", "acceptedAnswer": { "@type": "Answer", "text": "The providers at the top of the table score 100 on Ease — you sign up with an email and get a key with no credit card or phone. Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun are the fastest paths from zero to a working chat/completions call. Google AI Studio also gives a free Gemini key, but it requires a Google account, and Google asks for a phone number on new accounts, so it sits one tier lower. Groq gives 14,400 requests/day on custom LPU hardware; Google AI Studio gives 1.5K requests/day on Gemini with a Google login." } },
+      { "@type": "Question", "name": "Which LLM APIs need no credit card?", "acceptedAnswer": { "@type": "Answer", "text": "Filter the table by 'No credit card' to see them all. The zero-friction tier (Ease 100) is entirely card-free for active LLM providers: Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun issue keys without billing (Deepgram and AssemblyAI on the speech side also score 100). Cerebras now asks for a card for its $5, 30-day credit (Ease 60), and Hugging Face's inference credits are PRO-only ($9/mo), so neither is zero-friction anymore. Most 'no card' providers still ask for a payment method only when you exceed the free tier." } },
+      { "@type": "Question", "name": "What are the real rate limits on free LLM tiers?", "acceptedAnswer": { "@type": "Answer", "text": "They vary wildly and change often. As of our last check: Groq ~30–60 RPM / 14.4K RPD, Google AI Studio 5–30 RPM / 1.5K RPD, OpenRouter 20 RPM / 50 RPD (1K after a $10 top-up), Cloudflare Workers AI 10K neurons/day, and Cerebras a $5 credit for 30 days (card required). Hugging Face no longer gives free inference credits — free accounts get Static Spaces and up to two ZeroGPU Spaces (5 GPU-minutes/day), while PRO includes $2 of inference credits. The RPM column is the free-tier request rate; always confirm on the provider's pricing page before you build a product on it." } },
       { "@type": "Question", "name": "Is OpenRouter the best LLM gateway?", "acceptedAnswer": { "@type": "Answer", "text": "OpenRouter is the most popular gateway because it puts 25+ free :free models behind one API key and one OpenAI-compatible endpoint. But it is not the only one. LiteLLM, Portkey AI, 9Router, OrcaRouter, and Pollinations offer similar 'one key, many models' access. If OpenRouter is down or rate-limited, the table shows a dozen drop-in alternatives with their own free tiers." } },
       { "@type": "Question", "name": "How do Chinese LLM providers compare for free tiers?", "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek gives 5M tokens/30 days with no phone number. Qwen (Alibaba) gives 70M signup tokens. Zhipu GLM, Baidu Qianfan, Tencent Hunyuan, iFlytek Spark, and SenseNova all offer free tokens — but most require real-name (KYC) verification, which drops their Ease score. SenseNova's beta is the rare exception with no real-name gate." } },
       { "@type": "Question", "name": "Where can I find the raw data?", "acceptedAnswer": { "@type": "Answer", "text": "The full dataset behind this table is published as machine-readable JSON at /data/llm-providers.json and summarized in llms.txt. Use it to build your own comparison tools — attribution is appreciated but not required." } }
@@ -413,32 +413,7 @@
         </div>
       </div>
 
-      <div class="hub-top5"><a class="hub-top5-card" href="https://stability.ai" target="_blank" rel="noopener noreferrer" data-llm="stability-ai">
-        <div class="rank">#1</div>
-        <div class="name">Stability AI</div>
-        <div class="ease"><span class="ease-badge ease-80">85</span></div>
-        <div class="ft">25 credits/mo</div>
-      </a><a class="hub-top5-card" href="https://getimg.ai" target="_blank" rel="noopener noreferrer" data-llm="getimg-ai">
-        <div class="rank">#2</div>
-        <div class="name">GetImg.ai</div>
-        <div class="ease"><span class="ease-badge ease-80">85</span></div>
-        <div class="ft">free tier</div>
-      </a><a class="hub-top5-card" href="https://voyageai.com" target="_blank" rel="noopener noreferrer" data-llm="voyage-ai">
-        <div class="rank">#3</div>
-        <div class="name">Voyage AI</div>
-        <div class="ease"><span class="ease-badge ease-80">85</span></div>
-        <div class="ft">50M tokens free</div>
-      </a><a class="hub-top5-card" href="https://ideogram.ai" target="_blank" rel="noopener noreferrer" data-llm="ideogram">
-        <div class="rank">#4</div>
-        <div class="name">Ideogram</div>
-        <div class="ease"><span class="ease-badge ease-80">80</span></div>
-        <div class="ft">free tier</div>
-      </a><a class="hub-top5-card" href="https://leonardo.ai" target="_blank" rel="noopener noreferrer" data-llm="leonardo-ai">
-        <div class="rank">#5</div>
-        <div class="name">Leonardo AI</div>
-        <div class="ease"><span class="ease-badge ease-80">80</span></div>
-        <div class="ft">150 tokens/day</div>
-      </a></div>
+      <div class="hub-top5"></div>
 
       <div class="hub-cta-inline" id="hub-newsletter">
         <form class="newsletter-form hub-newsletter-form" novalidate>
@@ -567,24 +542,24 @@
           </tr>
           <tr data-name="jina embeddings" data-type="Embeddings" data-ease="80" data-isllm="0" data-gates="cloudflare,captcha,phone">
             <td>6</td>
-            <td><a class="hub-prov" href="https://jina.ai" target="_blank" rel="noopener noreferrer" data-llm="jina-embeddings">Jina Embeddings<span class="ext">↗</span></a></td>
+            <td><a class="hub-prov" href="/deals/jina-embeddings/">Jina Embeddings</a></td>
             <td class="hub-type">Embeddings</td>
             <td><span class="ease-badge ease-80">80</span></td>
             <td><span class="gate-chip">cloudflare</span><span class="gate-chip">captcha</span><span class="gate-chip">phone</span></td>
-            <td>1M tokens free</td>
+            <td>10M tokens per API key (non-commercial)</td>
             <td>500</td>
-            <td>1M tokens</td>
+            <td>10M tokens</td>
             <td><span class="status-pill st-active">active</span></td>
           </tr>
           <tr data-name="voyage ai" data-type="Embeddings" data-ease="85" data-isllm="0" data-gates="cloudflare">
             <td>7</td>
-            <td><a class="hub-prov" href="https://voyageai.com" target="_blank" rel="noopener noreferrer" data-llm="voyage-ai">Voyage AI<span class="ext">↗</span></a></td>
+            <td><a class="hub-prov" href="/deals/voyage-ai/">Voyage AI</a></td>
             <td class="hub-type">Embeddings</td>
             <td><span class="ease-badge ease-80">85</span></td>
             <td><span class="gate-chip">cloudflare</span></td>
-            <td>50M tokens free</td>
+            <td>200M tokens free (Voyage-4 family)</td>
             <td>—</td>
-            <td>50M</td>
+            <td>200M</td>
             <td><span class="status-pill st-active">active</span></td>
           </tr>
           <tr data-name="qdrant" data-type="Embeddings" data-ease="70" data-isllm="0" data-gates="cloudflare,card">
@@ -765,11 +740,11 @@
           </tr>
           <tr data-name="cartesia" data-type="Speech" data-ease="70" data-isllm="0" data-gates="none">
             <td>24</td>
-            <td><a class="hub-prov" href="https://cartesia.ai" target="_blank" rel="noopener noreferrer" data-llm="cartesia">Cartesia<span class="ext">↗</span></a></td>
+            <td><a class="hub-prov" href="/deals/cartesia/">Cartesia</a></td>
             <td class="hub-type">Speech</td>
             <td><span class="ease-badge ease-70">70</span></td>
             <td><span class="gate-chip gate-none">No gate</span></td>
-            <td>free tier</td>
+            <td>20K credits/mo</td>
             <td>—</td>
             <td>—</td>
             <td><span class="status-pill st-active">active</span></td>
@@ -890,13 +865,15 @@
 
       <section class="hub-content" aria-label="LLM provider guide">
         <h2 class="hub-section-title">The 5 fastest free LLM APIs (no card, no KYC)</h2>
-        <p>You want a working chat or completions call in under two minutes. Five providers score 100 on our Ease scale: email signup, instant key, zero billing. Here they are, with the real free-tier numbers we verified. For the broader landscape, our <a href="/articles/best-free-ai-apis/">Best Free AI APIs</a> guide ranks providers by use case, and <a href="/articles/how-to-pick-free-llm-api/">How to pick a free LLM API</a> walks the tradeoffs.</p>
+        <p>You want a working chat or completions call in under two minutes. Five active LLM providers score 100 on our Ease scale: email signup, instant key, zero billing. Here they are, with the free-tier numbers we verified — and two former mainstays that have since added a gate. For the broader landscape, our <a href="/articles/best-free-ai-apis/">Best Free AI APIs</a> guide ranks providers by use case, and <a href="/articles/how-to-pick-free-llm-api/">How to pick a free LLM API</a> walks the tradeoffs.</p>
         <ul class="hub-list">
           <li><a href="/deals/groq/">Groq</a> — 30–60 RPM and 14,400 requests/day on LPU hardware. No card. The fastest raw free tier in the table.</li>
-          <li><a href="/deals/google-ai-studio/">Google AI Studio</a> — 5–30 RPM / 1,500 requests/day on Gemini, 1M–2M context. Requires a Google account (new accounts need a phone).</li>
           <li><a href="/deals/openrouter/">OpenRouter</a> — one key, 25+ free <code>:free</code> models behind an OpenAI-compatible endpoint. 20 RPM / 50 RPD.</li>
-          <li><a href="/deals/cerebras/">Cerebras</a> — ~1M tokens/day (about $15 of inference) on Llama and Qwen. No card.</li>
-          <li><a href="/deals/huggingface-providers/">Hugging Face Inference</a> — 100+ open models, $0.10/mo routing, 300 requests/hour serverless.</li>
+          <li>Pollinations AI — OpenAI-compatible text and image API; a key is required and free balance comes from Quests. Zero-price image models run 20 RPM / 2,000 requests per 24 hours.</li>
+          <li>bazaarlink — instant key, no auth, 10 RPM / 130 RPD across its free gateway models.</li>
+          <li>BlockRun — 8 models unlimited, no throttle, no card.</li>
+          <li><a href="/deals/cerebras/">Cerebras</a> — now gated: a $5 credit that expires in 30 days, card required (Ease 60). Fast Wafer-Scale inference, but no longer a standing free tier.</li>
+          <li><a href="/deals/huggingface-free/">Hugging Face</a> — free accounts get Static Spaces and up to two ZeroGPU Spaces (5 GPU-minutes/day); inference credits are PRO-only ($2/mo included on the $9/mo plan).</li>
         </ul>
 
         <h2 class="hub-section-title">OpenRouter alternatives: one key, many models</h2>
@@ -904,10 +881,10 @@
         <ul class="hub-list">
           <li><a href="/deals/openrouter/">OpenRouter</a> — the baseline: 25+ free models, 1K RPD after a $10 top-up.</li>
           <li>LiteLLM — self-hosted proxy for 100+ LLMs, unlimited, no free-tier cap (you pay the upstream provider).</li>
-          <li>Pollinations — unlimited, no auth, text and image from a URL.</li>
+          <li>Pollinations AI — OpenAI-compatible text and image gateway; a key is required and free balance comes from Quests.</li>
           <li>OrcaRouter, bazaarlink, 9Router, Portkey AI, OmniRoute — gateways with 40–250 providers and free tiers.</li>
         </ul>
-        <p>Pick a gateway when you want to swap models without rewiring your code. Pick a direct provider (Groq, Cerebras) when you want one model at maximum speed.</p>
+        <p>Pick a gateway when you want to swap models without rewiring your code. Pick a direct provider (Groq, Z.AI) when you want one model at maximum speed.</p>
 
         <h2 class="hub-section-title">Free image, speech, and embedding APIs</h2>
         <p>The table is not just LLMs. The same Ease score applies to the rest of the AI stack:</p>
@@ -915,7 +892,7 @@
           <li><a href="/deals/deepgram/">Deepgram</a> — $200 credit for speech-to-text.</li>
           <li><a href="/deals/assemblyai/">AssemblyAI</a> — $50 credit, 5 concurrent streams.</li>
           <li><a href="/deals/elevenlabs/">ElevenLabs</a> — 10,000 characters/month on the free plan.</li>
-          <li>Embeddings: Voyage AI (50M tokens), Jina (1M tokens), Pinecone and Weaviate (free vector stores).</li>
+          <li>Embeddings: Voyage AI (200M tokens on the Voyage-4 family), Jina (10M tokens per API key, non-commercial), Pinecone and Weaviate (free vector stores).</li>
           <li>Images: Recraft, Freepik, Leonardo AI (150 tokens/day), Ideogram all run free tiers.</li>
         </ul>
 
@@ -951,15 +928,15 @@
         <h2 class="hub-section-title">Frequently Asked Questions</h2>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">What is the easiest free LLM API to get started with?</button>
-          <div class="faq-answer" aria-hidden="true">The providers at the top of the table score 100 on Ease — you sign up with an email and get a key with no credit card or phone. Groq, OpenRouter, Cerebras, and Hugging Face Inference are the fastest paths from zero to a working <code>chat/completions</code> call. Google AI Studio also gives a free Gemini key, but it requires a Google account, and Google asks for a phone number on new accounts, so it sits one tier lower. Groq gives 14,400 requests/day on custom LPU hardware; Google AI Studio gives 1.5K requests/day on Gemini with a Google login.</div>
+          <div class="faq-answer" aria-hidden="true">The providers at the top of the table score 100 on Ease — you sign up with an email and get a key with no credit card or phone. Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun are the fastest paths from zero to a working <code>chat/completions</code> call. Google AI Studio also gives a free Gemini key, but it requires a Google account, and Google asks for a phone number on new accounts, so it sits one tier lower. Groq gives 14,400 requests/day on custom LPU hardware; Google AI Studio gives 1.5K requests/day on Gemini with a Google login.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">Which LLM APIs need no credit card?</button>
-          <div class="faq-answer" aria-hidden="true">Filter the table by "No credit card" to see them all. The zero-friction tier (Ease 100) is entirely card-free: Groq, OpenRouter, Cerebras, Hugging Face, Pollinations, Lepton, and the gateway routers (bazaarlink, OrcaRouter, ZeroLimitAI) all issue keys without billing. Most "no card" providers still ask for a payment method only when you exceed the free tier.</div>
+          <div class="faq-answer" aria-hidden="true">Filter the table by "No credit card" to see them all. The zero-friction tier (Ease 100) is entirely card-free for active LLM providers: Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun issue keys without billing (Deepgram and AssemblyAI on the speech side also score 100). Cerebras now asks for a card for its $5, 30-day credit (Ease 60), and Hugging Face's inference credits are PRO-only ($9/mo), so neither is zero-friction anymore. Most "no card" providers still ask for a payment method only when you exceed the free tier.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">What are the real rate limits on free LLM tiers?</button>
-          <div class="faq-answer" aria-hidden="true">They vary wildly and change often. As of our last check: Groq ~30–60 RPM / 14.4K RPD, Google AI Studio 5–30 RPM / 1.5K RPD, Cerebras ~1M tokens/day, OpenRouter 20 RPM / 50 RPD (1K after a $10 top-up), Cloudflare Workers AI 10K neurons/day. The "RPM" column is the free-tier request rate; always confirm on the provider's pricing page before you build a product on it.</div>
+          <div class="faq-answer" aria-hidden="true">They vary wildly and change often. As of our last check: Groq ~30–60 RPM / 14.4K RPD, Google AI Studio 5–30 RPM / 1.5K RPD, OpenRouter 20 RPM / 50 RPD (1K after a $10 top-up), Cloudflare Workers AI 10K neurons/day, and Cerebras a $5 credit for 30 days (card required). Hugging Face no longer gives free inference credits — free accounts get Static Spaces and up to two ZeroGPU Spaces (5 GPU-minutes/day), while PRO includes $2 of inference credits. The "RPM" column is the free-tier request rate; always confirm on the provider's pricing page before you build a product on it.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">Is OpenRouter the best LLM gateway?</button>
@@ -976,7 +953,7 @@
       </section>
 
       <p class="hub-note">
-        DevCheap is editorial. Provider names that link to a <a href="/#deals">DevCheap deal page</a> may be partner/affiliate links, in which case the deal page carries our full disclosure. External "visit" links open the provider's site directly. Ease scores and rate limits reflect our last verification pass and drift over time — always confirm on the provider's site before relying on a free tier in production. Last verified Dec 23, 2026.
+        DevCheap is editorial. Provider names that link to a <a href="/#deals">DevCheap deal page</a> may be partner/affiliate links, in which case the deal page carries our full disclosure. External "visit" links open the provider's site directly. Ease scores and rate limits reflect our last verification pass and drift over time — always confirm on the provider's site before relying on a free tier in production. Last verified Dec 24, 2026.
       </p>
     </main>
 
@@ -995,7 +972,7 @@
     </footer>
   </div>
 
-  <script id="hub-data" type="application/json">[{"id":"stability-ai","name":"Stability AI","domain":"stability.ai","isLLM":false,"type":"Image","gates":["cloudflare"],"ease":85,"freeTier":"25 credits/mo","rpm":"—","rpd":"25/mo","context":"—","expiry":"Monthly","status":"active","signupUrl":"https://stability.ai","dealId":null},{"id":"ideogram","name":"Ideogram","domain":"ideogram.ai","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":80,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://ideogram.ai","dealId":null},{"id":"leonardo-ai","name":"Leonardo AI","domain":"leonardo.ai","isLLM":false,"type":"Image","gates":["none"],"ease":80,"freeTier":"150 tokens/day","rpm":"—","rpd":"150/day","context":"—","expiry":"Daily","status":"active","signupUrl":"https://leonardo.ai","dealId":null},{"id":"deepai","name":"DeepAI","domain":"deepai.org","isLLM":false,"type":"Image","gates":["none"],"ease":80,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://deepai.org","dealId":null},{"id":"getimg-ai","name":"GetImg.ai","domain":"getimg.ai","isLLM":false,"type":"Image","gates":["cloudflare"],"ease":85,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://getimg.ai","dealId":null},{"id":"jina-embeddings","name":"Jina Embeddings","domain":"jina.ai","isLLM":false,"type":"Embeddings","gates":["cloudflare","captcha","phone"],"ease":80,"freeTier":"1M tokens free","rpm":"500","rpd":"—","context":"1M tokens","expiry":"—","status":"active","signupUrl":"https://jina.ai","dealId":null},{"id":"voyage-ai","name":"Voyage AI","domain":"voyageai.com","isLLM":false,"type":"Embeddings","gates":["cloudflare"],"ease":85,"freeTier":"50M tokens free","rpm":"—","rpd":"—","context":"50M","expiry":"—","status":"active","signupUrl":"https://voyageai.com","dealId":null},{"id":"qdrant","name":"Qdrant","domain":"qdrant.tech","isLLM":false,"type":"Embeddings","gates":["cloudflare","card"],"ease":70,"freeTier":"free tier, card","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"gated","signupUrl":"https://qdrant.tech","dealId":null},{"id":"pinecone","name":"Pinecone","domain":"pinecone.io","isLLM":false,"type":"Embeddings","gates":["none"],"ease":70,"freeTier":"free tier (Starter)","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://pinecone.io","dealId":null},{"id":"weaviate","name":"Weaviate","domain":"weaviate.io","isLLM":false,"type":"Embeddings","gates":["cloudflare"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://weaviate.io","dealId":null},{"id":"milvus","name":"Milvus","domain":"milvus.io","isLLM":false,"type":"Embeddings","gates":["cloudflare"],"ease":70,"freeTier":"free tier (Zilliz)","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://milvus.io","dealId":null},{"id":"mixedbread","name":"Mixedbread","domain":"mixedbread.ai","isLLM":false,"type":"Embeddings","gates":["none"],"ease":70,"freeTier":"free tier (embeddings)","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://mixedbread.ai","dealId":null},{"id":"imaginepro","name":"ImaginePro","domain":"imaginepro.ai","isLLM":false,"type":"Image","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://imaginepro.ai","dealId":null},{"id":"playground-ai","name":"Playground AI","domain":"playground.ai","isLLM":false,"type":"Image","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://playground.ai","dealId":null},{"id":"nightcafe","name":"NightCafe","domain":"nightcafe.studio","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":70,"freeTier":"free credits daily","rpm":"—","rpd":"daily","context":"—","expiry":"Daily","status":"active","signupUrl":"https://nightcafe.studio","dealId":null},{"id":"tensor-art","name":"Tensor.art","domain":"tensor.art","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://tensor.art","dealId":null},{"id":"civitai","name":"Civitai","domain":"civitai.com","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://civitai.com","dealId":null},{"id":"seaart","name":"SeaArt","domain":"seaart.ai","isLLM":false,"type":"Image","gates":["cloudflare"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://seaart.ai","dealId":null},{"id":"pixai","name":"PixAI","domain":"pixai.art","isLLM":false,"type":"Image","gates":["cloudflare","oauth","phone"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://pixai.art","dealId":null},{"id":"krea-ai","name":"Krea AI","domain":"krea.ai","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://krea.ai","dealId":null},{"id":"modelslab","name":"ModelsLab","domain":"modelslab.com","isLLM":false,"type":"Image","gates":["cloudflare","oauth","card"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"gated","signupUrl":"https://modelslab.com","dealId":null},{"id":"recraft","name":"Recraft","domain":"recraft.ai","isLLM":false,"type":"Image","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://recraft.ai","dealId":null},{"id":"freepik","name":"Freepik","domain":"freepik.com","isLLM":false,"type":"Image","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://freepik.com","dealId":null},{"id":"cartesia","name":"Cartesia","domain":"cartesia.ai","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://cartesia.ai","dealId":null},{"id":"elevenlabs","name":"ElevenLabs","domain":"elevenlabs.io","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier (10K chars/mo)","rpm":"—","rpd":"10K chars","context":"—","expiry":"Monthly","status":"active","signupUrl":"https://elevenlabs.io","dealId":"elevenlabs"},{"id":"fish-audio","name":"Fish Audio","domain":"fish.audio","isLLM":false,"type":"Speech","gates":["cloudflare","oauth"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://fish.audio","dealId":null},{"id":"resemble-ai","name":"Resemble AI","domain":"resemble.ai","isLLM":false,"type":"Speech","gates":["cloudflare","card"],"ease":70,"freeTier":"free tier, card","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"gated","signupUrl":"https://resemble.ai","dealId":null},{"id":"murf-ai","name":"Murf AI","domain":"murf.ai","isLLM":false,"type":"Speech","gates":["cloudflare","phone"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"gated","signupUrl":"https://murf.ai","dealId":null},{"id":"playht","name":"PlayHT","domain":"play.ht","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://play.ht","dealId":null},{"id":"gradium","name":"Gradium","domain":"gradium.ai","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://gradium.ai","dealId":null},{"id":"lovo-ai","name":"Lovo AI","domain":"lovo.ai","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://lovo.ai","dealId":null},{"id":"wellsaid-labs","name":"WellSaid Labs","domain":"wellsaidlabs.com","isLLM":false,"type":"Speech","gates":["cloudflare"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://wellsaidlabs.com","dealId":null},{"id":"speechify","name":"Speechify","domain":"speechify.com","isLLM":false,"type":"Speech","gates":["cloudflare"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://speechify.com","dealId":null},{"id":"upstash-vector","name":"Upstash Vector","domain":"upstash.com","isLLM":false,"type":"Embeddings","gates":["cloudflare"],"ease":65,"freeTier":"free tier (vector)","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://upstash.com","dealId":"upstash"}]</script>
+  <script id="hub-data" type="application/json">[{"id":"stability-ai","name":"Stability AI","domain":"stability.ai","isLLM":false,"type":"Image","gates":["cloudflare"],"ease":85,"freeTier":"25 credits/mo","rpm":"—","rpd":"25/mo","context":"—","expiry":"Monthly","status":"active","signupUrl":"https://stability.ai","dealId":null},{"id":"ideogram","name":"Ideogram","domain":"ideogram.ai","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":80,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://ideogram.ai","dealId":null},{"id":"leonardo-ai","name":"Leonardo AI","domain":"leonardo.ai","isLLM":false,"type":"Image","gates":["none"],"ease":80,"freeTier":"150 tokens/day","rpm":"—","rpd":"150/day","context":"—","expiry":"Daily","status":"active","signupUrl":"https://leonardo.ai","dealId":null},{"id":"deepai","name":"DeepAI","domain":"deepai.org","isLLM":false,"type":"Image","gates":["none"],"ease":80,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://deepai.org","dealId":null},{"id":"getimg-ai","name":"GetImg.ai","domain":"getimg.ai","isLLM":false,"type":"Image","gates":["cloudflare"],"ease":85,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://getimg.ai","dealId":null},{"id":"jina-embeddings","name":"Jina Embeddings","domain":"jina.ai","isLLM":false,"type":"Embeddings","gates":["cloudflare","captcha","phone"],"ease":80,"freeTier":"10M tokens per API key (non-commercial)","rpm":"500","rpd":"—","context":"10M tokens","expiry":"—","status":"active","signupUrl":"https://jina.ai","dealId":"jina-embeddings"},{"id":"voyage-ai","name":"Voyage AI","domain":"voyageai.com","isLLM":false,"type":"Embeddings","gates":["cloudflare"],"ease":85,"freeTier":"200M tokens free (Voyage-4 family)","rpm":"—","rpd":"—","context":"200M","expiry":"—","status":"active","signupUrl":"https://voyageai.com","dealId":"voyage-ai"},{"id":"qdrant","name":"Qdrant","domain":"qdrant.tech","isLLM":false,"type":"Embeddings","gates":["cloudflare","card"],"ease":70,"freeTier":"free tier, card","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"gated","signupUrl":"https://qdrant.tech","dealId":null},{"id":"pinecone","name":"Pinecone","domain":"pinecone.io","isLLM":false,"type":"Embeddings","gates":["none"],"ease":70,"freeTier":"free tier (Starter)","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://pinecone.io","dealId":null},{"id":"weaviate","name":"Weaviate","domain":"weaviate.io","isLLM":false,"type":"Embeddings","gates":["cloudflare"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://weaviate.io","dealId":null},{"id":"milvus","name":"Milvus","domain":"milvus.io","isLLM":false,"type":"Embeddings","gates":["cloudflare"],"ease":70,"freeTier":"free tier (Zilliz)","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://milvus.io","dealId":null},{"id":"mixedbread","name":"Mixedbread","domain":"mixedbread.ai","isLLM":false,"type":"Embeddings","gates":["none"],"ease":70,"freeTier":"free tier (embeddings)","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://mixedbread.ai","dealId":null},{"id":"imaginepro","name":"ImaginePro","domain":"imaginepro.ai","isLLM":false,"type":"Image","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://imaginepro.ai","dealId":null},{"id":"playground-ai","name":"Playground AI","domain":"playground.ai","isLLM":false,"type":"Image","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://playground.ai","dealId":null},{"id":"nightcafe","name":"NightCafe","domain":"nightcafe.studio","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":70,"freeTier":"free credits daily","rpm":"—","rpd":"daily","context":"—","expiry":"Daily","status":"active","signupUrl":"https://nightcafe.studio","dealId":null},{"id":"tensor-art","name":"Tensor.art","domain":"tensor.art","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://tensor.art","dealId":null},{"id":"civitai","name":"Civitai","domain":"civitai.com","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://civitai.com","dealId":null},{"id":"seaart","name":"SeaArt","domain":"seaart.ai","isLLM":false,"type":"Image","gates":["cloudflare"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://seaart.ai","dealId":null},{"id":"pixai","name":"PixAI","domain":"pixai.art","isLLM":false,"type":"Image","gates":["cloudflare","oauth","phone"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://pixai.art","dealId":null},{"id":"krea-ai","name":"Krea AI","domain":"krea.ai","isLLM":false,"type":"Image","gates":["cloudflare","captcha"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://krea.ai","dealId":null},{"id":"modelslab","name":"ModelsLab","domain":"modelslab.com","isLLM":false,"type":"Image","gates":["cloudflare","oauth","card"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"gated","signupUrl":"https://modelslab.com","dealId":null},{"id":"recraft","name":"Recraft","domain":"recraft.ai","isLLM":false,"type":"Image","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://recraft.ai","dealId":null},{"id":"freepik","name":"Freepik","domain":"freepik.com","isLLM":false,"type":"Image","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://freepik.com","dealId":null},{"id":"cartesia","name":"Cartesia","domain":"cartesia.ai","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"20K credits/mo","rpm":"—","rpd":"20K/mo","context":"—","expiry":"Monthly","status":"active","signupUrl":"https://cartesia.ai","dealId":"cartesia"},{"id":"elevenlabs","name":"ElevenLabs","domain":"elevenlabs.io","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier (10K chars/mo)","rpm":"—","rpd":"10K chars","context":"—","expiry":"Monthly","status":"active","signupUrl":"https://elevenlabs.io","dealId":"elevenlabs"},{"id":"fish-audio","name":"Fish Audio","domain":"fish.audio","isLLM":false,"type":"Speech","gates":["cloudflare","oauth"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://fish.audio","dealId":null},{"id":"resemble-ai","name":"Resemble AI","domain":"resemble.ai","isLLM":false,"type":"Speech","gates":["cloudflare","card"],"ease":70,"freeTier":"free tier, card","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"gated","signupUrl":"https://resemble.ai","dealId":null},{"id":"murf-ai","name":"Murf AI","domain":"murf.ai","isLLM":false,"type":"Speech","gates":["cloudflare","phone"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"gated","signupUrl":"https://murf.ai","dealId":null},{"id":"playht","name":"PlayHT","domain":"play.ht","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://play.ht","dealId":null},{"id":"gradium","name":"Gradium","domain":"gradium.ai","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://gradium.ai","dealId":null},{"id":"lovo-ai","name":"Lovo AI","domain":"lovo.ai","isLLM":false,"type":"Speech","gates":["none"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://lovo.ai","dealId":null},{"id":"wellsaid-labs","name":"WellSaid Labs","domain":"wellsaidlabs.com","isLLM":false,"type":"Speech","gates":["cloudflare"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://wellsaidlabs.com","dealId":null},{"id":"speechify","name":"Speechify","domain":"speechify.com","isLLM":false,"type":"Speech","gates":["cloudflare"],"ease":70,"freeTier":"free tier","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://speechify.com","dealId":null},{"id":"upstash-vector","name":"Upstash Vector","domain":"upstash.com","isLLM":false,"type":"Embeddings","gates":["cloudflare"],"ease":65,"freeTier":"free tier (vector)","rpm":"—","rpd":"—","context":"—","expiry":"—","status":"active","signupUrl":"https://upstash.com","dealId":"upstash"}]</script>
   <script>
     (function () {
       const data = JSON.parse(document.getElementById('hub-data').textContent);

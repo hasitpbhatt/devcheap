@@ -2,7 +2,7 @@
 
 > Curated deals, discounts, and free tiers for developers. Updated daily with verified listings across cloud, AI, DevOps, databases, and more.
 
-DevCheap tracks **355 deals** across **26 categories**. Every deal is manually reviewed, rated (1-10), and categorized. All deals include pricing, expiration dates, coupon codes, and affiliate tracking where available.
+DevCheap tracks **381 deals** across **26 categories**. Every deal is manually reviewed, rated (1-10), and categorized. All deals include pricing, expiration dates, coupon codes, and affiliate tracking where available.
 
 ## Featured
 - [Homepage — Browse All Deals](https://devcheap.click/): All active deals with filtering, search, and pagination
@@ -10,12 +10,12 @@ DevCheap tracks **355 deals** across **26 categories**. Every deal is manually r
 - [Raw Deal Data (JSONL)](https://devcheap.click/data/deals.jsonl): Full dataset for programmatic consumption
 
 ## Quick Stats
-- Total deals: **355**
+- Total deals: **381**
 - Categories: **26**
-- Top-rated deals (≥ 8.0): **58**
-- Expired deals: **340**
-- Pricing: free: 326, paid: 17, trial: 12
-- Last updated: 2026-12-23
+- Top-rated deals (≥ 8.0): **61**
+- Expired deals: **366**
+- Pricing: free: 349, paid: 17, trial: 15
+- Last updated: 2026-12-24
 
 ## Top Deals
 - [GitHub Student Developer Pack](https://education.github.com/pack) — The anchor student bundle. Verified students get GitHub Copilot, 1TB of storage, $200 in DigitalOcean credit, a free .TE… [rating: 9] [free] (no expiry) — [Details](https://devcheap.click/deals/github-student-pack/)
@@ -35,14 +35,15 @@ DevCheap tracks **355 deals** across **26 categories**. Every deal is manually r
 - [Kaggle GPU Quota](https://www.kaggle.com/docs/efficient-gpu-usage) — Kaggle notebooks include a recurring weekly free GPU allowance plus a separate TPU quota, with free datasets, competitio… [rating: 8.4] [free] (no expiry) — [Details](https://devcheap.click/deals/kaggle-gpu/)
 
 ## Categories
-- **AI & LLM** (58 deals, free: 56, trial: 2) — [Langfuse](https://devcheap.click/deals/langfuse/) [rating: 8.5, free]; [Anthropic Claude for Startups](https://devcheap.click/deals/anthropic-claude-startups/) [rating: 8.2, free]; [OpenAI Startup Credits](https://devcheap.click/deals/openai-startup-credits/) [rating: 8.2, free]
+- **AI & LLM** (68 deals, free: 63, trial: 5) — [Langfuse](https://devcheap.click/deals/langfuse/) [rating: 8.5, free]; [Anthropic Claude for Startups](https://devcheap.click/deals/anthropic-claude-startups/) [rating: 8.2, free]; [OpenAI Startup Credits](https://devcheap.click/deals/openai-startup-credits/) [rating: 8.2, free]
 - **Developer Tools** (57 deals, free: 53, paid: 3, trial: 1) — [Credit for Startups](https://devcheap.click/deals/credit-for-startups/) [rating: 8.5, free]; [Postman](https://devcheap.click/deals/postman-free/) [rating: 8.5, free]; [LaunchDarkly](https://devcheap.click/deals/launchdarkly/) [rating: 8.4, free]
 - **Database** (43 deals, free: 39, paid: 2, trial: 2) — [Neon Startup Credits](https://devcheap.click/deals/neon-startup-credits/) [rating: 8.3, free]; [Supabase](https://devcheap.click/deals/supabase/) [rating: 8.2, free]; [Turbopuffer for Startups](https://devcheap.click/deals/turbopuffer-startup-credits/) [rating: 8.2, free]
-- **Hosting & Cloud** (33 deals, free: 32, paid: 1) — [Netlify](https://devcheap.click/deals/netlify/) [rating: 8.4, free]; [Cloudflare](https://devcheap.click/deals/cloudflare/) [rating: 8.1, free]; [AWS Activate](https://devcheap.click/deals/aws-activate/) [rating: 8, free]
+- **Hosting & Cloud** (36 deals, free: 35, paid: 1) — [Netlify](https://devcheap.click/deals/netlify/) [rating: 8.4, free]; [Cloudflare](https://devcheap.click/deals/cloudflare/) [rating: 8.1, free]; [Render for Startups](https://devcheap.click/deals/render-startups/) [rating: 8.1, free]
 - **Monitoring** (19 deals, free: 18, trial: 1) — [Sentry](https://devcheap.click/deals/sentry-free/) [rating: 8.2, free]; [Langfuse Research Fast Grant](https://devcheap.click/deals/langfuse-research-fast-grant/) [rating: 7.8, free]; [Axiom](https://devcheap.click/deals/axiom/) [rating: 7.8, free]
+- **Open Source Programs** (16 deals, free: 16) — [GitLab for Open Source](https://devcheap.click/deals/gitlab-open-source/) [rating: 8.7, free]; [SignPath Foundation](https://devcheap.click/deals/signpath-foundation/) [rating: 8.4, free]; [Read the Docs Community](https://devcheap.click/deals/read-the-docs-community/) [rating: 8.3, free]
+- **GPU Compute** (15 deals, free: 10, paid: 4, trial: 1) — [Google TPU Research Cloud](https://devcheap.click/deals/google-tpu-research-cloud/) [rating: 8.8, free]; [EuroHPC AI Factories](https://devcheap.click/deals/eurohpc-ai-factories/) [rating: 8.6, free]; [Kaggle GPU Quota](https://devcheap.click/deals/kaggle-gpu/) [rating: 8.4, free]
 - **Auth** (14 deals, free: 14) — [WorkOS](https://devcheap.click/deals/workos/) [rating: 7.9, free]; [Auth0](https://devcheap.click/deals/auth0/) [rating: 7.8, free]; [Clerk](https://devcheap.click/deals/clerk/) [rating: 7.8, free]
-- **GPU Compute** (14 deals, free: 9, paid: 4, trial: 1) — [Google TPU Research Cloud](https://devcheap.click/deals/google-tpu-research-cloud/) [rating: 8.8, free]; [EuroHPC AI Factories](https://devcheap.click/deals/eurohpc-ai-factories/) [rating: 8.6, free]; [Kaggle GPU Quota](https://devcheap.click/deals/kaggle-gpu/) [rating: 8.4, free]
-- **Open Source Programs** (13 deals, free: 13) — [GitLab for Open Source](https://devcheap.click/deals/gitlab-open-source/) [rating: 8.7, free]; [SignPath Foundation](https://devcheap.click/deals/signpath-foundation/) [rating: 8.4, free]; [Read the Docs Community](https://devcheap.click/deals/read-the-docs-community/) [rating: 8.3, free]
+- **APIs & Search** (13 deals, free: 13) — [Firecrawl](https://devcheap.click/deals/firecrawl/) [rating: 8, free]; [Meilisearch Cloud Free](https://devcheap.click/deals/meilisearch-free/) [rating: 7.8, free]; [Browserbase](https://devcheap.click/deals/browserbase/) [rating: 7.8, free]
 - **Students & Education** (12 deals, free: 12) — [GitHub Student Developer Pack](https://devcheap.click/deals/github-student-pack/) [rating: 9, free]; [JetBrains Educational Licenses](https://devcheap.click/deals/jetbrains-students/) [rating: 8.6, free]; [Azure for Students](https://devcheap.click/deals/azure-for-students/) [rating: 8.4, free]
 - **APIs & Email** (11 deals, free: 11) — [Plunk](https://devcheap.click/deals/plunk/) [rating: 8.1, free]; [Mailgun](https://devcheap.click/deals/mailgun/) [rating: 7.7, free]; [Brevo](https://devcheap.click/deals/brevo/) [rating: 7.6, free]
 - **Web Analytics** (9 deals, free: 7, paid: 2) — [PostHog](https://devcheap.click/deals/posthog/) [rating: 8.2, free]; [Swetrix](https://devcheap.click/deals/swetrix/) [rating: 7.9, free]; [Fathom Analytics](https://devcheap.click/deals/fathom/) [rating: 7.6, paid]
@@ -51,44 +52,43 @@ DevCheap tracks **355 deals** across **26 categories**. Every deal is manually r
 - **Design & Collaboration** (8 deals, free: 7, trial: 1) — [Figma](https://devcheap.click/deals/figma/) [rating: 8.4, free]; [Miro](https://devcheap.click/deals/miro/) [rating: 7.3, free]; [Penpot](https://devcheap.click/deals/penpot/) [rating: 7.3, free]
 - **Security** (8 deals, free: 8) — [Semgrep](https://devcheap.click/deals/semgrep/) [rating: 7.9, free]; [Socket](https://devcheap.click/deals/socket/) [rating: 7.7, free]; [GitGuardian](https://devcheap.click/deals/gitguardian/) [rating: 7.6, free]
 - **Productivity** (6 deals, free: 4, trial: 2) — [Notion](https://devcheap.click/deals/notion/) [rating: 8.5, trial]; [Airtable](https://devcheap.click/deals/airtable/) [rating: 7.5, free]; [Plane](https://devcheap.click/deals/plane/) [rating: 7.5, trial]
-- **APIs & Search** (5 deals, free: 5) — [Meilisearch Cloud Free](https://devcheap.click/deals/meilisearch-free/) [rating: 7.8, free]; [AIsa for Startups](https://devcheap.click/deals/aisa-for-startups/) [rating: 7.6, free]; [Searlo](https://devcheap.click/deals/searlo-free-credits/) [rating: 7.4, free]
 - **CI/CD** (5 deals, free: 5) — [CircleCI Startup Credits](https://devcheap.click/deals/circleci-startup/) [rating: 8, free]; [Codemagic](https://devcheap.click/deals/codemagic/) [rating: 7.8, free]; [Bitrise](https://devcheap.click/deals/bitrise/) [rating: 7.3, free]
 - **Storage & Cloud** (4 deals, free: 4) — [Cloudflare R2](https://devcheap.click/deals/cloudflare-r2/) [rating: 8, free]; [Backblaze B2](https://devcheap.click/deals/backblaze-b2/) [rating: 7.1, free]; [IDrive Cloud Backup](https://devcheap.click/deals/idrive-cloud-backup/) [rating: 6.9, free]
 - **Customer Support** (4 deals, free: 3, trial: 1) — [Slack](https://devcheap.click/deals/slack-free/) [rating: 7.8, free]; [OneSignal](https://devcheap.click/deals/onesignal/) [rating: 7.5, trial]; [Intercom Early Stage](https://devcheap.click/deals/intercom-early-stage/) [rating: 7.3, free]
 - **Startup Perks** (4 deals, free: 4) — [Mercury Perks](https://devcheap.click/deals/mercury-perks/) [rating: 7.7, free]; [Notion for Startups](https://devcheap.click/deals/notion-for-startups/) [rating: 7.5, free]; [Brex Startup Perks](https://devcheap.click/deals/brex-perks/) [rating: 7.3, free]
 - **Testing & QA** (3 deals, free: 3) — [Cypress](https://devcheap.click/deals/cypress/) [rating: 7.5, free]; [Qase](https://devcheap.click/deals/qase-test-management/) [rating: 7.4, free]; [BrowserStack](https://devcheap.click/deals/browserstack/) [rating: 7.1, free]
+- **Media & Images** (3 deals, free: 3) — [Sightengine](https://devcheap.click/deals/sightengine/) [rating: 7.2, free]; [ImageKit](https://devcheap.click/deals/imagekit/) [rating: 7, free]; [Cloudinary](https://devcheap.click/deals/cloudinary/) [rating: 6.9, free]
 - **Domains & Hosting** (2 deals, paid: 1, free: 1) — [Cloudflare Registrar](https://devcheap.click/deals/cloudflare-registrar/) [rating: 7.5, paid]; [IONOS](https://devcheap.click/deals/ionos/) [rating: 6.5, free]
-- **Media & Images** (2 deals, free: 2) — [ImageKit](https://devcheap.click/deals/imagekit/) [rating: 7, free]; [Cloudinary](https://devcheap.click/deals/cloudinary/) [rating: 6.9, free]
 - **AI** (2 deals, free: 2) — [Gamma](https://devcheap.click/deals/gamma/) [rating: 8.5, free]; [DeepLearning.AI](https://devcheap.click/deals/deeplearning-ai/) [rating: 7.5, free]
 - **Sales & Marketing** (1 deals, trial: 1) — [Tenjin](https://devcheap.click/deals/tenjin/) [rating: 7, trial]
 
 ## Alternatives
 Side-by-side comparisons for popular tools — each links to a curated page of verified alternatives in the same category:
 - [GitHub Student Developer Pack Alternatives](https://devcheap.click/alternatives/github-student-developer-pack/): 11 comparable Students & Education deals with verified pricing
-- [Google TPU Research Cloud Alternatives](https://devcheap.click/alternatives/google-tpu-research-cloud/): 13 comparable GPU Compute deals with verified pricing
-- [GitLab for Open Source Alternatives](https://devcheap.click/alternatives/gitlab-for-open-source/): 12 comparable Open Source Programs deals with verified pricing
+- [Google TPU Research Cloud Alternatives](https://devcheap.click/alternatives/google-tpu-research-cloud/): 14 comparable GPU Compute deals with verified pricing
+- [GitLab for Open Source Alternatives](https://devcheap.click/alternatives/gitlab-for-open-source/): 15 comparable Open Source Programs deals with verified pricing
 - [JetBrains Educational Licenses Alternatives](https://devcheap.click/alternatives/jetbrains-educational-licenses/): 11 comparable Students & Education deals with verified pricing
-- [EuroHPC AI Factories Alternatives](https://devcheap.click/alternatives/eurohpc-ai-factories/): 13 comparable GPU Compute deals with verified pricing
+- [EuroHPC AI Factories Alternatives](https://devcheap.click/alternatives/eurohpc-ai-factories/): 14 comparable GPU Compute deals with verified pricing
 - [Credit for Startups Alternatives](https://devcheap.click/alternatives/credit-for-startups/): 56 comparable Developer Tools deals with verified pricing
 - [Gamma Alternatives](https://devcheap.click/alternatives/gamma/): 1 comparable AI deals with verified pricing
 - [Notion Alternatives](https://devcheap.click/alternatives/notion/): 5 comparable Productivity deals with verified pricing
 - [Postman Alternatives](https://devcheap.click/alternatives/postman/): 56 comparable Developer Tools deals with verified pricing
-- [Langfuse Alternatives](https://devcheap.click/alternatives/langfuse/): 57 comparable AI & LLM deals with verified pricing
+- [Langfuse Alternatives](https://devcheap.click/alternatives/langfuse/): 67 comparable AI & LLM deals with verified pricing
 - [Figma Alternatives](https://devcheap.click/alternatives/figma/): 7 comparable Design & Collaboration deals with verified pricing
 - [LaunchDarkly Alternatives](https://devcheap.click/alternatives/launchdarkly/): 56 comparable Developer Tools deals with verified pricing
-- [Netlify Alternatives](https://devcheap.click/alternatives/netlify/): 32 comparable Hosting & Cloud deals with verified pricing
+- [Netlify Alternatives](https://devcheap.click/alternatives/netlify/): 35 comparable Hosting & Cloud deals with verified pricing
 - [Azure for Students Alternatives](https://devcheap.click/alternatives/azure-for-students/): 11 comparable Students & Education deals with verified pricing
-- [Kaggle GPU Quota Alternatives](https://devcheap.click/alternatives/kaggle-gpu-quota/): 13 comparable GPU Compute deals with verified pricing
+- [Kaggle GPU Quota Alternatives](https://devcheap.click/alternatives/kaggle-gpu-quota/): 14 comparable GPU Compute deals with verified pricing
 - [RevenueCat Alternatives](https://devcheap.click/alternatives/revenuecat/): 8 comparable APIs & Payments deals with verified pricing
-- [RunPod Startup Program Alternatives](https://devcheap.click/alternatives/runpod-startup-program/): 13 comparable GPU Compute deals with verified pricing
-- [SignPath Foundation Alternatives](https://devcheap.click/alternatives/signpath-foundation/): 12 comparable Open Source Programs deals with verified pricing
+- [RunPod Startup Program Alternatives](https://devcheap.click/alternatives/runpod-startup-program/): 14 comparable GPU Compute deals with verified pricing
+- [SignPath Foundation Alternatives](https://devcheap.click/alternatives/signpath-foundation/): 15 comparable Open Source Programs deals with verified pricing
 - [Neon Startup Credits Alternatives](https://devcheap.click/alternatives/neon-startup-credits/): 42 comparable Database deals with verified pricing
 - [Figma for Education Alternatives](https://devcheap.click/alternatives/figma-for-education/): 11 comparable Students & Education deals with verified pricing
 - [n8n Alternatives](https://devcheap.click/alternatives/n8n/): 8 comparable Self-Hosted Tools deals with verified pricing
-- [Nebius for Startups Alternatives](https://devcheap.click/alternatives/nebius-for-startups/): 13 comparable GPU Compute deals with verified pricing
-- [Read the Docs Community Alternatives](https://devcheap.click/alternatives/read-the-docs-community/): 12 comparable Open Source Programs deals with verified pricing
-- [Anthropic Claude for Startups Alternatives](https://devcheap.click/alternatives/anthropic-claude-for-startups/): 57 comparable AI & LLM deals with verified pricing
-- [OpenAI Startup Credits Alternatives](https://devcheap.click/alternatives/openai-startup-credits/): 57 comparable AI & LLM deals with verified pricing
+- [Nebius for Startups Alternatives](https://devcheap.click/alternatives/nebius-for-startups/): 14 comparable GPU Compute deals with verified pricing
+- [Read the Docs Community Alternatives](https://devcheap.click/alternatives/read-the-docs-community/): 15 comparable Open Source Programs deals with verified pricing
+- [Anthropic Claude for Startups Alternatives](https://devcheap.click/alternatives/anthropic-claude-for-startups/): 67 comparable AI & LLM deals with verified pricing
+- [OpenAI Startup Credits Alternatives](https://devcheap.click/alternatives/openai-startup-credits/): 67 comparable AI & LLM deals with verified pricing
 
 ## LLM Providers
 A directory of LLM, image, speech, and embedding API providers ranked by an Ease score (how fast you get an API key with just email), with free-tier value, rate limits, and signup gates. The hub is the centerpiece of DevCheap's LLM coverage.
@@ -101,9 +101,9 @@ A directory of LLM, image, speech, and embedding API providers ranked by an Ease
 - [BlockRun](https://devcheap.click/llm-providers/) — Ease 100, 8 models unlimited, no throttle [none]
 - [Glhf.chat](https://devcheap.click/llm-providers/) — Ease 100, 2 models unlimited [none]
 - [Groq](https://devcheap.click/llm-providers/) — Ease 100, quota 30 RPM / 14.4K RPD (≈$15–50/mo) [none]
-- [Lepton AI](https://devcheap.click/llm-providers/) — Ease 100, free tier available [none]
+- [Lepton AI](https://devcheap.click/llm-providers/) — Ease 100, retired — service discontinued [none]
 - [OpenRouter](https://devcheap.click/llm-providers/) — Ease 100, 25+ :free models, 50 RPD → 1K RPD after $10 [none]
-- [Pollinations AI](https://devcheap.click/llm-providers/) — Ease 100, unlimited, no auth [none]
+- [Pollinations AI](https://devcheap.click/llm-providers/) — Ease 100, key required; free balance via Quests [none]
 - [bazaarlink](https://devcheap.click/llm-providers/) — Ease 100, instant key, no auth [none]
 - [GitHub Models](https://devcheap.click/llm-providers/) — Ease 100, retired Jul 30, 2026 — service discontinued [none]
 - [Kilo Code Gateway](https://devcheap.click/llm-providers/) — Ease 95, 11 models, no key, per-IP [none]
@@ -127,7 +127,7 @@ A directory of LLM, image, speech, and embedding API providers ranked by an Ease
 
 ## About
 - **Site**: [devcheap.click](https://devcheap.click/)
-- **Deal count**: 355
+- **Deal count**: 381
 - **Categories**: 26
 - **Content**: Deals are added and updated continuously. Each deal has a dedicated detail page with description, pricing, coupon code, and affiliate link.
 - **Pricing types**: free, paid, trial
