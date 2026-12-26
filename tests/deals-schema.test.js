@@ -283,7 +283,7 @@ describe('deal eligibility schema', () => {
         expect(t[key].trim().length, `${deal.id} terms.${key} empty`).toBeGreaterThan(0);
       });
       if (t.trial !== undefined) {
-        expect([true, 'string'], `${deal.id} terms.trial`).toContain(typeof t.trial);
+        expect(t.trial === true || typeof t.trial === 'string', `${deal.id} terms.trial must be true or a non-empty string`).toBe(true);
         if (typeof t.trial === 'string') expect(t.trial.trim().length, `${deal.id} terms.trial empty`).toBeGreaterThan(0);
       }
 

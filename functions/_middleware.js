@@ -131,10 +131,11 @@ export async function onRequest(context) {
   const accept = request.headers.get('Accept') || '';
   const url = new URL(request.url);
 
-  const comparisonMatch = url.pathname.match(/^\/deals\/([^/]+)\/vs\/[^/]+\/?$/);
+  const comparisonMatch = url.pathname.match(/^\/deals\/([^/]+)\/vs\/[^/]+(?:\/.*)?$/);
   const comparisonCategory = comparisonMatch && COMPARISON_CATEGORIES[comparisonMatch[1]];
-  if (comparisonCategory && (request.method === 'GET' || request.method === 'HEAD')) {
-    return Response.redirect(new URL(comparisonCategory, url.origin), 301);
+  if (comparisonCategory) {
+    // Match the permanent _redirects behavior for every request method.
+    return Response.redirect(new URL(comparisonCategory, request.url), 301);
   }
 
   // Skip well-known routes, API routes, and non-HTML assets — let their own handlers serve them

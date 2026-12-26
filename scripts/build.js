@@ -1858,9 +1858,13 @@ const productJson = {
   await fs.writeFile(dealsJsonPath, JSON.stringify(deals, null, 2).replace(/\n/g, '\r\n'), 'utf-8');
   console.log(`✅ Generated data/deals.json (${deals.length} deals).`);
 
-    // 7. Generate feed.xml from deals.jsonl. The Node generator works in
-    // every build environment and keeps the RSS output in sync automatically.
-    execSync('node scripts/generate-feed.js', { stdio: 'inherit' });
+    // 7. Generate feed.xml from deals.jsonl. RSS is a required build artifact:
+    // fail with context rather than silently leaving a stale feed behind.
+    try {
+      execSync('node scripts/generate-feed.js', { stdio: 'inherit' });
+    } catch (error) {
+      throw new Error(`RSS feed generation failed; build stopped: ${error.message}`);
+    }
     console.log('✅ Generated feed.xml from deals.jsonl.');
 
     // 8. Generate archive.html — low-value deals kept linkable but off the homepage

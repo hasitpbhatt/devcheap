@@ -5,7 +5,13 @@ import path from 'path';
 const deals = fs.readFileSync(path.resolve('data/deals.jsonl'), 'utf-8')
   .split('\n').filter(Boolean).map(line => JSON.parse(line));
 const byId = Object.fromEntries(deals.map(deal => [deal.id, deal]));
-const text = id => [byId[id].deal, byId[id].desc, byId[id].why].join(' ');
+const text = id => {
+  const deal = byId[id];
+  return [deal.deal, deal.desc, deal.why, deal.terms, deal.eligibility]
+    .filter(value => value !== undefined)
+    .map(value => typeof value === 'string' ? value : JSON.stringify(value))
+    .join(' ');
+};
 
 describe('persona offer corrections', () => {
   it('keeps startup credit amounts and application gates accurate', () => {
