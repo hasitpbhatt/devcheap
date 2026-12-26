@@ -4,7 +4,7 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/hasitpbhatt/devcheap)](https://github.com/hasitpbhatt/devcheap/commits/main)
 [![Deployed](https://img.shields.io/badge/Cloudflare%20Pages-Deployed-brightgreen)](https://devcheap.click)
 
-Curated developer deals, promos, and free tiers for cloud, databases, APIs, AI & LLM, and dev tools — **381 deals** across **26 categories**. Six **Top Picks** (hand-curated, affiliate-supported) sit above the full grid.
+Curated developer deals, promos, and free tiers for cloud, databases, APIs, AI & LLM, and dev tools — **383 cataloged entries**, including **367 active deals**, across **26 categories**. Six **Top Picks** (hand-curated, affiliate-supported) sit above the full grid.
 
 The site is built and operated under a documented 6-month strategy with a 5-person committee model (Mitchell / Dharmesh / Lenny / Bret / Sahil). For the strategic frame, decision criteria, and the editorial voice rules, see:
 
@@ -29,7 +29,7 @@ devcheap/
 ├── .github/workflows/   # CI/deploy pipelines (Cloudflare Pages)
 ├── css/                 # Stylesheets (light/dark theme)
 ├── data/
-│   ├── deals.jsonl      # Deal database (JSONL format, 381 lines)
+│   ├── deals.jsonl      # Deal database (JSONL format, 383 lines)
 │   └── deals.json       # Same data as a plain JSON array (auto-generated via build.js — do not hand-edit)
 ├── functions/api/       # Cloudflare Functions (email subscribe)
 ├── js/                  # Search, category filter, affiliate tracking
@@ -41,7 +41,7 @@ devcheap/
 ├── CONTRIBUTING.md      # Contribution guide
 ├── README.md            # This file
 ├── index.html           # Main page
-├── feed.xml             # RSS feed (auto-generated from deals.jsonl via scripts/generate-feed.ps1)
+├── feed.xml             # RSS feed (auto-generated from deals.jsonl via scripts/generate-feed.js)
 ├── category/             # Category SEO landing pages (auto-generated via build.js — do not hand-edit)
 ├── sitemap.xml          # Sitemap (auto-generated from deals.jsonl via scripts/build.js — do not hand-edit)
 └── package.json         # Scripts: validate, test, lint
@@ -51,27 +51,27 @@ devcheap/
 
 ## Categories
 
-| Category | Deals |
+| Category | Active deals |
 |---|---|
-| AI & LLM | 68 |
-| Developer Tools | 57 |
+| AI & LLM | 57 |
+| Developer Tools | 55 |
 | Database | 43 |
-| Hosting & Cloud | 36 |
+| Hosting & Cloud | 35 |
 | Monitoring | 19 |
 | Auth | 14 |
 | GPU Compute | 15 |
 | Open Source Programs | 16 |
 | Students & Education | 12 |
-| APIs & Email | 11 |
+| APIs & Email | 13 |
 | APIs & Payments | 9 |
 | Self-Hosted Tools | 9 |
 | Web Analytics | 9 |
-| Design & Collaboration | 8 |
+| Design & Collaboration | 7 |
 | Security | 8 |
 | Productivity | 6 |
 | APIs & Search | 13 |
 | CI/CD | 5 |
-| Customer Support | 4 |
+| Customer Support | 3 |
 | Startup Perks | 4 |
 | Storage & Cloud | 4 |
 | Testing & QA | 3 |
@@ -121,16 +121,16 @@ Affiliated Top Picks render with a gradient accent on the left edge; non-affilia
 
 `data/deals.jsonl` is the source of truth — one JSON object per line — and it is the published dataset: `js/search.js` fetches it directly, and `_headers` serves it with permissive CORS so anyone can build on it. `npm run build` also emits the same array as `data/deals.json` for consumers that would rather not parse JSONL.
 
-Beyond the catalog fields, each deal may carry a structured eligibility block. It is deliberately fields rather than prose, so the pages stay filterable and every claim is traceable to a source.
+Beyond the catalog fields, each deal may carry a structured eligibility block. Typed requirements stay filterable, while `summary` gives readers a concise access warning; every claim remains traceable to a source.
 
 | Field | Meaning |
 |---|---|
-| `offer_type` | `credits` \| `free_plan` \| `allocation` \| `membership` \| `stepped_discount` \| `discount` \| `spend_match`. A `discount` is a percentage off; `credits` is a balance. They are kept distinct on purpose. |
+| `offer_type` | `credits` \| `directory` \| `free_plan` \| `allocation` \| `membership` \| `stepped_discount` \| `discount` \| `spend_match`. A `discount` is a percentage off; `credits` is a balance; `directory` links to separately governed programs. |
 | `value` | `{ headline, usd, unit }` — the headline shown on the card, plus a nullable machine-readable amount. A null `usd` must carry a null `unit`. |
-| `eligibility` | `audience[]`, `stage_max`, `funding_max_usd`, `company_age_max_years`, `employees_max`, `incorporation_required`, `referral_required`, `partner_code_required`, `geo_allow[]`, `geo_exclude[]`, `new_customers_only`, `company_email_required`, `card_required` |
-| `terms` | `expiry_days`, `activation_window_days`, `stackable`, `post_credit_billing`, `renewable` |
+| `eligibility` | `audience[]`, `stage_max`, `funding_max_usd`, `company_age_max_years`, `employees_max`, `incorporation_required`, `referral_required`, `partner_code_required`, `geo_allow[]`, `geo_exclude[]`, `new_customers_only`, `company_email_required`, `card_required`, `requirements[]`, `summary` |
+| `terms` | `expiry_days`, `activation_window_days`, `stackable`, `post_credit_billing`, `renewable`, `trial`, `plan`, `quota_scope`, `overage`, `payment`, `application_review`, `data_use`, `renewal`, `support`, `distribution` |
 | `gates` | `card`, `phone`, `kyc`, `oauth`, `captcha` (each `true`/`false`/`null`) and `ease_score` (0–100) |
-| `verification` | `verified_at` (ISO date), `source_url` (the page where the offer is stated), `verified_by` |
+| `verification` | `verified_at` (ISO date), `source_url` (the page where the offer is stated), optional `additional_source_url`, `verified_by` |
 | `claim` | `url` plus `method`: `link` \| `coupon` \| `form` \| `application` \| `self-serve` \| `none` |
 | `status` | `active` \| `unverified` \| `paused` \| `retired` |
 | `disclosure` | `editorial` \| `affiliate` — must agree with `has_affiliate` |
@@ -138,9 +138,9 @@ Beyond the catalog fields, each deal may carry a structured eligibility block. I
 Two rules matter more than the rest:
 
 1. **A gate you have not established stays `null`, never `false`.** Card, phone, and KYC badges render only for a known value, so the absence of a "No credit card" chip is never read as a promise.
-2. **A gate you know is `true` is published anyway.** Six live deals require a card (two retired rows keep the gate on record); those get a "Card required" badge instead of being quietly omitted.
+2. **A gate you know is `true` is published anyway.** Rows with a verified card requirement get a "Card required" badge instead of being quietly omitted. Conditional requirements belong in `eligibility.requirements` or `terms.payment`, not in a blanket gate.
 
-`status: "retired"` is how a dead offer is handled. The deal keeps its detail page, its `/r/` redirect, its `/alternatives/` page, and its sitemap entries — that URL has SEO value and inbound links — but it drops out of the homepage grid, Top Picks, comparison pages, and related-deals lists. It stays in the archive list carrying a **Retired** badge, and its claim button is replaced with a non-clickable "No longer available". Retiring a deal is therefore *not* the same as deleting it, and the build does not prune its directories.
+`status: "retired"` is how a dead offer is handled. The deal keeps its detail page, its `/r/` redirect, its `/alternatives/` page, and its sitemap entries — that URL has SEO value and inbound links — but it drops out of the homepage grid, Top Picks and related-deals lists. It stays in the archive list carrying a **Retired** badge, and its claim button is replaced with a non-clickable "No longer available". Retiring a deal is therefore *not* the same as deleting it, and the build does not prune its directories.
 
 ---
 
@@ -164,8 +164,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Quick checklist:
 
 1. Add/update deal in `data/deals.jsonl`
 2. `npm run validate:jsonl && npm test`
-3. `npm run build` (regenerates `index.html`, `deals/<id>/index.html`, and `sitemap.xml`)
-4. `pwsh scripts/generate-feed.ps1` (regenerate RSS feed; the build does NOT cover it)
+3. `npm run build` (regenerates pages, data mirrors, sitemap, LLM summary, and `feed.xml`)
+4. `node scripts/generate-feed.js` (optional standalone RSS regeneration)
 5. Update README deal count + category table if counts changed
 6. Commit and push
 

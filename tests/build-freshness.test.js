@@ -17,21 +17,25 @@ const REDIRECTS_DIR = path.join(ROOT, 'r');
 const deals = fs.readFileSync(DEALS_PATH, 'utf-8')
   .split('\n').filter(Boolean).map(l => JSON.parse(l));
 const dealCount = deals.length;
+const activeDealCount = deals.filter(d =>
+  (!d.status || d.status === 'active')
+  && (!d.expires || new Date(d.expires).getTime() >= Date.now())
+).length;
 const dealIds = new Set(deals.map(d => d.id));
 
 describe('build freshness', () => {
-  it('homepage hero stat matches deals.jsonl count', () => {
+  it('homepage hero stat matches the active deal count', () => {
     const html = fs.readFileSync(INDEX_PATH, 'utf-8');
     const match = html.match(/id="stat-deals"[^>]*data-prefix="">([^<]+)<\/span>/);
     expect(match, 'stat-deals span not found in index.html').not.toBeNull();
-    expect(parseInt(match[1], 10)).toBe(dealCount);
+    expect(parseInt(match[1], 10)).toBe(activeDealCount);
   });
 
   it('homepage "active deals" count line matches', () => {
     const html = fs.readFileSync(INDEX_PATH, 'utf-8');
     const match = html.match(/id="deals-count"[^>]*>([^<]+)<\/p>/);
     expect(match, 'deals-count element not found').not.toBeNull();
-    expect(parseInt(match[1], 10)).toBe(dealCount);
+    expect(parseInt(match[1], 10)).toBe(activeDealCount);
   });
 
   it('sitemap.xml contains <url> for homepage, every deal, category, and article page', () => {

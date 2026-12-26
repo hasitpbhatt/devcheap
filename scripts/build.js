@@ -59,7 +59,8 @@ function generateFallbackFaqs(deal) {
   const hasExpiry = !!deal.expires;
   const needsCoupon = deal.code && !deal.code.toLowerCase().includes('automatic') && !deal.code.toLowerCase().includes('link');
   const needsStartup = deal.tags && deal.tags.toLowerCase().includes('startup-only');
-  const needsCC = deal.tags && deal.tags.toLowerCase().includes('cc-required');
+  const requiresCard = deal.gates?.card === true;
+  const noCardRequired = deal.gates?.card === false;
 
   if (isFree) {
     faqs.push({
@@ -96,18 +97,18 @@ function generateFallbackFaqs(deal) {
   } else {
     faqs.push({
       q: `How do I get started with ${deal.name}?`,
-      a: `Visit the ${deal.name} website and sign up.${deal.code && deal.code.toLowerCase().includes('automatic') ? ' The discount is applied automatically via the link.' : ''}${!needsCC ? ' No credit card is required to start.' : ''}`
+      a: `Visit the ${deal.name} website and sign up.${deal.code && deal.code.toLowerCase().includes('automatic') ? ' The discount is applied automatically via the link.' : ''}${noCardRequired ? ' No credit card is required to start.' : ''}`
     });
   }
 
-  if (needsCC) {
+  if (requiresCard) {
     faqs.push({
       q: `Does ${deal.name} require a credit card?`,
-      a: `Yes, ${deal.name} requires a credit card to sign up. You won't be charged as long as you stay within the free tier limits. Set up budget alerts or spending limits to avoid surprise charges.`
+      a: `Yes, ${deal.name} lists a credit-card requirement for signup or activation. Check the provider's current billing and free-tier terms before you start.`
     });
   }
 
-  if (isLifetime && !needsCC) {
+  if (isLifetime && !requiresCard) {
     faqs.push({
       q: `Is the ${deal.name} lifetime deal worth it?`,
       a: `A one-time payment of ${dealDesc.replace(/^.*?(\$[\d.]+).*$/, '$1')} breaks even against typical monthly subscriptions ($10-30/month) in just a few months. If you need the tool for more than 3-6 months, the lifetime deal provides significant long-term savings.`
@@ -216,6 +217,39 @@ function isRetiredDeal(deal) {
   return deal.status === 'retired';
 }
 
+// Live offers are the only rows eligible for recommendation surfaces. Rows
+// without a status are treated as active for compatibility with older data.
+function isLiveDeal(deal) {
+  return (!deal.status || deal.status === 'active')
+    && (!deal.expires || new Date(deal.expires).getTime() >= Date.now());
+}
+
+const REQUIREMENT_LABELS = {
+  aws_paid_account: 'Paid-tier AWS account required',
+  portfolio_org_id: 'Activate Provider Org ID required for Portfolio tier',
+  billing_account_id: '18-character Google Cloud billing account ID required',
+  business_email: 'Business email must match the company website domain',
+  application_review: 'Provider application review required',
+  osi_license: 'Every project must use an OSI-approved license',
+  public_source: 'Source and GitLab namespace must be publicly visible',
+  nonprofit_only: 'No profit from services or add-ons; donations are allowed',
+  annual_renewal: 'Membership must be renewed annually',
+  hardware: 'Apple Silicon Mac running macOS Tahoe 26 or later',
+  ai_subscription: 'AI subscription required for Bitrig Pro',
+  apple_developer: 'Apple Developer account only required for TestFlight/App Store distribution',
+  overage_payment: 'Payment setup required only for optional trial overage',
+  work_email: 'Work/company email required',
+  phone: 'Phone number required at signup',
+  project_verification: 'Some projects require Google verification',
+  model_dependent: 'Free access depends on the selected model',
+  paid_upgrade: 'Payment method required to upgrade',
+  organization_limits: 'Limits vary by organization and model',
+};
+
+function requirementLabel(requirement) {
+  return REQUIREMENT_LABELS[requirement] || requirement.replaceAll('_', ' ');
+}
+
 // Only facts we actually hold get a badge. A null gate renders nothing, so the
 // absence of a 'No credit card' chip is never read as a promise.
 function gateBadges(deal) {
@@ -225,6 +259,15 @@ function gateBadges(deal) {
   if (g.card === true) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Card required' });
   if (g.phone === true) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Phone required' });
   if (g.kyc === true) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'KYC required' });
+  if (g.oauth === true) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Account/OAuth required' });
+  if (g.captcha === true) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Captcha' });
+  if (deal.terms?.trial) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Trial' });
+  const requirements = deal.eligibility?.requirements || [];
+  if (requirements.includes('hardware')) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Special hardware' });
+  if (requirements.includes('ai_subscription')) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'AI subscription for Pro' });
+  if (requirements.includes('application_review')) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Application review' });
+  if (requirements.includes('project_verification')) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Possible verification' });
+  if (requirements.includes('paid_upgrade')) badges.push({ cls: 'deal-card-tag-gate-warn', label: 'Payment for upgrade' });
   return badges;
 }
 
@@ -241,6 +284,7 @@ function renderCardBadges(deal) {
 
 const OFFER_TYPE_LABEL = {
   credits: 'Credits',
+  directory: 'Credit directory',
   free_plan: 'Free plan',
   allocation: 'Compute allocation',
   membership: 'Membership',
@@ -269,6 +313,10 @@ function eligibilityRows(deal) {
   if (el.new_customers_only === true) rows.push(['New customers', 'Yes — existing accounts are not eligible']);
   if (el.referral_required === true) rows.push(['Referral', 'Required']);
   if (el.incorporation_required === true) rows.push(['Incorporation', 'Required']);
+  if (el.company_email_required === true) rows.push(['Email', 'Work/company email required; personal email domains are rejected']);
+  if (Array.isArray(el.requirements)) {
+    el.requirements.forEach((requirement) => rows.push(['Requirement', requirementLabel(requirement)]));
+  }
   if (typeof el.funding_max_usd === 'number') {
     rows.push(['Funding ceiling', `$${el.funding_max_usd.toLocaleString('en-US')} raised`]);
   }
@@ -279,6 +327,16 @@ function eligibilityRows(deal) {
   if (terms.stackable === true) rows.push(['Stackable', 'Yes — combines with other offers']);
   if (terms.stackable === false) rows.push(['Stackable', 'No']);
   if (terms.renewable === true) rows.push(['Renewable', 'Yes']);
+  if (terms.trial) rows.push(['Trial', terms.trial === true ? 'Time-limited trial; not a recurring free plan' : terms.trial]);
+  if (terms.plan) rows.push(['Plan', terms.plan]);
+  if (terms.quota_scope) rows.push(['Quota scope', terms.quota_scope]);
+  if (terms.overage) rows.push(['Overage', terms.overage]);
+  if (terms.payment) rows.push(['Payment', terms.payment]);
+  if (terms.application_review) rows.push(['Application review', terms.application_review]);
+  if (terms.data_use) rows.push(['Data use', terms.data_use]);
+  if (terms.renewal) rows.push(['Renewal', terms.renewal]);
+  if (terms.support) rows.push(['Support', terms.support]);
+  if (terms.distribution) rows.push(['Distribution', terms.distribution]);
   if (terms.post_credit_billing) rows.push(['After the credits', terms.post_credit_billing]);
   return rows;
 }
@@ -297,13 +355,17 @@ function renderEligibilityPanel(deal) {
 
   const chips = [];
   gates.forEach(b => chips.push(`<span class="eligibility-chip ${b.cls === 'deal-card-tag-gate-ok' ? 'eligibility-chip-ok' : 'eligibility-chip-warn'}">${escapeHtml(b.label)}</span>`));
-  if (typeof g.ease_score === 'number') chips.push(`<span class="eligibility-chip">Ease score ${g.ease_score}/100</span>`);
   if (g.card === null || g.card === undefined) chips.push('<span class="eligibility-chip">Card requirement not confirmed</span>');
+  if (typeof g.ease_score === 'number') chips.push(`<span class="eligibility-chip">Ease score ${g.ease_score}/100</span>`);
   const chipsHtml = chips.length ? `<div class="eligibility-chips">${chips.join('')}</div>` : '';
 
   const v = deal.verification || {};
-  const sourceHtml = v.source_url
-    ? `<p class="eligibility-source">Terms checked against <a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer nofollow">${escapeHtml(v.source_url)}</a>${v.verified_at ? ` on ${escapeHtml(v.verified_at)}` : ''}. Eligibility is the provider's, not ours — confirm before you apply.</p>`
+  const sourceUrls = [v.source_url, v.additional_source_url].filter(Boolean);
+  const sourceLinks = sourceUrls.map(url =>
+    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer nofollow">${escapeHtml(url)}</a>`
+  ).join(' and ');
+  const sourceHtml = sourceUrls.length
+    ? `<p class="eligibility-source">Terms checked against ${sourceLinks}${v.verified_at ? ` on ${escapeHtml(v.verified_at)}` : ''}. Eligibility is the provider's, not ours — confirm before you apply.</p>`
     : '<p class="eligibility-source">Eligibility is the provider\'s, not ours — confirm the terms before you apply.</p>';
 
   return `      <section class="deal-eligibility">
@@ -339,6 +401,8 @@ function renderDealCard(deal, isNested = false) {
 
   const expiresHTML = deal.expires ? `<span class="deal-card-expires">Expires ${escapeHtml(deal.expires)}</span>` : '';
   const whyHTML = deal.why ? `<p class="deal-card-why">${escapeHtml(deal.why)}</p>` : '';
+  const accessSummaryHTML = deal.eligibility?.summary ? `<p class="deal-card-access">${escapeHtml(deal.eligibility.summary)}</p>` : '';
+  const whyAndAccessHTML = [whyHTML, accessSummaryHTML].filter(Boolean).join('\n        ');
   
   const isRecommended = deal.tags && deal.tags.toLowerCase().includes('recommended');
   const recommendedBadge = isRecommended ? `<span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>` : '';
@@ -365,7 +429,7 @@ function renderDealCard(deal, isNested = false) {
         </div>
         <div class="deal-card-deal">${escapeHtml(sanitizeDealValue(deal.deal))}</div>
         ${recommendedBadge}${spotlightBadge}
-        ${whyHTML}
+        ${whyAndAccessHTML}
         <p class="deal-card-desc">${escapeHtml(deal.desc)}</p>
         <div class="deal-card-tags">${programHTML}${cardBadgesHTML}${tagsHTML}${expiresHTML}</div>
         <div class="deal-card-footer">
@@ -379,10 +443,16 @@ function renderTopPickCard(deal) {
   const trackedUrl = buildTrackedUrl(deal);
   const isPromoAutomatic = deal.code ? (deal.code.toLowerCase().includes('automatic') || deal.code.toLowerCase().includes('link')) : false;
   const affiliateClass = deal.has_affiliate ? ' top-picks-card--affiliate' : '';
-  const couponBtn = isPromoAutomatic
-    ? `<button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled>${escapeHtml(deal.code)}</button>`
-    : `<button class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}">Copy Code</button>`;
+  const hasCode = typeof deal.code === 'string' && deal.code.trim() !== '';
+  const couponBtn = !hasCode
+    ? ''
+    : isPromoAutomatic
+      ? `<button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled>${escapeHtml(deal.code)}</button>`
+      : `<button class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}">Copy Code</button>`;
   const expiresHTML = deal.expires ? `<span class="top-picks-card-expires">Ends ${escapeHtml(deal.expires)}</span>` : '';
+  const whyHTML = deal.why ? `<p class="top-picks-card-why">${escapeHtml(deal.why)}</p>` : '';
+  const accessSummaryHTML = deal.eligibility?.summary ? `<p class="top-picks-card-access">${escapeHtml(deal.eligibility.summary)}</p>` : '';
+  const whyAndAccessHTML = [whyHTML, accessSummaryHTML].filter(Boolean).join('\n          ');
   return `
       <article class="top-picks-card${affiliateClass}">
         <div class="top-picks-card-rank">
@@ -393,7 +463,7 @@ function renderTopPickCard(deal) {
           <span class="top-picks-card-cat">${escapeHtml(deal.category)}</span>
           <h3 class="top-picks-card-title"><a href="deals/${deal.id}/">${escapeHtml(deal.name)}</a></h3>
           <div class="top-picks-card-deal">${escapeHtml(sanitizeDealValue(deal.deal))}</div>
-          ${deal.why ? `<p class="top-picks-card-why">${escapeHtml(deal.why)}</p>` : ''}
+          ${whyAndAccessHTML}
         </div>
         <div class="top-picks-card-footer">
           <a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}">Claim Deal</a>
@@ -500,7 +570,7 @@ async function generateAggregatePages(ROOT_DIR, deals) {
     };
 
     const relatedDealIds = articleDealSlugs[article.slug] || [];
-    const relatedDeals = deals.filter(d => relatedDealIds.includes(d.id));
+    const relatedDeals = deals.filter(d => relatedDealIds.includes(d.id) && isLiveDeal(d));
     const relatedDealsCards = relatedDeals.map(d => renderDealCard(d)).join('\n')
       .replace(/href="deals\//g, 'href="/deals/');
     const articleHasAffiliate = relatedDeals.some(d => d.has_affiliate);
@@ -578,7 +648,7 @@ async function generateAggregatePages(ROOT_DIR, deals) {
         <p>${escapeHtml(article.intro)}</p>
       </div>
       ${sectionsHtml}
-      ${['best-free-ai-apis', 'how-to-pick-free-llm-api'].includes(article.slug) ? `<p style="margin-top:28px;font-size:14.5px;color:var(--text-secondary)">Want the same providers ranked by how fast you actually get a key — no credit card, no KYC paths flagged? See our <a href="/llm-providers/">LLM Providers directory</a>, which ranks ${LLM_PROVIDER_COUNT} providers by signup friction.</p>` : ''}
+      ${['best-free-ai-apis', 'how-to-pick-free-llm-api'].includes(article.slug) ? `<p style="margin-top:28px;font-size:14.5px;color:var(--text-secondary)">Want the same providers ranked by how fast you actually get a key — with no-card and no-KYC filters? See our <a href="/llm-providers/">LLM Providers directory</a>, which ranks ${LLM_PROVIDER_COUNT} providers by signup friction.</p>` : ''}
       <section class="article-deals">
         <h2>Relevant Deals</h2>
         <div class="deals-grid">${relatedDealsCards}</div>
@@ -619,7 +689,7 @@ async function generateCategoryPages(ROOT_DIR, deals) {
   const promises = cats.map(async (cat) => {
     const slug = categorySlug(cat);
     const seo = categorySEO[cat.toLowerCase()] || defaultSEO;
-    const catDeals = deals.filter(d => d.category === cat)
+    const catDeals = deals.filter(d => d.category === cat && isLiveDeal(d))
       .sort((a, b) => (b.rating || 0) - (a.rating || 0));
 
     const freeCount = catDeals.filter(d => d.pricing === 'free').length;
@@ -735,9 +805,9 @@ async function generateAlternativePages(ROOT_DIR, deals) {
   const promises = deals.map(async (deal) => {
     // Alternatives = same-category deals (exclude self), capped at 10.
     // Fall back to other categories if fewer than 3 share the category.
-    let alts = deals.filter(d => d.category === deal.category && d.id !== deal.id);
+    let alts = deals.filter(d => d.category === deal.category && d.id !== deal.id && isLiveDeal(d));
     if (alts.length < 3) {
-      const extra = deals.filter(d => d.category !== deal.category && d.id !== deal.id);
+      const extra = deals.filter(d => d.category !== deal.category && d.id !== deal.id && isLiveDeal(d));
       alts = [...alts, ...extra].slice(0, 10);
     } else {
       alts = alts.slice(0, 10);
@@ -1075,16 +1145,16 @@ async function generateLlmProviderPages(ROOT_DIR) {
 
   const hubMeta = {
     title: 'LLM Providers Compared — Free Tiers, Rate Limits & Ease of Signup (2026) | DevCheap',
-    metaDesc: `${providers.length} LLM, image, speech & embedding API providers ranked by ease of signup — no credit card and no KYC paths flagged. Free-tier value, RPM rate limits, context windows, OpenRouter alternatives, and signup gates (card, phone, KYC, captcha) for each.`,
+    metaDesc: `${providers.length} LLM, image, speech & embedding API providers ranked by ease of signup, with free-tier terms, rate-limit guidance, context windows, and signup gates (card, phone, KYC, captcha) for each.`,
     h1: 'LLM Providers, ranked by how fast you get a key',
-    intro: `Most "free" LLM APIs make you fight a Cloudflare challenge, hand over a credit card, or pass KYC before you get a key. We ranked ${providers.length} providers by an Ease score — how fast you actually reach your first API call with just an email. Filter by gate, type, or free-tier rate limits and skip the ones that waste your afternoon.`,
+    intro: `Most "free" LLM APIs make you fight a Cloudflare challenge, hand over a credit card, or pass KYC before you get a key. We ranked ${providers.length} providers by an Ease score — how fast you reach your first API call. Filter by gate, type, or free-tier terms; account, verification, and paid-upgrade requirements can still apply.`,
     canonical: 'https://devcheap.click/llm-providers/',
     jsonName: 'LLM Providers — Ranked by How Easy They Are to Use (Free Tiers, Rate Limits, Gates)',
-    jsonDesc: 'A directory of LLM, image, speech, and embedding API providers ranked by an Ease score (how fast you get an API key with just email), with free-tier value, rate limits, and signup gates.',
+    jsonDesc: 'A directory of LLM, image, speech, and embedding API providers ranked by an Ease score (signup friction), with free-tier terms, rate-limit guidance, and signup gates.',
     breadcrumbTail: '',
     tableHeading: '<h2 class="hub-section-title" id="all-providers">All providers, ranked by Ease score</h2>',
     clickCategory: 'LLM Providers',
-    skipGate: { href: '/llm-providers/no-credit-card/', label: 'Skip the gate: no-card APIs →' }
+    skipGate: { href: '/llm-providers/no-credit-card/', label: 'No card gate listed →' }
   };
   await fs.writeFile(path.join(hubDir, 'index.html'), buildHtml(providers, hubMeta), 'utf-8');
   console.log(`✅ Generated LLM Providers hub with ${providers.length} providers at /llm-providers/`);
@@ -1092,16 +1162,16 @@ async function generateLlmProviderPages(ROOT_DIR) {
   const subPages = [
     {
       slug: 'no-credit-card',
-      name: 'No Credit Card',
+      name: 'No Card Gate Listed',
       filter: (p) => !p.gates.includes('card'),
-      title: 'LLM & AI APIs With No Credit Card — Free Tiers, No Billing (2026) | DevCheap',
-      metaDesc: 'Free LLM, image, speech, and embedding APIs that need no credit card — just an email. Ranked by Ease score with free-tier value and rate limits for each.',
-      h1: 'Free LLM & AI APIs with no credit card',
-      intro: 'Every provider below issues a key with just an email — no billing, no $0 pre-auth hold. We filtered the full directory down to the zero-card set so you can start building today.',
-      jsonName: 'No-Credit-Card LLM & AI APIs — Ranked by Ease',
-      jsonDesc: 'Free LLM, image, speech, and embedding API providers that require no credit card, ranked by Ease score.',
-      tableHeading: '<h2 class="hub-section-title" id="no-card">No-credit-card providers, ranked by Ease score</h2>',
-      clickCategory: 'LLM Providers / No Credit Card',
+      title: 'Free LLM & AI APIs Without a Listed Card Gate — Free Tiers (2026) | DevCheap',
+      metaDesc: 'Free LLM, image, speech, and embedding APIs without a card gate listed. Account, phone, verification, and paid-upgrade requirements may still apply.',
+      h1: 'Free LLM & AI APIs without a listed card gate',
+      intro: 'Providers below do not list a card gate in this catalog. Some still require an account, phone verification, or project approval, and paid upgrades may require billing. Confirm the current free-tier terms before you build.',
+      jsonName: 'LLM & AI APIs Without a Listed Card Gate — Ranked by Ease',
+      jsonDesc: 'Free LLM, image, speech, and embedding API providers without a card gate listed; account, verification, and paid-upgrade requirements may still apply.',
+      tableHeading: '<h2 class="hub-section-title" id="no-card">Providers without a listed card gate, ranked by Ease score</h2>',
+      clickCategory: 'LLM Providers / No Card Gate Listed',
       skipGate: { href: '/llm-providers/', label: 'Browse all providers →' }
     },
     {
@@ -1109,14 +1179,14 @@ async function generateLlmProviderPages(ROOT_DIR) {
       name: 'Image, Speech & Embedding APIs',
       filter: (p) => ['Image', 'Speech', 'Embeddings'].includes(p.type),
       title: 'Free Image, Speech & Embedding APIs (No-Card Options) 2026 | DevCheap',
-      metaDesc: 'Free image generation, speech-to-text, text-to-speech, and embedding APIs ranked by Ease score. No credit card options flagged for each provider.',
+      metaDesc: 'Free image generation, speech-to-text, text-to-speech, and embedding APIs ranked by Ease score, with card gates flagged for each provider.',
       h1: 'Free image, speech & embedding APIs',
       intro: 'Not every AI call is a chat completion. This slice ranks the image, speech, and embedding providers from the directory by how fast you get a key — with no-card options flagged.',
       jsonName: 'Free Image, Speech & Embedding APIs — Ranked by Ease',
-      jsonDesc: 'Free image, speech, and embedding API providers ranked by Ease score, with no-credit-card options flagged.',
+      jsonDesc: 'Free image, speech, and embedding API providers ranked by Ease score, with card gates flagged for each provider.',
       tableHeading: '<h2 class="hub-section-title" id="media">Image, speech & embedding APIs, ranked by Ease score</h2>',
       clickCategory: 'LLM Providers / Media APIs',
-      skipGate: { href: '/llm-providers/no-credit-card/', label: 'Skip the gate: no-card APIs →' }
+      skipGate: { href: '/llm-providers/no-credit-card/', label: 'No card gate listed →' }
     },
     {
       slug: 'openrouter-alternatives',
@@ -1130,7 +1200,7 @@ async function generateLlmProviderPages(ROOT_DIR) {
       jsonDesc: 'LLM gateway providers (OpenRouter alternatives) ranked by Ease score, each with a free tier.',
       tableHeading: '<h2 class="hub-section-title" id="gateways">LLM gateways (OpenRouter alternatives), ranked by Ease score</h2>',
       clickCategory: 'LLM Providers / OpenRouter Alternatives',
-      skipGate: { href: '/llm-providers/no-credit-card/', label: 'Skip the gate: no-card APIs →' }
+      skipGate: { href: '/llm-providers/no-credit-card/', label: 'No card gate listed →' }
     }
   ];
 
@@ -1146,9 +1216,9 @@ async function generateLlmProviderPages(ROOT_DIR) {
 
 async function generateStartupProgramsPage(ROOT_DIR, deals) {
   const buckets = {
-    startup: deals.filter(d => d.requiresProgram === 'startup'),
-    student: deals.filter(d => d.requiresProgram === 'student'),
-    accelerator: deals.filter(d => d.requiresProgram === 'accelerator'),
+    startup: deals.filter(d => d.requiresProgram === 'startup' && isLiveDeal(d)),
+    student: deals.filter(d => d.requiresProgram === 'student' && isLiveDeal(d)),
+    accelerator: deals.filter(d => d.requiresProgram === 'accelerator' && isLiveDeal(d)),
   };
   const total = buckets.startup.length + buckets.student.length + buckets.accelerator.length;
   const today = new Date().toISOString().slice(0, 10);
@@ -1367,137 +1437,6 @@ async function generateSponsorsPage(ROOT_DIR, deals) {
   console.log(`✅ Generated /sponsors/ page`);
 }
 
-async function generateComparisonPages(ROOT_DIR, deals) {
-  const templatePath = path.join(ROOT_DIR, 'templates', 'comparison.html');
-  const template = await fs.readFile(templatePath, 'utf-8');
-  const compDir = path.join(ROOT_DIR, 'deals');
-  await fs.mkdir(compDir, { recursive: true });
-
-  // Generate ~200 pairs: same category, similar rating (diff <= 1.5), both featured (rating >= 8 or affiliate)
-  const featuredDeals = deals.filter(d => {
-    if (d.requiresProgram) return false;
-    if (isRetiredDeal(d)) return false;
-    if (d.has_affiliate) return true;
-    if (d.expires && new Date(d.expires).getTime() < Date.now()) return false;
-    return (d.rating || 0) >= 8.0;
-  });
-
-  const pairs = [];
-  for (const cat of [...new Set(featuredDeals.map(d => d.category))]) {
-    const catDeals = featuredDeals.filter(d => d.category === cat).sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    for (let i = 0; i < catDeals.length - 1 && pairs.length < 200; i++) {
-      for (let j = i + 1; j < catDeals.length && pairs.length < 200; j++) {
-        const a = catDeals[i];
-        const b = catDeals[j];
-        const diff = Math.abs((a.rating || 0) - (b.rating || 0));
-        if (diff <= 1.5) pairs.push([a, b]);
-      }
-    }
-  }
-
-  console.log(`📊 Generating ${pairs.length} comparison pages…`);
-
-  const promises = pairs.map(async ([a, b]) => {
-    const catSlug = categorySlug(a.category);
-    const metaDesc = `Compare ${escapeHtml(a.name)} vs ${escapeHtml(b.name)} — ${a.category}. Verified pricing, free tiers, ratings, and verdict.`;
-    const intro = `Comparing ${escapeHtml(a.name)} and ${escapeHtml(b.name)}? Both are ${escapeHtml(a.category)} tools with verified free tiers. Here's the side-by-side.`;
-
-    const winner = a.rating >= b.rating ? a : b;
-    const winnerBadge = `<span class="cmp-badge cmp-badge--winner">Our pick: ${escapeHtml(winner.name)} (${winner.rating})</span>`;
-
-    const dealACard = `
-      <article class="cmp-card ${a === winner ? 'cmp-card--winner' : ''}">
-        <div class="cmp-card-header">
-          <div class="cmp-title-row">
-            <h2>${escapeHtml(a.name)}</h2>
-            <span class="cmp-cat">${escapeHtml(a.category)}</span>
-          </div>
-          <div class="cmp-rating">${a.rating}<span>/10</span></div>
-        </div>
-        <div class="cmp-offer">${escapeHtml(sanitizeDealValue(a.deal))}</div>
-        <p class="cmp-why">${escapeHtml(a.why || 'No summary available.')}</p>
-        <div class="cmp-meta">
-          <div class="cmp-meta-item"><span class="cmp-meta-label">Pricing</span><span class="cmp-meta-value">${escapeHtml(a.pricing)}</span></div>
-          <div class="cmp-meta-item"><span class="cmp-meta-label">Expires</span><span class="cmp-meta-value">${escapeHtml(a.expires || 'No expiry')}</span></div>
-          <div class="cmp-meta-item"><span class="cmp-meta-label">Code</span><span class="cmp-meta-value">${escapeHtml(a.code)}</span></div>
-        </div>
-      </article>`;
-
-    const dealBCard = `
-      <article class="cmp-card ${b === winner ? 'cmp-card--winner' : ''}">
-        <div class="cmp-card-header">
-          <div class="cmp-title-row">
-            <h2>${escapeHtml(b.name)}</h2>
-            <span class="cmp-cat">${escapeHtml(b.category)}</span>
-          </div>
-          <div class="cmp-rating">${b.rating}<span>/10</span></div>
-        </div>
-        <div class="cmp-offer">${escapeHtml(sanitizeDealValue(b.deal))}</div>
-        <p class="cmp-why">${escapeHtml(b.why || 'No summary available.')}</p>
-        <div class="cmp-meta">
-          <div class="cmp-meta-item"><span class="cmp-meta-label">Pricing</span><span class="cmp-meta-value">${escapeHtml(b.pricing)}</span></div>
-          <div class="cmp-meta-item"><span class="cmp-meta-label">Expires</span><span class="cmp-meta-value">${escapeHtml(b.expires || 'No expiry')}</span></div>
-          <div class="cmp-meta-item"><span class="cmp-meta-label">Code</span><span class="cmp-meta-value">${escapeHtml(b.code)}</span></div>
-        </div>
-      </article>`;
-
-    const verdict = `${winner.name} wins for most developers: ${winner.why}. Choose ${a.name} if you need ${a.why.slice(0,80)}… Choose ${b.name} if you need ${b.why.slice(0,80)}…`;
-
-    const faqs = [
-      { q: `Which is better, ${a.name} or ${b.name}?`, a: `${winner.name} edges it for most: ${winner.why}. But ${(winner === a ? b : a).name} is better if you need ${(winner === a ? b : a).why.slice(0,100)}…` },
-      { q: `Are both free?`, a: `${a.name} is ${a.pricing}; ${b.name} is ${b.pricing}. Both have usable free tiers.${a.pricing === 'free' && b.pricing === 'free' ? ' You can use both at $0.' : ''}` },
-      { q: `Can I use both?`, a: `Yes. Many teams use ${a.name} for ${a.why.slice(0,60)}… and ${b.name} for ${b.why.slice(0,60)}…` },
-    ];
-
-    const faqHtml = faqs.map(f => `<div class="faq-item"><button class="faq-question" aria-expanded="false">${escapeHtml(f.q)}</button><div class="faq-answer" aria-hidden="true">${escapeHtml(f.a)}</div></div>`).join('\n');
-
-    const faqJson = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(f => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
-    const faqJsonHtml = `<script type="application/ld+json">\n${JSON.stringify(faqJson, null, 2)}\n</script>`;
-
-    const breadcrumbJson = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "https://devcheap.click/" },
-        { "@type": "ListItem", position: 2, name: a.category, item: `https://devcheap.click/category/${catSlug}/` },
-        { "@type": "ListItem", position: 3, name: `${a.name} vs ${b.name}`, item: `https://devcheap.click/deals/${a.id}/vs/${b.id}/` }
-      ]
-    };
-    const breadcrumbJsonHtml = `<script type="application/ld+json">\n${JSON.stringify(breadcrumbJson, null, 2)}\n</script>`;
-
-    const hasAffiliate = a.has_affiliate || b.has_affiliate;
-    const disclosure = hasAffiliate ? renderAffiliateDisclosure() : '';
-
-    const pageDir = path.join(compDir, a.id, 'vs', b.id);
-    await fs.mkdir(pageDir, { recursive: true });
-
-    let html = template
-      .replace(/{{DEAL_A_ID}}/g, escapeHtml(a.id))
-      .replace(/{{DEAL_B_ID}}/g, escapeHtml(b.id))
-      .replace(/{{DEAL_A_NAME}}/g, escapeHtml(a.name))
-      .replace(/{{DEAL_B_NAME}}/g, escapeHtml(b.name))
-      .replace(/{{CATEGORY_NAME}}/g, escapeHtml(a.category))
-      .replace(/{{CATEGORY_SLUG}}/g, escapeHtml(catSlug))
-      .replace(/{{META_DESC}}/g, escapeHtml(metaDesc))
-      .replace(/{{INTRO}}/g, escapeHtml(intro))
-      .replace(/{{WINNER_BADGE}}/g, winnerBadge)
-      .replace('{{DEAL_A_CARD}}', dealACard)
-      .replace('{{DEAL_B_CARD}}', dealBCard)
-      .replace('{{VERDICT}}', escapeHtml(verdict))
-      .replace('{{FAQ_HTML}}', faqHtml)
-      .replace('{{FAQ_JSONLD}}', faqJsonHtml)
-      .replace('{{BREADCRUMB_JSONLD}}', breadcrumbJsonHtml)
-      .replace(/{{DEAL_A_PRICING}}/g, escapeHtml(a.pricing))
-      .replace(/{{DEAL_B_PRICING}}/g, escapeHtml(b.pricing))
-      .replace('{{AFFILIATE_DISCLOSURE}}', disclosure);
-
-    await fs.writeFile(path.join(pageDir, 'index.html'), html, 'utf-8');
-  });
-
-  await Promise.all(promises);
-  console.log(`✅ Generated ${pairs.length} comparison pages under /deals/<a>/vs/<b>/`);
-}
-
 async function generateLlmProviderDetailPages(ROOT_DIR) {
   const providersPath = path.join(ROOT_DIR, 'data', 'llm-providers.json');
   let providers = [];
@@ -1559,6 +1498,8 @@ async function main() {
   deals.sort((a, b) => a.name.localeCompare(b.name));
 
 const totalDeals = deals.length;
+const activeDeals = deals.filter(isLiveDeal).length;
+const partnerCount = deals.filter(d => d.has_affiliate && isLiveDeal(d)).length;
 const categories = [...new Set(deals.map(d => d.category))].sort();
 const totalCategories = categories.length;
 
@@ -1578,7 +1519,7 @@ const dealLastMod = getFileLastMod(DEALS_PATH);
 
   indexHtml = indexHtml.replace(
     /<span class="hero-stat-num" id="stat-deals" data-prefix="">.*?<\/span>/,
-    `<span class="hero-stat-num" id="stat-deals" data-prefix="">${totalDeals}</span>`
+    `<span class="hero-stat-num" id="stat-deals" data-prefix="">${activeDeals}</span>`
   );
   indexHtml = indexHtml.replace(
     /<span class="hero-stat-num" id="stat-categories" data-prefix="">.*?<\/span>/,
@@ -1586,11 +1527,11 @@ const dealLastMod = getFileLastMod(DEALS_PATH);
   );
   indexHtml = indexHtml.replace(
     /<span class="hero-stat-num" id="stat-partners" data-prefix="">.*?<\/span>/,
-    `<span class="hero-stat-num" id="stat-partners" data-prefix="">${totalDeals}</span>`
+    `<span class="hero-stat-num" id="stat-partners" data-prefix="">${partnerCount}</span>`
   );
   indexHtml = indexHtml.replace(
     /<p id="deals-count"[^>]*>.*?<\/p>/,
-    `<p id="deals-count" class="results-info" aria-live="polite">${totalDeals} active deals</p>`
+    `<p id="deals-count" class="results-info" aria-live="polite">${activeDeals} active deals</p>`
   );
 
 const categoryDisplayMap = {
@@ -1647,9 +1588,8 @@ const categoryButtons = [
   // default homepage featured set; they live on /startup-programs/.
   const featuredDeals = deals.filter(deal => {
     if (deal.requiresProgram) return false;
-    if (isRetiredDeal(deal)) return false;
+    if (!isLiveDeal(deal)) return false;
     if (deal.has_affiliate) return true;
-    if (deal.expires && new Date(deal.expires).getTime() < Date.now()) return false;
     const r = typeof deal.rating === 'number' ? deal.rating : 0;
     return r >= FEATURED_RATING_MIN;
   });
@@ -1695,7 +1635,7 @@ const categoryButtons = [
   // Update How It Works section counts
   indexHtml = indexHtml.replace(
     /<span id="how-it-works-count">.*?<\/span>/,
-    `<span id="how-it-works-count">${totalDeals}</span>`
+    `<span id="how-it-works-count">${activeDeals}</span>`
   );
   indexHtml = indexHtml.replace(
     /<span id="how-it-works-cats">.*?<\/span>/,
@@ -1738,6 +1678,11 @@ console.log('✅ Main index.html updated.');
     const spotlightBadge = isSpotlight ? `<span class="deal-card-badge-spotlight" style="margin-bottom:0"><svg class="icon icon-spotlight" width="12" height="12"><use href="/images/icons.svg#icon-spotlight"/></svg> Spotlight</span>` : '';
     
     const badgesRow = `${recommendedBadge}${spotlightBadge}${renderCardBadges(deal)}`;
+    const accessNote = deal.eligibility?.summary
+      ? `\n            <p class="detail-access-note">${escapeHtml(deal.eligibility.summary)} See the full terms below.</p>`
+      : (deal.eligibility?.requirements?.length
+        ? `\n            <p class="detail-access-note">Before you sign up: ${deal.eligibility.requirements.map(requirement => escapeHtml(requirementLabel(requirement))).join(' · ')}. See the full terms below.</p>`
+        : '');
 
     const trackedUrl = buildTrackedUrl(deal);
     const claimButton = isRetiredDeal(deal)
@@ -1752,9 +1697,9 @@ console.log('✅ Main index.html updated.');
         ? `<button class="sidebar-btn sidebar-btn-secondary" style="opacity:0.5;cursor:default" disabled aria-label="${escapeHtml(deal.name)} discount is automatic, no code needed"><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic Discount</button>`
         : `<button id="copy-coupon-btn" class="sidebar-btn sidebar-btn-secondary" data-code="${escapeHtml(deal.code)}" aria-label="Copy coupon code ${escapeHtml(deal.code)} for ${escapeHtml(deal.name)}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Coupon (${escapeHtml(deal.code)})</button>`;
 
-    let related = deals.filter(d => d.category === deal.category && d.id !== deal.id && !isRetiredDeal(d));
+    let related = deals.filter(d => d.category === deal.category && d.id !== deal.id && isLiveDeal(d));
     if (related.length < 3) {
-      const extra = deals.filter(d => d.category !== deal.category && d.id !== deal.id && !isRetiredDeal(d));
+      const extra = deals.filter(d => d.category !== deal.category && d.id !== deal.id && isLiveDeal(d));
       related = [...related, ...extra].slice(0, 3);
     } else {
       related = related.slice(0, 3);
@@ -1816,6 +1761,7 @@ const productJson = {
       .replace(/{{DEAL_BADGES}}/g, badgesRow)
       .replace(/{{DEAL_STATUS}}/g, escapeHtml((statusMeta(deal) || { label: 'Unrated' }).label))
       .replace(/{{DEAL_STATUS_COLOR}}/g, (statusMeta(deal) || { color: 'var(--text-secondary)' }).color)
+      .replace(/{{DEAL_ACCESS_NOTE}}/g, accessNote)
       .replace(/{{DEAL_ELIGIBILITY}}/g, renderEligibilityPanel(deal))
       .replace(/{{DEAL_EXPIRES}}/g, escapeHtml(deal.expires || 'No Expiry'))
       .replace(/{{DEAL_TAGS}}/g, tagsHTML)
@@ -1912,13 +1858,14 @@ const productJson = {
   await fs.writeFile(dealsJsonPath, JSON.stringify(deals, null, 2).replace(/\n/g, '\r\n'), 'utf-8');
   console.log(`✅ Generated data/deals.json (${deals.length} deals).`);
 
-    // 7. Generate feed.xml from deals.jsonl
+    // 7. Generate feed.xml from deals.jsonl. RSS is a required build artifact:
+    // fail with context rather than silently leaving a stale feed behind.
     try {
-      execSync('pwsh -NoProfile -File scripts/generate-feed.ps1', { stdio: 'inherit' });
-      console.log('✅ Generated feed.xml from deals.jsonl.');
-    } catch (e) {
-      console.warn('⚠️ feed.xml generation failed (will run via separate pwsh script):', e.message);
+      execSync('node scripts/generate-feed.js', { stdio: 'inherit' });
+    } catch (error) {
+      throw new Error(`RSS feed generation failed; build stopped: ${error.message}`);
     }
+    console.log('✅ Generated feed.xml from deals.jsonl.');
 
     // 8. Generate archive.html — low-value deals kept linkable but off the homepage
   await generateArchive(ROOT_DIR, deals, getFileLastMod);
@@ -1938,7 +1885,6 @@ const productJson = {
   await generateRatingRubricPage(ROOT_DIR);
   await generateStackPage(ROOT_DIR);
   await generateSponsorsPage(ROOT_DIR, deals);
-  await generateComparisonPages(ROOT_DIR, deals);
   await generateLlmProviderDetailPages(ROOT_DIR);
 
   console.log('✨ Build complete! Time to deploy.');

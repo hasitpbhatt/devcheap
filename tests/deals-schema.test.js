@@ -152,7 +152,7 @@ it('deal values do not contain file-path or playwright-artifact contamination', 
 // promotional: offer type, who may claim, the gates, and the source. These
 // assertions keep that metadata machine-checkable instead of prose.
 describe('deal eligibility schema', () => {
-  const OFFER_TYPES = ['credits', 'free_plan', 'allocation', 'membership', 'stepped_discount', 'discount', 'spend_match'];
+  const OFFER_TYPES = ['credits', 'directory', 'free_plan', 'allocation', 'membership', 'stepped_discount', 'discount', 'spend_match'];
   const STATUSES = ['active', 'unverified', 'paused', 'retired'];
   const DISCLOSURES = ['editorial', 'affiliate'];
   const AUDIENCES = ['anyone', 'developer', 'oss', 'startup', 'scaleup', 'sme', 'student', 'researcher', 'accelerator'];
@@ -241,6 +241,24 @@ describe('deal eligibility schema', () => {
     });
   });
 
+  it('eligibility requirements and access summaries are typed', () => {
+    deals.forEach((deal) => {
+      const el = deal.eligibility;
+      if (el === undefined) return;
+      if (el.requirements !== undefined) {
+        expect(Array.isArray(el.requirements), `${deal.id} eligibility.requirements not an array`).toBe(true);
+        el.requirements.forEach((requirement) => {
+          expect(typeof requirement, `${deal.id} requirement not a string`).toBe('string');
+          expect(requirement.trim().length, `${deal.id} requirement empty`).toBeGreaterThan(0);
+        });
+      }
+      if (el.summary !== undefined) {
+        expect(typeof el.summary, `${deal.id} eligibility.summary not a string`).toBe('string');
+        expect(el.summary.trim().length, `${deal.id} eligibility.summary empty`).toBeGreaterThan(0);
+      }
+    });
+  });
+
   it('terms, when present, is typed and carries no expired-window claims', () => {
     deals.forEach((deal) => {
       const t = deal.terms;
@@ -258,6 +276,16 @@ describe('deal eligibility schema', () => {
         expect(Number.isInteger(t[k]), `${deal.id} terms.${k} not an integer`).toBe(true);
         expect(t[k], `${deal.id} terms.${k} must be positive`).toBeGreaterThan(0);
       });
+
+      ['plan', 'quota_scope', 'overage', 'payment', 'application_review', 'data_use', 'renewal', 'support', 'distribution'].forEach((key) => {
+        if (t[key] === undefined) return;
+        expect(typeof t[key], `${deal.id} terms.${key}`).toBe('string');
+        expect(t[key].trim().length, `${deal.id} terms.${key} empty`).toBeGreaterThan(0);
+      });
+      if (t.trial !== undefined) {
+        expect(t.trial === true || typeof t.trial === 'string', `${deal.id} terms.trial must be true or a non-empty string`).toBe(true);
+        if (typeof t.trial === 'string') expect(t.trial.trim().length, `${deal.id} terms.trial empty`).toBeGreaterThan(0);
+      }
 
       if (t.post_credit_billing !== undefined && t.post_credit_billing !== null) {
         expect(typeof t.post_credit_billing, `${deal.id} terms.post_credit_billing`).toBe('string');
@@ -292,6 +320,10 @@ describe('deal eligibility schema', () => {
       if (v === undefined) return;
       expect(typeof v.source_url, `${deal.id} verification.source_url`).toBe('string');
       expect(() => new URL(v.source_url), `${deal.id} verification.source_url invalid`).not.toThrow();
+      if (v.additional_source_url !== undefined) {
+        expect(typeof v.additional_source_url, `${deal.id} verification.additional_source_url`).toBe('string');
+        expect(() => new URL(v.additional_source_url), `${deal.id} verification.additional_source_url invalid`).not.toThrow();
+      }
       expect(typeof v.verified_at, `${deal.id} verification.verified_at`).toBe('string');
       expect(Number.isFinite(new Date(v.verified_at).getTime()), `${deal.id} verification.verified_at unparseable`).toBe(true);
       expect(v.verified_at, `${deal.id} verification.verified_at not ISO yyyy-mm-dd`).toMatch(/^\d{4}-\d{2}-\d{2}$/);

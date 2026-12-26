@@ -53,6 +53,42 @@ describe('middleware content negotiation', () => {
     expect(ctx.next).toHaveBeenCalled();
   });
 
+  it('redirects retired comparison URL variants to their category pages', async () => {
+    const { onRequest } = loadMiddleware();
+    const variants = [
+      { method: 'GET', pathname: '/deals/aws-activate/vs/vercel-edge-functions-free' },
+      { method: 'GET', pathname: '/deals/aws-activate/vs/vercel-edge-functions-free/' },
+      { method: 'HEAD', pathname: '/deals/aws-activate/vs/vercel-edge-functions-free/' },
+      { method: 'POST', pathname: '/deals/aws-activate/vs/vercel-edge-functions-free/' },
+      { method: 'GET', pathname: '/deals/aws-activate/vs/vercel-edge-functions-free/index.html' },
+      { method: 'GET', pathname: '/deals/aws-activate/vs/vercel-edge-functions-free/extra/path' },
+    ];
+
+    for (const { method, pathname } of variants) {
+      const ctx = mockContext({
+        accept: 'text/markdown',
+        method,
+        url: `https://devcheap.click${pathname}`,
+      });
+      const res = await onRequest(ctx);
+
+      expect(res.status, `${method} ${pathname}`).toBe(301);
+      expect(res.headers.get('Location'), `${method} ${pathname}`).toBe('https://devcheap.click/category/hosting-and-cloud/');
+      expect(ctx.next, `${method} ${pathname}`).not.toHaveBeenCalled();
+    }
+  });
+
+  it('passes through comparison-like URLs with unknown deal prefixes', async () => {
+    const { onRequest } = loadMiddleware();
+    const ctx = mockContext({
+      accept: 'text/html',
+      url: 'https://devcheap.click/deals/not-a-deal/vs/other/',
+    });
+    await onRequest(ctx);
+
+    expect(ctx.next).toHaveBeenCalled();
+  });
+
   it('skips well-known routes', async () => {
     const { onRequest } = loadMiddleware();
     const ctx = mockContext({

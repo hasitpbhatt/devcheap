@@ -53,4 +53,13 @@ describe('llm-providers.json schema', () => {
       expect(dealIds.has(p.dealId), `provider ${p.id} dealId ${p.dealId} not in deals.jsonl`).toBe(true);
     });
   });
+
+  it('keeps variable AI limits and upgrade-only payment requirements explicit', () => {
+    const google = providers.find((provider) => provider.id === 'google-ai-studio');
+    const groq = providers.find((provider) => provider.id === 'groq');
+    expect(google.rpm).toContain('Varies by model/project');
+    expect(google.gates).not.toContain('phone');
+    expect(groq.gates).not.toContain('card');
+    expect(groq.freeTier).toContain('Developer upgrade requires payment');
+  });
 });

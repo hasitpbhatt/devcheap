@@ -11,18 +11,26 @@ async function main() {
   const raw = await fs.readFile(DEALS_PATH, 'utf-8');
   const deals = raw.split('\n').filter(Boolean).map(l => JSON.parse(l));
 
+  const now = new Date();
+  const isLiveDeal = (d) => (!d.status || d.status === 'active')
+    && (!d.expires || new Date(d.expires) >= now);
+  const liveDeals = deals.filter(isLiveDeal);
+
+  // Recommendations and category examples are for live offers. The full
+  // catalog, including retired history, remains available as raw data.
   const categoryMap = {};
-  for (const d of deals) {
+  for (const d of liveDeals) {
     const cat = d.category || 'Uncategorized';
     if (!categoryMap[cat]) categoryMap[cat] = [];
     categoryMap[cat].push(d);
   }
   const categories = Object.keys(categoryMap).sort((a, b) => categoryMap[b].length - categoryMap[a].length);
   const totalDeals = deals.length;
-  const topDeals = deals.filter(d => d.rating >= 8.0).sort((a, b) => b.rating - a.rating);
-  const expiredDeals = deals.filter(d => new Date(d.expires) < new Date()).length;
+  const activeDeals = liveDeals.length;
+  const topDeals = liveDeals.filter(d => d.rating >= 8.0).sort((a, b) => b.rating - a.rating);
+  const expiredDeals = deals.filter(d => d.expires && new Date(d.expires) < now).length;
   const pricingTypes = {};
-  for (const d of deals) {
+  for (const d of liveDeals) {
     pricingTypes[d.pricing] = (pricingTypes[d.pricing] || 0) + 1;
   }
 
@@ -32,12 +40,12 @@ async function main() {
   lines.push('');
   lines.push('> Curated deals, discounts, and free tiers for developers. Updated daily with verified listings across cloud, AI, DevOps, databases, and more.');
   lines.push('');
-  lines.push(`DevCheap tracks **${totalDeals} deals** across **${categories.length} categories**. Every deal is manually reviewed, rated (1-10), and categorized. All deals include pricing, expiration dates, coupon codes, and affiliate tracking where available.`);
+  lines.push(`DevCheap tracks **${activeDeals} active deals** across **${categories.length} categories** (**${totalDeals} cataloged entries including retired history**). Every deal is manually reviewed, rated (1-10), and categorized. All deals include pricing, expiration dates, coupon codes, and affiliate tracking where available.`);
   lines.push('');
   lines.push('## Featured');
   lines.push('- [Homepage — Browse All Deals](https://devcheap.click/): All active deals with filtering, search, and pagination');
   lines.push('- [Archive — Expired & Lower-Rated Deals](https://devcheap.click/archive.html): Historical deals kept for reference');
-  lines.push('- [Raw Deal Data (JSONL)](https://devcheap.click/data/deals.jsonl): Full dataset for programmatic consumption');
+  lines.push('- [Raw Deal Data (JSONL)](https://devcheap.click/data/deals.jsonl): Full dataset, including retired history, for programmatic consumption');
 
   lines.push('');
   const pricingLine = Object.entries(pricingTypes)
@@ -45,11 +53,12 @@ async function main() {
     .map(([k, v]) => `${k}: ${v}`)
     .join(', ');
   lines.push(`## Quick Stats`);
-  lines.push(`- Total deals: **${totalDeals}**`);
+  lines.push(`- Active deals: **${activeDeals}**`);
+  lines.push(`- Cataloged deals (including retired): **${totalDeals}**`);
   lines.push(`- Categories: **${categories.length}**`);
-  lines.push(`- Top-rated deals (≥ 8.0): **${topDeals.length}**`);
-  lines.push(`- Expired deals: **${expiredDeals}**`);
-  lines.push(`- Pricing: ${pricingLine}`);
+  lines.push(`- Top-rated active deals (≥ 8.0): **${topDeals.length}**`);
+  lines.push(`- Expired catalog entries: **${expiredDeals}**`);
+  lines.push(`- Active pricing: ${pricingLine}`);
   lines.push(`- Last updated: ${new Date().toISOString().split('T')[0]}`);
 
   lines.push('');
@@ -87,7 +96,7 @@ async function main() {
 
   lines.push('');
   lines.push('## Alternatives');
-  lines.push('Side-by-side comparisons for popular tools — each links to a curated page of verified alternatives in the same category:');
+  lines.push('Alternative picks for popular tools — each links to a curated page of verified alternatives in the same category:');
   const altSlugs = new Map();
   const usedAlt = new Set();
   for (const d of deals) {
@@ -96,10 +105,10 @@ async function main() {
     usedAlt.add(s);
     altSlugs.set(d.id, s);
   }
-  const altDeals = deals.filter(d => d.rating >= 8.0).sort((a, b) => b.rating - a.rating).slice(0, 25);
+  const altDeals = liveDeals.filter(d => d.rating >= 8.0).sort((a, b) => b.rating - a.rating).slice(0, 25);
   for (const d of altDeals) {
     const slug = altSlugs.get(d.id);
-    const altCount = deals.filter(x => x.category === d.category && x.id !== d.id).length;
+    const altCount = liveDeals.filter(x => x.category === d.category && x.id !== d.id).length;
     lines.push(`- [${d.name} Alternatives](https://devcheap.click/alternatives/${slug}/): ${altCount} comparable ${d.category} deals with verified pricing`);
   }
 
@@ -144,7 +153,7 @@ async function main() {
   lines.push('');
   lines.push('## About');
   lines.push('- **Site**: [devcheap.click](https://devcheap.click/)');
-  lines.push('- **Deal count**: ' + totalDeals);
+  lines.push('- **Deal count**: ' + activeDeals + ' active; ' + totalDeals + ' cataloged');
   lines.push('- **Categories**: ' + categories.length);
   lines.push('- **Content**: Deals are added and updated continuously. Each deal has a dedicated detail page with description, pricing, coupon code, and affiliate link.');
   lines.push('- **Pricing types**: ' + Object.keys(pricingTypes).sort().join(', '));
