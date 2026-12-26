@@ -53,6 +53,19 @@ describe('middleware content negotiation', () => {
     expect(ctx.next).toHaveBeenCalled();
   });
 
+  it('redirects retired comparison URLs to their category pages', async () => {
+    const { onRequest } = loadMiddleware();
+    const ctx = mockContext({
+      accept: 'text/markdown',
+      url: 'https://devcheap.click/deals/aws-activate/vs/vercel-edge-functions-free/',
+    });
+    const res = await onRequest(ctx);
+
+    expect(res.status).toBe(301);
+    expect(res.headers.get('Location')).toBe('https://devcheap.click/category/hosting-and-cloud/');
+    expect(ctx.next).not.toHaveBeenCalled();
+  });
+
   it('skips well-known routes', async () => {
     const { onRequest } = loadMiddleware();
     const ctx = mockContext({

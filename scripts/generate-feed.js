@@ -19,18 +19,24 @@ const OUTPUT_PATH = path.join(ROOT_DIR, 'feed.xml');
 function escapeXml(str) {
   if (!str) return '';
   return str
-    .replace(/&/g, '&')
-    .replace(/</g, '<')
-    .replace(/>/g, '>')
-    .replace(/"/g, '"')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 }
 
 async function main() {
   const raw = await fs.readFile(DEALS_PATH, 'utf-8');
   const deals = raw.split('\n').filter(Boolean).map(l => JSON.parse(l));
+  // RSS is a discovery surface for live offers, not an archive. Retired,
+  // paused, unverified, and expired rows remain in the JSONL for history.
+  const feedDeals = deals.filter(deal => {
+    if (deal.status && deal.status !== 'active') return false;
+    return !deal.expires || new Date(deal.expires).getTime() >= Date.now();
+  });
 
-  const items = deals.map(deal => {
+  const items = feedDeals.map(deal => {
     const title = escapeXml(`${deal.name} — ${deal.deal}`);
     const link = `https://devcheap.click/deals/${deal.id}/`;
     const desc = escapeXml(`${deal.why} ${deal.desc}`);
@@ -71,7 +77,7 @@ ${items}
 </rss>`;
 
   await fs.writeFile(OUTPUT_PATH, feed, 'utf-8');
-  console.log(`✅ Generated feed.xml with ${deals.length} items`);
+  console.log(`✅ Generated feed.xml with ${feedDeals.length} live items (${deals.length} cataloged rows)`);
 }
 
 main().catch(err => {

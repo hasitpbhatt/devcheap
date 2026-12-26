@@ -63,15 +63,14 @@
     "isLLM": true,
     "type": "LLM",
     "gates": [
-      "oauth",
-      "phone"
+      "oauth"
     ],
     "ease": 80,
-    "freeTier": "quota 15 RPM / 1.5K RPD (≈$20+/mo)",
-    "rpm": "5–30",
-    "rpd": "25–1,500",
-    "context": "1M–2M",
-    "expiry": "Permanent",
+    "freeTier": "Free input/output tokens on selected models; limits vary by model, project, and usage tier",
+    "rpm": "Varies by model/project",
+    "rpd": "Varies by model/project; daily reset midnight Pacific",
+    "context": "Model-dependent",
+    "expiry": "Free tier; project eligibility varies",
     "status": "active",
     "signupUrl": "https://aistudio.google.com",
     "dealId": "google-ai-studio"
@@ -83,14 +82,14 @@
     "isLLM": true,
     "type": "LLM",
     "gates": [
-      "none"
+      "oauth"
     ],
-    "ease": 100,
-    "freeTier": "quota 30 RPM / 14.4K RPD (≈$15–50/mo)",
-    "rpm": "30–60",
-    "rpd": "250–14,400",
-    "context": "128K–131K",
-    "expiry": "Permanent",
+    "ease": 80,
+    "freeTier": "Free tier with organization/model-specific limits; Developer upgrade requires payment",
+    "rpm": "Varies by organization/model",
+    "rpd": "Varies by organization/model",
+    "context": "Model-dependent",
+    "expiry": "Free tier; paid upgrade for higher limits",
     "status": "active",
     "signupUrl": "https://console.groq.com",
     "dealId": "groq"

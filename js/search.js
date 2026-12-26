@@ -18,11 +18,11 @@ const FEATURED_RATING_MIN = 8.0;
 let showArchive = false;
 
 function isFeatured(deal) {
-  // Affiliate deals are always featured regardless of rating
-  // Retired check first to match scripts/build.js filter order
-  if (deal.status === 'retired') return false;
-  if (deal.has_affiliate) return true;
+  // Affiliate deals are always featured regardless of rating, but only live
+  // offers belong in the default grid. Keep this in sync with build.js.
+  if (deal.status && deal.status !== 'active') return false;
   if (deal.expires && new Date(deal.expires).getTime() < Date.now()) return false;
+  if (deal.has_affiliate) return true;
   const r = typeof deal.rating === 'number' ? deal.rating : 0;
   return r >= FEATURED_RATING_MIN;
 }

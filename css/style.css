@@ -781,6 +781,13 @@ body {
   line-height: 1.5;
 }
 
+.top-picks-card-access {
+  font-size: 12px;
+  color: var(--orange);
+  margin: 0;
+  line-height: 1.45;
+}
+
 .top-picks-card-footer {
   display: flex;
   flex-wrap: wrap;
@@ -860,6 +867,13 @@ body {
   color: var(--text-secondary);
   margin-bottom: 6px;
   line-height: 1.4;
+}
+
+.deal-card-access {
+  font-size: 12px;
+  color: var(--orange);
+  line-height: 1.45;
+  margin: 0 0 8px;
 }
 
 .deal-card-desc {

@@ -6,7 +6,7 @@
     <description>Verified deals on APIs, hosting, databases, and AI tools. Free credits, lifetime discounts, and limited offers curated weekly. Some links are affiliate links (disclosed at https://devcheap.click/disclosure/).</description>
     <copyright>DevCheap. Some links are affiliate links.</copyright>
     <language>en-us</language>
-    <lastBuildDate>Thu, 24 Dec 2026 20:38:47 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 06:19:11 GMT</lastBuildDate>
     <atom:link href="https://devcheap.click/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>AI21 Studio — $10 Free Credits (7-Day Trial)</title>
@@ -14,7 +14,7 @@
       <description>$10 of Jamba credits for a week, no card needed — enough to test a 256K-context model against your own prompts. AI21 Studio gives new accounts $10 in credits for 7 days with no credit card required. The Jamba family is covered: Jamba Large 398B, Jamba Mini 52B and Jamba 3B, all with a 256K context window. After the week ends, usage bills at list price — $0.20 per 1M input and $0.40 per 1M output on Jamba Mini, $2 and $8 on Jamba Large.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">ai21</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Airtable — $2,000 Credits + Free Plan</title>
@@ -38,7 +38,7 @@
       <description>Free 10K records with typo-tolerant search saves startups $50/mo Hosted search API with typo-tolerance, faceting, and analytics. Free for 10K records.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">algolia</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Algolia Startup Program — $10,000 API Credits for Startups</title>
@@ -46,7 +46,7 @@
       <description>$10K Algolia search credits for startups — enterprise search API with typo-tolerance and AI recommendations Algolia Startup Program offers $10,000 in search API credits for qualifying early-stage startups. Access to hosted search with typo-tolerance, faceting, analytics, and AI-powered recommendations. In addition to the existing free tier (10K records).</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">algolia-startup-program</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Alibaba Cloud Model Studio — 1 Million Free Tokens Per Model</title>
@@ -54,7 +54,7 @@
       <description>1M free tokens per model on Qwen — test Alibaba&apos;s latest LLMs including Qwen 3.5/3.6 Alibaba Cloud&apos;s Model Studio offering 1 million free tokens per model. Access to Qwen family models including Qwen 3.5 and Qwen 3.6. International account and credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">alibaba-model-studio</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Amplitude for Startups — 1 Year Free Growth Plan ($36K Value)</title>
@@ -70,7 +70,7 @@
       <description>$25K Claude API credits — open to all early-stage startups, priority rate limits included Anthropic Startup Program offers up to $25,000 in Claude API credits for early-stage startups. Open to any startup with or without VC backing. Provides priority rate limits, community access, and resources. VC-backed companies or accelerator alumni may qualify for additional benefits.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">anthropic-claude-startups</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Appwrite Cloud — Free Tier (75K MAU, 2GB storage)</title>
@@ -94,7 +94,7 @@
       <description>$50 free speech-to-text credits — transcribe ~185 hours of audio for free Speech-to-text API with high accuracy, speaker diarization, and content moderation. $50 free credits on signup.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">assemblyai</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Auth0 — Free for 7,000 MAUs</title>
@@ -105,12 +105,12 @@
       <category>Auth</category>
     </item>
     <item>
-      <title>AWS Activate — $1,000-$100,000 Startup Credits</title>
+      <title>AWS Activate — Up to $200,000 AWS Activate Credits</title>
       <link>https://devcheap.click/deals/aws-activate/</link>
-      <description>$1K-$100K AWS credits for startups — Founders tier is automatic, Portfolio tier requires VC backing AWS Activate provides startups with $1,000-$100,000 in cloud credits, technical support, and training. Founders tier offers $1,000-$5,000 automatically. Portfolio tier (VC-backed) offers up to $100,000. Includes access to AWS services, support credits, and training resources.</description>
+      <description>Up to $200K in tiered AWS credits; self-funded starts at $1K, Portfolio requires a provider Org ID AWS Activate offers tiered promotional credits: Founders starts at $1,000 and can reach $5,000 for self-funded startups; Portfolio offers up to $200,000 with an Activate Provider Org ID. Eligibility requires pre-Series B, a company founded within 10 years, a paid-tier AWS account, and new or additional credits. Apply with a Builder ID; AWS estimates a 5–10 business-day response. Credit card required to activate or redeem the AWS account.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">aws-activate</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>AWS Bedrock Free Tier — 12 Months Free Claude Access</title>
@@ -118,7 +118,7 @@
       <description>Test Claude via AWS Bedrock using $200 free credits — no Anthropic account needed, works with onboarding tasks AWS Bedrock provides free access to Claude models using AWS&apos;s $200 free credits for new users. The credits work across 200+ AWS services including Bedrock. One of the onboarding tasks specifically involves running a model in the Bedrock playground, making it easy to test Claude without an Anthrop...</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">aws-bedrock-free</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>AWS Free Credits — Up to $200 in Credits Over 6 Months</title>
@@ -126,7 +126,7 @@
       <description>Up to $200 across 200+ services, including Bedrock, with no startup program and no investor required — just be a new customer Up to $200 in promotional credits for new AWS customers, earned over a six-month window and usable across 200+ services including EC2, S3, Lambda and Bedrock. New customers on the paid plan are eligible too. The account closes on its own six months after you open it, or when the credits run out — whichever comes first.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">aws-free-credits</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Backblaze B2 — 10GB Free Storage</title>
@@ -134,15 +134,7 @@
       <description>10GB free S3 storage — cheaper than AWS for data egress S3-compatible cloud object storage with 10GB free and affordable egress pricing.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">backblaze-b2</guid>
-      <category>Storage & Cloud</category>
-    </item>
-    <item>
-      <title>Baseten — $30 Free GPU Credits (One-Time) — Retired</title>
-      <link>https://devcheap.click/deals/baseten/</link>
-      <description>Retired: Baseten no longer publishes the $30 signup credit; pricing is per-token and per-GPU-second from prepaid credits. Baseten&apos;s pricing page no longer states a $30 signup credit. It lists per-token and per-GPU-second rates drawn from prepaid credits instead, so the offer this entry described is unpublished and there is nothing a reader can go claim.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">baseten</guid>
-      <category>AI & LLM</category>
+      <category>Storage &amp; Cloud</category>
     </item>
     <item>
       <title>Beam — $30/mo Free Compute Credits</title>
@@ -150,7 +142,7 @@
       <description>$30/mo free GPU credits (with CC) — open-source, fast cold starts, wide GPU selection Open-source serverless GPU platform. $30/month free credits (requires credit card; $1 without). Supports T4, A10G, A100, H100, RTX 4090. Sub-second cold starts, Python SDK.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">beam</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Better Stack — Free Forever (Uptime, 100GB Logs)</title>
@@ -166,10 +158,10 @@
       <description>30-min free live browser testing on real devices — quick cross-browser checks (paid plans start at $12.50/mo) BrowserStack&apos;s free trial includes 30 minutes of Live manual testing on real mobile and desktop devices (no CC required). 1 parallel test on Automate (requires CC). Paid plans start at $12.50/month for Live testing. Best for quick cross-browser checks.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">browserstack</guid>
-      <category>Testing & QA</category>
+      <category>Testing &amp; QA</category>
     </item>
     <item>
-      <title>Bruno — Free & Open Source</title>
+      <title>Bruno — Free &amp; Open Source</title>
       <link>https://devcheap.click/deals/bruno/</link>
       <description>Free open-source Postman alternative — Git-native, offline-first, no account needed Open-source API client for testing REST, GraphQL, and WebSocket APIs. Git-native collaboration, offline-first, with collection-level authentication and pre-request scripts. No account required. MIT licensed.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
@@ -206,7 +198,7 @@
       <description>$5 of Wafer-Scale inference is enough to benchmark the fastest public API before committing, but the card gate and 30-day expiry make it a trial. Cerebras hands out a one-time $5 promotional credit once you add a payment method, and the credit expires 30 days after activation. Its rate-limit docs confirm the free trial tier applies only while that credit lasts: 1 RPM for most models and 1M tokens per day. After it lapses, you buy PayGo credits. $5 on Wafer-Scale inference is enough for a benchmark, but expect the card gate first.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cerebras</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>CircleCI — 6,000 Credits/Week Free</title>
@@ -230,7 +222,7 @@
       <description>6 months Claude Max free ($1,200 value) — for OSS maintainers with 5K+ stars or 1M+ downloads Claude for Open Source program gives qualifying open source maintainers 6 months of Claude Max 20x for free (total value $1,200). 10,000 total spots available. Eligibility requires demonstrated maintainer status on a meaningful OSS project with 5,000+ stars or 1M+ npm downloads/month.</description>
       <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">claude-for-open-source</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Clerk — Free for 10,000 MAUs</title>
@@ -254,7 +246,7 @@
       <description>Free CDN + Workers + Pages + D1 + R2 — saves $200+/mo vs. AWS Free CDN, DDoS protection, serverless Workers, Pages hosting, D1 database, and R2 storage — unlimited bandwidth on the free plan and 100,000 Workers requests per day.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cloudflare</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Cloudflare for Startups — $250,000 Enterprise Credits</title>
@@ -262,7 +254,7 @@
       <description>$250K Cloudflare enterprise credits — Workers, AI, CDN, DDoS protection for startups Cloudflare for Startups offers $250,000 in enterprise credits for qualifying startups. Access to Workers, Workers AI, CDN, DDoS protection, D1 database, R2 storage, and enterprise security features. Requires application and targets software companies with active websites.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cloudflare-for-startups</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Cloudflare Registrar — At-Cost Domain Registration</title>
@@ -270,7 +262,7 @@
       <description>Cheapest domain registration available — pay exact registry cost with no markup, free WHOIS privacy Domain registration with zero markup — you pay only the wholesale registry cost plus ICANN fee. No hidden fees, no renewal surprises, no upsells. Free WHOIS privacy redaction, free DNSSEC, and Cloudflare DNS management. Typical .com domains around $9.15/year.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cloudflare-registrar</guid>
-      <category>Domains & Hosting</category>
+      <category>Domains &amp; Hosting</category>
     </item>
     <item>
       <title>Cloudflare Workers AI — 10,000 Neurons/Day Free</title>
@@ -278,7 +270,7 @@
       <description>10K free neurons/day on Cloudflare&apos;s global edge — ~200 LLM requests daily with no credit card Global edge inference platform with 10,000 free neurons per day (resets daily — ~200 LLM requests). 50+ open-source models including Llama 3.3, Mistral Small, Qwen, Stable Diffusion XL, Whisper. No credit card needed. Runs on 300+ global data centers.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cloudflare-workers-ai</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Cloudinary — 25 Monthly Credits Free</title>
@@ -286,7 +278,7 @@
       <description>25 free monthly credits for image/video optimization and CDN — standard media transformation tool, no CC Cloudinary&apos;s free tier provides 25 monthly credits (reset each month) for image and video transformations, optimization, and CDN delivery. Includes 3 users and 1 account. Credits cover transformations, storage, and bandwidth. Low-volume but free. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cloudinary</guid>
-      <category>Media & Images</category>
+      <category>Media &amp; Images</category>
     </item>
     <item>
       <title>CockroachDB Cloud — Free Tier (50M RUs + 10GB Storage/Month)</title>
@@ -326,7 +318,7 @@
       <description>1,000 free API calls/month for embeddings and RAG — no credit card required Enterprise LLM API for embedding, RAG, classification, and text generation. Free trial with 1,000 calls/month.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cohere</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Composio for Startups — $25,000 Credits</title>
@@ -342,20 +334,20 @@
       <description>8GB RAM VPS at $6.99/mo — best RAM-per-dollar in the VPS market, 4x competitors&apos; specs at the same price Budget cloud VPS known for offering far more resources per dollar than competitors. Basic VPS S: 4 vCPU, 8GB RAM, 200GB NVMe, 32TB traffic at $6.99/mo. 14-day money-back guarantee. 9 global data center regions. 99.996% uptime SLA.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">contabo</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
-      <title>Coolify — Free & Open Source (Self-Hosted)</title>
+      <title>Coolify — Free &amp; Open Source (Self-Hosted)</title>
       <link>https://devcheap.click/deals/coolify/</link>
       <description>Free self-hosted Heroku/Vercel alternative — deploy anything via git push on your own VPS Open-source self-hostable Platform-as-a-Service. Deploy Docker containers, static sites, Node.js, Python, PHP, and more via git push. Built-in auto SSL, reverse proxy, database provisioning, and monitoring. Requires your own VPS (~$5-10/mo). AGPL licensed.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">coolify</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
-      <title>Credit for Startups — $1M+ Startup Credits Directory</title>
+      <title>Credit for Startups — 82 Programs / $10M+ in Potential Startup Credits</title>
       <link>https://devcheap.click/deals/credit-for-startups/</link>
-      <description>Directory of 43+ credit programs worth $1M+ — find and compare all available startup credits Credit for Startups is a comprehensive directory of 43+ credit programs worth over $1M total. Browse AI/ML credits (21 programs), Cloud credits (8 programs), and Developer Tool credits (18 programs). Includes programs from Google Cloud, Microsoft, AWS, Anthropic, Mixpanel, Sentry, and more.</description>
+      <description>Compare 82 startup credit programs advertised at $10M+ in total potential value Credit for Startups is a directory of 82 startup credit programs and advertises over $10M in potential credits across AI, cloud, and developer tools. Potential value and eligibility vary by program; use the linked official provider pages before applying. The directory also offers a free biweekly email.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">credit-for-startups</guid>
       <category>Developer Tools</category>
@@ -377,12 +369,12 @@
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>Cypress — Free & Open Source Test Runner</title>
+      <title>Cypress — Free &amp; Open Source Test Runner</title>
       <link>https://devcheap.click/deals/cypress/</link>
       <description>Industry-standard front-end testing — free open-source test runner with time-travel debugging and real-time reloads Front-end testing framework for end-to-end, component, integration, and API tests. Free and open-source test runner with time-travel debugging, automatic waiting, and real-time reloads. Dashboard free for open-source projects with 5 users. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cypress</guid>
-      <category>Testing & QA</category>
+      <category>Testing &amp; QA</category>
     </item>
     <item>
       <title>Databricks Startup Program — Up to $200,000 Credits</title>
@@ -406,7 +398,7 @@
       <description>$200 free credits for speech AI — real-time transcription and TTS without upfront cost Real-time speech-to-text, text-to-speech, and audio intelligence API with $200 free credits.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">deepgram</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>DeepLearning.AI — 1 Month Free Pro Membership</title>
@@ -422,15 +414,7 @@
       <description>$200 free credits — deploy VMs and K8s clusters to test before paying Deploy VMs, databases, Kubernetes, and serverless functions. $200 credits for 60 days.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">digitalocean</guid>
-      <category>Hosting & Cloud</category>
-    </item>
-    <item>
-      <title>DigitalOcean Startups — Up to $100,000 Credits</title>
-      <link>https://devcheap.click/deals/digitalocean-startups/</link>
-      <description>Worth bookmarking rather than applying for: the $10M-or-less gate is generous, but the cohort is shut until 2027 Paused. Applications for the current cohort are temporarily closed while DigitalOcean prepares a new program experience for early 2027. When it runs, eligibility is a company that has raised $10M or less and has not used prior DigitalOcean credits, and the award is 12 months of credits plus free Standard-tier support for 15 months.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">digitalocean-startups</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>ElevenLabs — 10,000 Characters/Month Free</title>
@@ -438,15 +422,15 @@
       <description>10K free characters/month for TTS — generate professional voiceovers at no cost AI voice synthesis and text-to-speech API with 10,000 free characters per month and 29 languages.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">elevenlabs</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
-      <title>Excalidraw — Free & Open Source</title>
+      <title>Excalidraw — Free &amp; Open Source</title>
       <link>https://devcheap.click/deals/excalidraw/</link>
       <description>Free open-source whiteboard with hand-drawn style — end-to-end encrypted, unlimited boards, no account needed Free open-source whiteboard with a hand-drawn feel. Unlimited boards, real-time collaboration, end-to-end encryption, image export, and diagramming tools. Self-hostable via Docker. No accounts or credit card required for the web version.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">excalidraw</guid>
-      <category>Design & Collaboration</category>
+      <category>Design &amp; Collaboration</category>
     </item>
     <item>
       <title>F6S Deals Platform — $500K+ Aggregated Startup Credits</title>
@@ -462,7 +446,7 @@
       <description>Industry-standard design tool with a generous free Starter plan — 150 AI credits/day, unlimited viewers, no CC Figma&apos;s forever-free Starter plan includes unlimited drafts and personal files, UI kits and templates, 150 AI credits/day (up to 500/month), unlimited viewers and commenters, and mobile app access. Pro ($12/mo) adds unlimited AI credits and version history. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">figma</guid>
-      <category>Design & Collaboration</category>
+      <category>Design &amp; Collaboration</category>
     </item>
     <item>
       <title>Fin.ai Startup Pack — $500K+ Bundled Credits</title>
@@ -473,20 +457,12 @@
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>Fireworks — $1 Free Credits</title>
-      <link>https://devcheap.click/deals/fireworks/</link>
-      <description>A $1 starter credit (unconfirmed on the current pricing page) covers a few minutes of testing; the real value is the card-free rate limit. Fireworks runs serverless inference on open models with per-token billing drawn from prepaid credits. New accounts have historically started with a $1 credit and a 10-requests-per-minute ceiling; the current pricing page does not restate that figure, and a card lifts the ceiling to 600 RPM. $1 buys a few minutes of a frontier model at list price.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">fireworks</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
       <title>Fly.io — $10/month Free Credits</title>
       <link>https://devcheap.click/deals/flyio/</link>
       <description>$10/mo free credits — deploy globally with Docker at no cost Deploy full-stack apps globally with Docker. $10/month free credits.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">flyio</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Gamma — Free Tier — 10 Cards/Prompt</title>
@@ -510,7 +486,7 @@
       <description>2,000 free completions + 50 chat messages/month — industry-standard AI coding assistant, no credit card needed AI code completion and chat assistant. Free tier includes 2,000 code completions per month and 50 chat messages per month. Supports VS Code, JetBrains, Neovim, and other IDEs. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">github-copilot</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>GitHub for Startups — 20 Enterprise Seats Free + $10K Credits (12 mo)</title>
@@ -521,20 +497,12 @@
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>GitHub Models — Retired — July 30, 2026</title>
-      <link>https://devcheap.click/deals/github-models/</link>
-      <description>Retired: the provider&apos;s documentation and the 404 on the old marketplace URL both confirm the free inference tier is gone. GitHub&apos;s own documentation states GitHub Models has been fully retired: as of July 30, 2026 the playground, model catalog, inference API and bring-your-own-key access are no longer available to any customer. The marketplace URL this entry used to link to now returns 404.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">github-models</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
       <title>GitHub Pages — Unlimited Free Static Sites</title>
       <link>https://devcheap.click/deals/github-pages/</link>
       <description>Most convenient free static hosting — deploy from any GitHub repo, unlimited sites, free SSL, no CC Free static site hosting directly from GitHub repositories. Unlimited sites (1 per account + unlimited project pages), free SSL via Cloudflare, custom domain support, 100GB/month bandwidth, 1GB storage per repo. Built-in Jekyll integration. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">github-pages</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>GitHub Team for Startups — 1 Year Free Team Plan</title>
@@ -561,20 +529,20 @@
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>Google AI Studio — 1.5M Free Tokens/Day (Gemini Flash)</title>
+      <title>Google AI Studio — Free Gemini API Tier (Selected Models)</title>
       <link>https://devcheap.click/deals/google-ai-studio/</link>
-      <description>1.5M free tokens/day on Gemini Flash — no credit card, perfect for prototyping Google AI Studio provides free access to Gemini Flash models with 1.5 million free tokens per day. No credit card required. Includes access to various Gemini models with generous daily limits. Perfect for development, testing, and prototyping.</description>
+      <description>Free input/output tokens on eligible Gemini models; limits are project and model specific Google AI Studio offers a Free tier with free input and output tokens only on models that support it. Model access and quotas vary by model, project, and usage tier; check the active limits in AI Studio. Some projects require verification. The Paid tier provides higher production limits and usage-based pricing, and Free-tier prompts and responses may be used to improve Google products.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">google-ai-studio</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
-      <title>Google Cloud for Startups — $1,000-$350,000 Startup Credits</title>
+      <title>Google Cloud for Startups — Start $2K / Scale up to $350K Startup Credits</title>
       <link>https://devcheap.click/deals/google-cloud-startups/</link>
-      <description>$1K-$350K Google Cloud credits — AI-First tier offers $350K for AI-native startups Google Cloud startup program grants $1,000 to $350,000 in credits over 2 years. Tiers: Start ($1K), Build ($25K), Scale ($100K), AI-First ($350K). Credits cover all GCP services including Vertex AI, BigQuery, Cloud Run, Compute Engine, and storage. AI-First tier requires accelerator alumni status.</description>
+      <description>Start with $2K or apply for up to $350K in AI startup credits; application review required Google for Startups offers Start credits up to $2,000 for one year and Scale credits up to $200,000, or up to $350,000 for AI startups, over two years. Apply with a business email matching your company domain and an 18-character Google Cloud billing account ID. Review usually takes 5–7 days; incomplete or specialized applications can take 10+ days.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">google-cloud-startups</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Google Gemini API — Free Tier (Flash models, 1M context)</title>
@@ -582,7 +550,7 @@
       <description>Free Gemini Flash with 1M token context — build AI apps at zero cost Google&apos;s multimodal AI API with free tier for Flash models featuring a 1M token context window.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">google-gemini</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Grafana Cloud Free — Free Tier (10K metric series, 50GB logs)</title>
@@ -593,12 +561,12 @@
       <category>Monitoring</category>
     </item>
     <item>
-      <title>Groq — Free Tier (30 RPM, 14,400 req/day)</title>
+      <title>Groq — Free GroqCloud Tier (Model-Specific Limits)</title>
       <link>https://devcheap.click/deals/groq/</link>
-      <description>Fastest LLM inference at 30 RPM free — no credit card, 240 tok/s on Llama 3 Ultra-fast LLM inference API with free tier supporting 30 requests/min and 14,400 requests/day. No credit card required.</description>
+      <description>Free GroqCloud API tier for prototyping; check model and organization limits before scaling GroqCloud offers a Free tier for building and testing with model-specific, organization-level rate limits. Check the current limits in account settings rather than assuming one universal quota. Upgrading to Developer requires a credit card, US bank account, or SEPA debit account and enables pay-as-you-go billing with higher limits and paid features.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">groq</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Hetzner Cloud — €20 Cloud Credit for New Users</title>
@@ -606,10 +574,10 @@
       <description>EUR 20 cloud credit — high-performance VPS at 60% less than AWS European cloud provider with affordable VPS, dedicated servers, and storage. €20 credit for new accounts.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">hetzner</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
-      <title>Hoppscotch — Free & Open Source</title>
+      <title>Hoppscotch — Free &amp; Open Source</title>
       <link>https://devcheap.click/deals/hoppscotch/</link>
       <description>Free open-source API testing — Postman alternative with zero cost Open-source API development platform for testing REST, GraphQL, and WebSocket APIs.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
@@ -622,23 +590,7 @@
       <description>Free CRM + $1,000 startup credits — enterprise sales tools for free CRM, marketing automation, and sales tools with generous startup program credits.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">hubspot</guid>
-      <category>APIs & Email</category>
-    </item>
-    <item>
-      <title>HuggingFace Inference Providers — Free Inference Credits — Withdrawn</title>
-      <link>https://devcheap.click/deals/huggingface-providers/</link>
-      <description>Retired: free accounts get no inference credits, and the $2/month allowance needs a $9/month PRO plan. Hugging Face&apos;s Inference Providers now include monthly credits only for PRO accounts ($2.00) and Team or Enterprise organizations ($2.00 per seat). Free accounts get none and must buy credits before the API works. The $0.10/month allowance this entry carried has been withdrawn, and paying $9/month for $2 of credits is a subscription perk rather than a deal.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">huggingface-providers</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
-      <title>Hyperbolic — $1 Free Credit — Retired</title>
-      <link>https://devcheap.click/deals/hyperbolic/</link>
-      <description>Retired: Hyperbolic sells credits at a $5 minimum and documents no signup credit. Hyperbolic bills inference per token against a prepaid balance. Its account docs state that you purchase compute credits yourself at a $5 minimum and that inference requires a balance of at least $5 — there is no signup credit. The old pricing URL now 404s as well.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">hyperbolic</guid>
-      <category>AI & LLM</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>ImageKit — 20GB Bandwidth + 20GB Storage Free</title>
@@ -646,7 +598,7 @@
       <description>20GB free image CDN with real-time transformations — Cloudinary alternative with generous free tier, no CC Image CDN and optimization platform with real-time transformations, automatic optimization, and global CDN. Free tier includes 20GB bandwidth/month, 20GB storage, 2 user seats, and 1,000 transformations/month. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">imagekit</guid>
-      <category>Media & Images</category>
+      <category>Media &amp; Images</category>
     </item>
     <item>
       <title>Inference.net — $1 Free Credit ($25 on Survey)</title>
@@ -654,7 +606,7 @@
       <description>$1 free + $25 survey credit — decent trial for testing open model inference LLM inference API with $1 free credit on signup and $25 additional credit for completing an email survey. Various open-source models available.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">inference-net</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Intercom Early Stage — 93% Off Year 1 + Fin AI Free</title>
@@ -670,7 +622,7 @@
       <description>93% off hosting + free domain — cheapest entry point for new projects Web hosting, domains, VPS, and cloud solutions from a global provider. Deep discounts on hosting plans.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">ionos</guid>
-      <category>Domains & Hosting</category>
+      <category>Domains &amp; Hosting</category>
     </item>
     <item>
       <title>Kong for Startups — Up to $100,000 Credits + 50% Off</title>
@@ -678,7 +630,7 @@
       <description>$25K-$100K Kong credits + 50% off for 2 years — YC companies pre-qualified Kong for Startups offers up to $100,000 in Kong Konnect Plus credits valid for 12 months, plus 50% off list pricing for 2 years after credits expire. YC companies pre-qualified for full $100K. Most early-stage startups receive $25K-$100K. Covers AI Gateway, API Gateway, Metering, and Event Gateway.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">kong-for-startups</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Koyeb — Free Tier for Web Services</title>
@@ -686,7 +638,7 @@
       <description>Free serverless hosting with global edge deploys Serverless hosting platform with global deployment, Docker containers, and free tier.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">koyeb</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>LaunchDarkly — Free Developer Tier</title>
@@ -710,7 +662,7 @@
       <description>$100 free credit — high-performance VMs at competitive pricing Developer-friendly cloud hosting with high-performance compute instances, GPU, and global data centers.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">linode</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Loom — 25 Business Seats for 1 Year</title>
@@ -726,7 +678,7 @@
       <description>Free diagramming with 500 shapes per doc — 3 editable documents, real-time collaboration, no CC Diagramming and visualization tool for flowcharts, org charts, network diagrams, and wireframes. Free plan includes 3 editable documents, 500 shapes per document, real-time collaboration, and basic templates. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">lucidchart</guid>
-      <category>Design & Collaboration</category>
+      <category>Design &amp; Collaboration</category>
     </item>
     <item>
       <title>Microsoft for Startups — $5,000-$150,000 Azure Credits</title>
@@ -734,15 +686,15 @@
       <description>$5K-$150K Azure credits — Founders Hub offers instant $5K, Investor Network up to $150K Microsoft for Startups offers up to $150,000 in Azure credits. Founders Hub provides instant $5,000 tier accessible to all startups. Investor Network tier offers $100,000-$150,000 for investor-backed companies. Includes access to GitHub Enterprise, Visual Studio, Microsoft 365, and OpenAI API cre...</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">microsoft-for-startups</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
-      <title>MinIO — Free & Open Source</title>
+      <title>MinIO — Free &amp; Open Source</title>
       <link>https://devcheap.click/deals/minio/</link>
       <description>Free S3-compatible storage — self-hosted alternative to AWS S3 at zero cost Open-source S3-compatible object storage for on-premise and hybrid cloud deployments.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">minio</guid>
-      <category>Storage & Cloud</category>
+      <category>Storage &amp; Cloud</category>
     </item>
     <item>
       <title>Miro — Free Team Plan</title>
@@ -750,7 +702,7 @@
       <description>Free collaborative whiteboarding — 3 editable boards, unlimited team members, templates included, no CC Collaborative whiteboard platform for brainstorming, diagramming, and workshops. Free plan includes 3 editable boards, unlimited team members, pre-built templates, basic integrations, and core diagramming tools. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">miro</guid>
-      <category>Design & Collaboration</category>
+      <category>Design &amp; Collaboration</category>
     </item>
     <item>
       <title>Mistral AI — Free Experiment Tier (1B tokens/mo)</title>
@@ -758,7 +710,7 @@
       <description>1B free tokens/month on Mistral models — no credit card, open-weight models Open-source LLM API with generous free Experiment tier offering 1 billion tokens/month. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">mistral</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Modal — $30/mo Free Compute Credits</title>
@@ -766,7 +718,7 @@
       <description>$30/mo free GPU credits (with CC) — run A100 or H100 inference, per-second billing, no idle cost Serverless GPU platform for AI/ML workloads. $30/month free compute credits (requires credit card; $1 without). Per-second billing, no idle costs. 10 GPU concurrency on free tier.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">modal</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>MongoDB — $0/month Free Tier</title>
@@ -790,12 +742,12 @@
       <description>Free workshop whiteboarding — 3 murals, unlimited team members, voting and timer features, no CC Digital whiteboard platform designed for workshops and team collaboration. Free plan includes 3 murals, unlimited team members, pre-built templates, timer and voting features, and guest access. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">mural</guid>
-      <category>Design & Collaboration</category>
+      <category>Design &amp; Collaboration</category>
     </item>
     <item>
       <title>Native.Builder — 1 Month Free Lablab Builder Plan</title>
       <link>https://devcheap.click/deals/native-builder/</link>
-      <description>1 month free Lablab Builder plan — AI agents build and deploy production React apps from a single prompt, connect Fir... AI-powered software factory — describe what you need and specialized agents plan, code, test, and ship a production React app. Sign up, go to Manage Plan > Change Plan, and enter promo code AMDXBUILDER for 1 month free Lablab Builder plan. Connect Fireworks AI API key in Integrations for hackatho...</description>
+      <description>1 month free Lablab Builder plan — AI agents build and deploy production React apps from a single prompt, connect Fir... AI-powered software factory — describe what you need and specialized agents plan, code, test, and ship a production React app. Sign up, go to Manage Plan &gt; Change Plan, and enter promo code AMDXBUILDER for 1 month free Lablab Builder plan. Connect Fireworks AI API key in Integrations for hackatho...</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">native-builder</guid>
       <category>Developer Tools</category>
@@ -806,7 +758,7 @@
       <description>$2K–$150K AI startup credits — only useful for registered companies with funding AI cloud platform for ML training and inference. AI Explorer: $2K cloud + $2K inference credits. AI Builder/Scaler: up to $150K (requires VC backing, legal entity, logo exchange). Not available to individuals.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">nebius-ai</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Neon — Free Tier (100 Projects, Scale-to-Zero)</title>
@@ -830,7 +782,7 @@
       <description>300 free credits/month on Netlify — deploy unlimited previews, static sites, and serverless functions with no CC Netlify&apos;s free tier includes 300 credits/month (~$2 value), unlimited deploy previews, custom domains with automated SSL, serverless Functions (125K requests/mo), edge functions, and form handling. No credit card required. Credits cover build minutes, function executions, and edge invocations.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">netlify</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>New Relic for Startups — 100GB + 5 Users Free + Startup Credits</title>
@@ -854,7 +806,7 @@
       <description>$15 free NLP API credits — test various open models with a generous trial (phone verification needed) NLP API platform offering $15 free credits on signup. Access to various open-source models for text generation, embeddings, and classification. Phone number verification required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">nlp-cloud</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Notion — Free Plan + Team Trial Credits</title>
@@ -870,7 +822,7 @@
       <description>Trial credits cover a few test calls on open models; the pricing page does not publish a fixed signup amount. Novita AI sells usage-based LLM inference and says accounts with eligible trial credits can use them against the listed per-token rates. The pricing page does not state a signup amount, so treat the credit as variable and small — DeepSeek V4.1 Flash runs $0.30 per 1M input tokens and $1.20 per 1M output, which puts a sub-dollar credit in the range of a few test calls.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">novita</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>NVIDIA Inception — Free Membership + GPU Credits</title>
@@ -878,7 +830,7 @@
       <description>Free NVIDIA Inception membership — includes GPU credits and partner discounts for AI startups NVIDIA Inception program provides free membership with access to GPU credits, discounts, and technical support. Higher tiers at partner platforms like Nebius and CoreWeave. Includes investor intros, go-to-market support, and access to NVIDIA AI expertise.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">nvidia-inception</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>NVIDIA NIM — Free Tier (1K-5K Inference Credits)</title>
@@ -886,10 +838,10 @@
       <description>1K-5K free inference credits on NVIDIA hardware — test A100/H100 inference for free (phone verification often broken) Free LLM inference API with 1,000-5,000 inference credits. Access to 160+ models with ~50 free endpoints including Nemotron, Llama, Qwen, and DeepSeek. 40 requests per minute. Self-host available free on up to 16 GPUs. Phone verification required — system is frequently reported as broken.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">nvidia-nim</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
-      <title>Nx — Free & Open Source</title>
+      <title>Nx — Free &amp; Open Source</title>
       <link>https://devcheap.click/deals/nx/</link>
       <description>Free open-source monorepo tool — enterprise build caching at no cost Monorepo build system with intelligent code generation, caching, and dependency graph analysis.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
@@ -897,12 +849,12 @@
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>Ollama — Free & Open Source</title>
+      <title>Ollama — Free &amp; Open Source</title>
       <link>https://devcheap.click/deals/ollama/</link>
       <description>Run 100+ LLMs locally for free — fully offline, no rate limits, OpenAI-compatible API Run large language models locally with a simple CLI and API. Supports 100+ models including Llama 3, Mistral, Gemma, Phi, and Qwen. OpenAI-compatible API endpoint. No cloud dependency, no rate limits, fully offline. Mac, Linux, and Windows. MIT licensed.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">ollama</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>OpenAI Startup Credits — $5,000-$50,000 API Credits</title>
@@ -910,7 +862,7 @@
       <description>$5K-$50K OpenAI API credits — access GPT-4/5 for qualifying startups through application OpenAI offers startup credits ranging from $5,000 to $50,000+ for qualifying startups. Access to GPT-4, GPT-5, and other current models. Requires application and typically targets venture-backed or high-potential startups. Credits can be used for API access and model experimentation.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">openai-startup-credits</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>OpenRouter — Free Tier (30+ Models, 20 RPM)</title>
@@ -918,7 +870,7 @@
       <description>Free access to 30+ LLMs via one API — compare GPT-4, Claude, Gemini from a single endpoint Unified API for 30+ LLMs including free models with 20 requests per minute rate limit.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">openrouter</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Oracle Cloud Free Tier — 4 ARM Cores + 24GB RAM + 200GB Storage Forever</title>
@@ -926,7 +878,7 @@
       <description>4 ARM cores + 24GB RAM free forever — unmatched value for a permanently free VPS from a major cloud provider Oracle&apos;s Always Free tier includes 4 ARM Ampere A1 instances (up to 4 OCPU, 24GB RAM total), 2 AMD micro instances, 200GB block storage, 10GB object storage, and 10GB autonomous database. No time limit. Credit card required for signup.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">oracle-cloud-free</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>PagerDuty — Free Tier (5 Users)</title>
@@ -937,12 +889,12 @@
       <category>Monitoring</category>
     </item>
     <item>
-      <title>Penpot — Free & Open Source (Self-Host or Cloud)</title>
+      <title>Penpot — Free &amp; Open Source (Self-Host or Cloud)</title>
       <link>https://devcheap.click/deals/penpot/</link>
       <description>Best free open-source Figma alternative — unlimited projects, unlimited team members, self-hostable, no CC Free and open-source design and prototyping platform. Figma alternative with unlimited projects, unlimited team members, 1GB cloud storage, SVG-native format, design systems, and developer handoff. Self-hostable on your own infrastructure for complete control. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">penpot</guid>
-      <category>Design & Collaboration</category>
+      <category>Design &amp; Collaboration</category>
     </item>
     <item>
       <title>PlanetScale — Free Tier (10GB)</title>
@@ -953,7 +905,7 @@
       <category>Database</category>
     </item>
     <item>
-      <title>PocketBase — Free & Open Source</title>
+      <title>PocketBase — Free &amp; Open Source</title>
       <link>https://devcheap.click/deals/pocketbase/</link>
       <description>Free open-source backend — SQLite, auth, file storage, realtime in one binary Open-source backend with realtime database, auth, and file storage.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
@@ -982,7 +934,7 @@
       <description>1,000 free transactional emails/month — reliable delivery for startups Transactional email service with 1,000 free emails per month.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">postmark</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>Railway — $5/month Free Credits</title>
@@ -990,7 +942,7 @@
       <description>$5/mo free credits — instant full-stack deploys with databases included Full-stack hosting with instant deploys, databases, and monitoring. $5 free credits monthly.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">railway</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Redis Cloud — Free 30MB Tier</title>
@@ -1006,7 +958,7 @@
       <description>Free $5/mo tier — deploy web services and databases with zero config Deploy web services, databases, and background workers for free.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">render</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Replit — Free Starter Plan</title>
@@ -1022,7 +974,7 @@
       <description>$25/mo free email credits — modern email API with great developer experience Email API for developers with generous free tier and pay-as-you-go pricing.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">resend</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>Retool — Free Tier (Unlimited Apps, 5 Users)</title>
@@ -1046,7 +998,7 @@
       <description>$5 credits + permanent free tier at ~200K tok/day — fastest inference on open models, no CC required Fastest inference for open models using custom RDU hardware. $5 free credits (~30M tokens on Llama 8B) plus an ongoing rate-limited free tier (~200K tokens/day, ~40 requests/day) that continues after credits expire. No credit card needed. Models include DeepSeek V3.1, Llama 3.3 70B, MiniMax M2.7,...</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">sambanova-cloud</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Scaleway — €20 Cloud Credits for New Users</title>
@@ -1054,7 +1006,7 @@
       <description>EUR 20 cloud credits — European cloud at a fraction of Big 3 prices European cloud provider with VMs, Kubernetes, object storage, and serverless functions.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">scaleway</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Scaleway Generative APIs — 1 Million Free Tokens + 60 Min Transcription</title>
@@ -1062,7 +1014,7 @@
       <description>1M free tokens on EU-hosted models — GDPR-compliant inference with Qwen 3.5 and Mistral Medium Scaleway&apos;s European cloud generative AI API offers 1 million free one-time tokens plus 60 minutes of free audio transcription. Access to 17 models including Qwen 3.5 397B, Mistral Medium 3.5, Gemma 4, and Llama 3.3. GDPR-compliant with EU data centers. Credit card and phone verification required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">scaleway-gen-apis</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Sentry — $100/month Free for Startups</title>
@@ -1086,7 +1038,7 @@
       <description>$100 free processing — test payment infrastructure at scale for free Accept payments, send payouts, and manage subscriptions globally.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">stripe</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Stripe Atlas — $2,500 Stripe Credits + $50K Partner Perks</title>
@@ -1094,7 +1046,7 @@
       <description>$500 incorporation + $2.5K Stripe credits + $50K partner perks — all-in-one startup launch package Stripe Atlas incorporates your startup as a Delaware C-Corp or LLC for $500. Includes $2,500 in Stripe product credits for payment processing and access to over $50,000 in partner discounts from AWS, Google Cloud, Notion, GitHub, MongoDB, and more.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">stripe-atlas</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Supabase — Free Tier (2 Projects, 500MB DB)</title>
@@ -1110,7 +1062,7 @@
       <description>Simplest static hosting — one CLI command deploys unlimited sites with custom domains, no CC needed CLI-based static web publishing with unlimited projects, custom domains, and basic SSL. Single-command deployment (surge). Supports SPA pushState routing, custom 404s, CORS headers, and password protection. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">surge</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Tailscale — Free for 100 Devices, 3 Users</title>
@@ -1134,7 +1086,7 @@
       <description>$5 free credits = several million tokens — access 50+ open models including Llama 3.3 70B Together AI offers $5 in free credits on signup. Access to 50+ open-source models including Llama 3.3 70B, Mixtral 8x7B, and many others. At Together AI&apos;s pricing, $5 covers several million tokens. No credit card required for the free credits.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">together-ai</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Turso — Free Tier (3GB)</title>
@@ -1150,7 +1102,7 @@
       <description>$15 free API credit — test SMS, voice, email APIs before committing Cloud communications platform for SMS, voice, video, email (SendGrid), and authentication APIs.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">twilio</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>Twilio SendGrid — $1,800 Email Credits</title>
@@ -1158,10 +1110,10 @@
       <description>$1,800 SendGrid email credits — cloud email delivery with 99.9% uptime, use code DEVDEALS Twilio SendGrid offers $1,800 in email credits through devdeals.org. Cloud-based email delivery service with 99.9% uptime, analytics, and deliverability tools. Includes transactional and marketing email APIs. Use code DEVDEALS at signup.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">twilio-sendgrid</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
-      <title>Umami — Free & Open Source</title>
+      <title>Umami — Free &amp; Open Source</title>
       <link>https://devcheap.click/deals/umami/</link>
       <description>Free open-source Google Analytics alternative — privacy-first, no cookie banner needed Open-source privacy-focused web analytics platform. Self-hosted with a simple JS snippet. No cookie banners required, GDPR-compliant by design. Track page views, events, sessions, and custom metrics. MIT licensed. Also offers hosted cloud option at umami.is.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
@@ -1174,7 +1126,7 @@
       <description>$10 free Solar API credits for 3 months — test Korean AI lab&apos;s LLM for free Solar Pro/Mini LLM API from Upstage (Korean AI lab). $10 free credits valid for 3 months. No permanent free tier.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">upstage</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Upstash — Free Tier (10,000 Requests)</title>
@@ -1190,7 +1142,7 @@
       <description>$10/mo free for 3 months — deploy Next.js apps with instant CI/CD Deploy frontend apps with automatic CI/CD, edge functions, preview deployments, and analytics. The Hobby plan is free indefinitely for personal projects.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">vercel</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Vercel AI Gateway — $5/Month Free Credits (Limited Models)</title>
@@ -1198,7 +1150,7 @@
       <description>$5/mo free AI gateway credits — unified billing and observability, but many models blocked on free tier AI gateway with unified billing and observability across providers. $5/month free credits for a restricted subset of models. Many premium models (Gemini 3, Claude Opus, DeepSeek, Grok) are blocked on the free tier. Best for Vercel ecosystem users.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">vercel-ai-gateway</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Vercel Pro for Startups — 1 Year Free Pro Plan</title>
@@ -1206,7 +1158,7 @@
       <description>1 year Vercel Pro free — 1TB bandwidth, team features, advanced analytics for startups Vercel offers 1 year of Pro plan free for qualifying startups through SaaSOffers. Pro plan ($20/user/month) includes team collaboration, 1TB bandwidth/month (vs 100GB free), advanced analytics, serverless functions with 60-second execution, Edge Functions, and preview deployments for every PR.</description>
       <pubDate>Sun, 04 Jul 2027 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">vercel-pro-startup</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Vultr — $100 Free Credit (New Customers)</title>
@@ -1214,7 +1166,7 @@
       <description>$100 free credit — deploy bare metal or GPU instances to evaluate performance Global cloud infrastructure with bare metal, GPU instances, object storage, and 33 data center regions.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">vultr</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Webflow — $2,500 Startup Credits</title>
@@ -1222,7 +1174,7 @@
       <description>$2,500 startup credits — visual no-code web dev with CMS and hosting, use code DEVDEALS Webflow offers $2,500 in startup credits through devdeals.org. Includes visual web development, CMS, hosting, and SEO tools. Enter code DEVDEALS at signup to get the credits. No-code visual web development platform with fully managed hosting.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">webflow</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Whimsical — Free Forever Plan</title>
@@ -1230,7 +1182,7 @@
       <description>Best free wireframing and diagramming tool — unlimited team members, all file types, 100 AI actions, no CC Visual collaboration tool for wireframing, mind maps, flowcharts, docs, and sticky notes. Free plan includes unlimited team members, all file types, 100 AI actions, and unlimited docs. Clean, fast interface. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">whimsical</guid>
-      <category>Design & Collaboration</category>
+      <category>Design &amp; Collaboration</category>
     </item>
     <item>
       <title>xAI Grok API — $25 Free Credits + Data Sharing Program</title>
@@ -1238,7 +1190,7 @@
       <description>$25-$175/mo free Grok API credits — access Grok models for free Grok API from xAI with $25 free credits for new users and up to $150/month via data sharing program.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">xai-grok</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>YC Deals — $500K+ Worth of Deals for YC Companies</title>
@@ -1257,20 +1209,12 @@
       <category>Customer Support</category>
     </item>
     <item>
-      <title>VocalBridge — 1 Month Free Developer Plan ($49 Value) — Retired</title>
-      <link>https://devcheap.click/deals/vocalbridge/</link>
-      <description>Retired: the $49 Developer plan and the VBHACKMONTH code are gone; Developer is $19/month now. VocalBridge&apos;s pricing page now lists Free (50 voice minutes a year), Starter at $9/month, Developer at $19/month and Pro at $99/month. There is no $49 Developer plan, and the VBHACKMONTH code from the DeepLearning.AI voice hackathon does not map to a current tier.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">vocalbridge</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
       <title>IBM Cloud for Startups — Up to $120,000 Cloud Credits</title>
       <link>https://devcheap.click/deals/ibm-cloud-startups/</link>
       <description>Up to $120K IBM Cloud credits — no VC needed for Builder tier, includes Watson AI and Kubernetes IBM Cloud for Startups offers up to $120,000 in cloud credits for qualifying early-stage startups. Access to IBM Cloud services including compute, storage, AI/ML (Watson), Kubernetes, and databases. No VC backing required for Builder tier. Includes technical support and co-marketing opportunities.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">ibm-cloud-startups</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>OVHcloud Startup Program — €10,000-€100,000 Cloud Credits</title>
@@ -1278,7 +1222,7 @@
       <description>€10K-€100K OVHcloud credits — bare metal, VPS, and private cloud for European startups OVHcloud Startup Program provides €10,000 to €100,000 in cloud credits for early-stage startups. Access to bare metal servers, VPS, hosted private cloud, and AI/ML infrastructure. 30+ data centers worldwide. Strong European data privacy compliance (GDPR).</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">ovhcloud-startup</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Membrane Core — Free Forever Tier</title>
@@ -1302,7 +1246,7 @@
       <description>Up to 1B free tokens on Arcee AI — domain-adapted LLMs and model merging for specialized AI apps Arcee AI&apos;s Trinity Builders program offers up to 1 billion free tokens for qualifying developers and startups. Access to Arcee&apos;s domain-adapted LLMs and model merging technology. Build specialized AI applications using distilled and merged open-source models. Application required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">arcee-ai-trinity</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Embercloud for Startups — $100 Free Credits (No Credit Card)</title>
@@ -1310,7 +1254,7 @@
       <description>$100 free cloud credits with no credit card — managed Kubernetes hosting for startups Embercloud offers $100 in free cloud credits for startups with no credit card required. Managed Kubernetes hosting with automated scaling, built-in CI/CD, and global edge deployment. Simple pricing with no hidden costs.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">embercloud-startups</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Confluent for Startups — ~$20,000 Kafka + Flink Credits</title>
@@ -1342,7 +1286,7 @@
       <description>$2K+ Gradium voice AI credits — build voice agents with NLU and real-time voice processing Gradium offers $2,000+ in voice AI platform credits for qualifying startups. Build and deploy voice agents with natural language understanding, text-to-speech, and real-time voice processing. Includes access to Gradium&apos;s voice AI API and agent building tools. Application required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">gradium-startup</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Pruna Build Program — $300-$3,900 AI Compute Credits</title>
@@ -1350,55 +1294,39 @@
       <description>$300-$3,900 Pruna AI compute credits — model compression and optimization for efficient AI deployment Pruna AI offers $300 to $3,900 in compute credits through their Build program. Optimize and deploy AI models with Pruna&apos;s compression and acceleration tools. Supports pruning, quantization, distillation, and hardware-aware optimization. Application required, credits depend on project scope.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">pruna-build</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
-      <title>Limrun — 2,000 Free Credits ($100 Value)</title>
+      <title>Limrun — 2,000 Free Minutes (One-Time Trial)</title>
       <link>https://devcheap.click/deals/limrun/</link>
-      <description>2,000 free mobile dev credits ($100 value) — cloud Xcode and iOS/Android simulators for AI agents Cloud infrastructure for mobile development with remote Xcode, iOS/Android simulators, and Xcode build environments. 2,000 free credits ($100 value) upon account creation, plus 50% off additional credits with code LIMSHIPATON2026.</description>
+      <description>2,000 one-time trial minutes for remote mobile builds and tests Cloud infrastructure for remote iOS simulators, Android emulators, and Xcode builds. The one-time Trial includes 2,000 minutes for first builds and tests; paid overage is optional.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">limrun</guid>
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>Tenjin — All-Inclusive Plan S Free for 3 Months ($600 Value)</title>
+      <title>Tenjin — 2,000 Free Conversions/Month</title>
       <link>https://devcheap.click/deals/tenjin/</link>
-      <description>3 months free Tenjin Plan S ($600 value) — mobile attribution and analytics for gaming studios and app teams Mobile marketing analytics and attribution platform. All-Inclusive Plan S free for 3 months ($600 value) using promo code SHIPATON2026. Includes attribution, cohort reports, LTV, ROAS, SKAN, raw data access, and fraud prevention.</description>
+      <description>2,000 free conversions every month — no credit card required, but work email and phone required Mobile measurement and attribution with cohort reports, LTV, ROAS, SKAdNetwork, raw data access, and fraud prevention. The All-Inclusive Free plan includes 2,000 conversions per month and access to the full product suite.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">tenjin</guid>
-      <category>Sales & Marketing</category>
+      <category>Sales &amp; Marketing</category>
     </item>
     <item>
-      <title>OneSignal — 100% Off Growth Plan for Up to 3 Months</title>
-      <link>https://devcheap.click/deals/onesignal/</link>
-      <description>3 months free OneSignal Growth plan — push, in-app, email, and SMS at no cost Customer engagement platform for push notifications, in-app messaging, email, and SMS. 100% off the Growth plan for up to 3 months (up to $600/month in usage) through Shipaton 2026.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">onesignal</guid>
-      <category>Customer Support</category>
-    </item>
-    <item>
-      <title>Bitrig — 60% Off Bitrig Pro ($10/month)</title>
+      <title>Bitrig — Free Plan: 10 Daily Messages + Up to 60 Monthly Credits</title>
       <link>https://devcheap.click/deals/bitrig/</link>
-      <description>60% off Bitrig Pro ($10/mo) — build native Swift apps with AI and distribute to TestFlight/App Store Build native Swift apps with AI. 60% off Bitrig Pro ($10/month) through Shipaton 2026. Unlimited daily requests, 200 monthly credits, TestFlight and App Store distribution, and Claude/ChatGPT integration.</description>
+      <description>Free native Swift app building with 10 daily messages and up to 60 monthly credits Build native Swift apps for Apple platforms with AI. The Free plan includes 10 messages per day and up to 60 monthly credits. Bitrig requires an Apple Silicon Mac running macOS Tahoe 26 or later. Bitrig Pro costs $15/month and requires an existing supported AI subscription; a paid Apple Developer account is needed only for TestFlight or App Store distribution.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">bitrig</guid>
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>JetBrains Junie — 2 Months Free Access</title>
+      <title>JetBrains Junie — Junie Lite Free (Until December 31, 2026)</title>
       <link>https://devcheap.click/deals/jetbrains-junie/</link>
-      <description>2 months free JetBrains Junie — AI coding agent that writes and tests code in your IDE AI coding agent by JetBrains that plans, writes, and tests code directly in your IDE. 2 months of free access through Shipaton 2026. Available in IntelliJ IDEA Ultimate, PyCharm, WebStorm, GoLand, PhpStorm, Rider, and RustRover.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Junie Lite is free with no card required; offer valid through December 31, 2026 AI coding agent that plans, writes, tests code, and reviews diffs in JetBrains IDEs, the terminal, GitHub, and GitLab. Junie Lite is free in every JetBrains account; other models use bring-your-own-key or purchased credits.</description>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">jetbrains-junie</guid>
       <category>Developer Tools</category>
-    </item>
-    <item>
-      <title>Layers — 2 Months Free Access</title>
-      <link>https://devcheap.click/deals/layers/</link>
-      <description>2 months free Layers Pro — AI-powered product design framework for content, ads, social, and ASO AI skills for product designers that walks through seven layers of product design. 2 months of free Layers Pro access through Shipaton 2026. Automate content generation, paid ads, social management, and App Store listing optimization.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">layers</guid>
-      <category>Design & Collaboration</category>
     </item>
     <item>
       <title>Exa AI — $20 Free Credits + $10/mo Free Tier</title>
@@ -1406,7 +1334,7 @@
       <description>$20 free credits on signup + $10/mo ongoing — neural search API for AI agents, sub-180ms latency, no subscription AI-native search API with neural embeddings for company, people, and code search. New accounts get $20 in free credits (~2,800 searches) plus $10 in free credits every month. No subscription required. Sub-180ms instant search and deep-research endpoints available.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">exa</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Tavily — 1,000 Free API Credits/Month</title>
@@ -1414,7 +1342,7 @@
       <description>1K free API credits/mo with no credit card — production search/extract/crawl API built for AI agents, 180ms p50 Web access layer for AI agents. Search, extract, crawl, and deep-research endpoints. 1,000 free API credits per month, no credit card required. Trusted by 2M+ developers and used by JetBrains, IBM WatsonX, and Databricks.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">tavily</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Chutes AI — Free TEE-Secured LLM Inference</title>
@@ -1422,7 +1350,7 @@
       <description>Free TEE-secured inference for 100+ open LLMs — no subscription, pay-per-token, GPU from $1.80/hr for private deploys Open-source decentralized serverless AI compute. Free TEE (Trusted Execution Environment) inference for 100+ open models including Kimi K2.6, DeepSeek V4 Flash, Qwen 3.8, and GLM 5.1. Pay-per-token with no subscription required. Plus plan $10/mo with 6% off PAYG rates.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">chutes</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Kiro — Free 50 Credits + Claude Sonnet 4.5 Access</title>
@@ -1441,20 +1369,12 @@
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>Sourcegraph Cody — Free Tier Withdrawn</title>
-      <link>https://devcheap.click/deals/cody/</link>
-      <description>Retired: the individual free tier this entry advertised is gone, and the only plan left is a $16K/year enterprise contract. Sourcegraph no longer publishes an individual Cody free tier. The pricing page lists only an enterprise plan starting at a $16,000 minimum annual contract, and sourcegraph.com/cody now redirects straight to Cody documentation.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">cody</guid>
-      <category>Developer Tools</category>
-    </item>
-    <item>
       <title>Northflank — Free Sandbox Tier (2 Services + 1 DB + 2 Cron)</title>
       <link>https://devcheap.click/deals/northflank/</link>
       <description>Free 2-service + 1-DB tier with CI/CD, custom domains, GPU support from $0.80/hr — production PaaS with BYOC Runtime platform for AI-native companies. Free Sandbox tier with 2 always-on services, 1 database, 2 cron jobs, CI/CD, free SSL, custom domains, and GitHub/GitLab/Bitbucket integration. Pay-as-you-go from $0.0038/hour. GPU support from $0.80/hour. BYOC to AWS/GCP/Azure.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">northflank</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Shuttle — Free Rust Deploys + $5/mo Credits</title>
@@ -1462,7 +1382,7 @@
       <description>Free Rust backend PaaS with annotation-driven infra — built-in Postgres/Redis/MongoDB, no YAML required Backend PaaS for Rust. Free tier with instant deploys, built-in databases (Postgres, MongoDB, Redis), secrets, and zero-config infrastructure annotations. Annotation-driven infrastructure means no YAML or Terraform. Vercel for backends. Self-hostable to your own AWS.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">shuttle</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Plane — Free Self-Host + 14-Day Business Trial</title>
@@ -1582,7 +1502,7 @@
       <description>10GB free zero egress. S3-compatible object storage zero egress.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cloudflare-r2</guid>
-      <category>Storage & Cloud</category>
+      <category>Storage &amp; Cloud</category>
     </item>
     <item>
       <title>AppSignal — Free Forever</title>
@@ -1614,7 +1534,7 @@
       <description>Free cloud tier. Fast, lightweight search engine.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">meilisearch-free</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Qase — Free Starter</title>
@@ -1622,7 +1542,7 @@
       <description>Free starter plan. Test case management platform.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">qase-test-management</guid>
-      <category>Testing & QA</category>
+      <category>Testing &amp; QA</category>
     </item>
     <item>
       <title>IDrive Cloud Backup — 5GB Free</title>
@@ -1630,7 +1550,7 @@
       <description>5GB free. Cloud backup storage free tier.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">idrive-cloud-backup</guid>
-      <category>Storage & Cloud</category>
+      <category>Storage &amp; Cloud</category>
     </item>
     <item>
       <title>Sentry — Free Forever</title>
@@ -1673,58 +1593,10 @@
       <category>Developer Tools</category>
     </item>
     <item>
-      <title>StepFun — StepAudio 3 Series Free (Limited Time) — Retired</title>
-      <link>https://devcheap.click/deals/stepfun/</link>
-      <description>Retired: the StepAudio 3 free window closed November 23, 2026, and the API bills at standard rates now. StepFun&apos;s StepAudio 3 speech models were free on the StepFun API for a limited window that closed on November 23, 2026. The platform is still running and now bills speech and LLM usage at standard rates, so there is no free offer left to claim.</description>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">stepfun</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
-      <title>IteraCompute — Up to 30M Free Tokens/Month via Auto Model — Retired</title>
-      <link>https://devcheap.click/deals/iteracompute/</link>
-      <description>Retired: the 30M-tokens-a-month Auto-model promotion closed November 24, 2026. The IteraCompute Auto-model promotion gave up to 30M free tokens a month across open models with no card. That window closed on November 24, 2026.</description>
-      <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">iteracompute</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
-      <title>Meta Muse Ember Hackathon — $10 Meta Model API Credits + $5K Prize Pool — Retired</title>
-      <link>https://devcheap.click/deals/meta-muse-ember-hackathon-credits/</link>
-      <description>Retired: the Muse Ember hackathon closed applications on November 25, 2026. $10 in Meta Model API credits plus a share of a $5,000 prize pool were tied to the Muse Ember solo hackathon with Cerebral Valley. Applications closed on November 25, 2026.</description>
-      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">meta-muse-ember-hackathon-credits</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
-      <title>Devin SWE-2 Free Use — Free SWE-2 Model Use on Paid Plans — Retired</title>
-      <link>https://devcheap.click/deals/devin-swe-2-free-use/</link>
-      <description>Retired: free SWE-2 use on paid plans ended November 30, 2026. Free SWE-2 model use in Devin Desktop and Devin CLI ran on paid self-serve plans through November 30, 2026. Devin still sells Free, Pro at $20/month, Max at $200/month and Teams at $80/month, but the free SWE-2 window has closed.</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">devin-swe-2-free-use</guid>
-      <category>Developer Tools</category>
-    </item>
-    <item>
-      <title>Napster Ignite Hackathon — $250 Napster API Credits for Hackathon Entrants — Retired</title>
-      <link>https://devcheap.click/deals/napster-ignite-hackathon-api-credits/</link>
-      <description>Retired: the Napster Ignite hackathon closed on November 30, 2026. The $250 Napster API credit went to entrants who completed a Napster Ignite hackathon submission. That hackathon closed on November 30, 2026.</description>
-      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">napster-ignite-hackathon-api-credits</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
-      <title>PolyAI Dialog-RSN-1 — $100 Free Dialog-RSN-1 API Credit (Was $20) — Retired</title>
-      <link>https://devcheap.click/deals/polyai-dialog-rsn-1-signup-credit/</link>
-      <description>Retired: the $100 Dialog-RSN-1 signup credit expired December 1, 2026. PolyAI raised the new-account credit for its Dialog-RSN-1 voice model from $20 to $100, but only until December 1, 2026. The deadline has passed and the API now bills at standard rates.</description>
-      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">polyai-dialog-rsn-1-signup-credit</guid>
-      <category>AI & LLM</category>
-    </item>
-    <item>
-      <title>TestMu AI Kane CLI Hackathon — 10,000 Free Kane CLI Credits + $3K Cash Prizes</title>
+      <title>TestMu AI Kane CLI Free Credits — 10,000 Kane CLI Trial Credits (7 Days)</title>
       <link>https://devcheap.click/deals/testmu-ai-kane-cli-hackathon-credits/</link>
-      <description>10K Kane CLI credits (1 month) + $3K prize pool for AI coding hackathon TestMu AI gives new Kane CLI accounts 10,000 free credits valid for one month, plus $3,000 in cash prizes, for its AI coding CLI hackathon.</description>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>10,000 free Kane CLI credits for seven days — browser and mobile testing for coding agents Terminal-native AI testing agent for web and mobile apps. New accounts can claim 10,000 Kane CLI credits valid for seven days. This is a trial offer, not a fixed calendar-date promotion.</description>
+      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">testmu-ai-kane-cli-hackathon-credits</guid>
       <category>Developer Tools</category>
     </item>
@@ -1750,7 +1622,7 @@
       <description>$5K confidential compute credits, 12 months, no equity — AI startup GPU access Super Protocol&apos;s startup program gives eligible early-stage teams $5,000 in credits for confidential GPU-hours, Confidential Router tokens and Marketplace apps, valid for 12 months with no equity required.</description>
       <pubDate>Mon, 22 Nov 2027 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">super-protocol-startup-credits</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>AIsa for Startups — $10K-$50K Data Balance for 12 Months</title>
@@ -1758,7 +1630,7 @@
       <description>$10K-$50K AIsa data balance for 12 months — AI agent data APIs AIsa for Startups gives selected AI-agent startups $10,000 to $50,000 in data balance for 12 months (with a $2,000,000 total across 200 startups) through three application tiers.</description>
       <pubDate>Mon, 22 Nov 2027 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">aisa-for-startups</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Searlo — 3,000 Free Credits on Signup (Valid 1 Year)</title>
@@ -1766,7 +1638,7 @@
       <description>3,000 free SERP API credits, no card, valid 1 year Searlo gives new users 3,000 free SERP API credits (no card, valid for 1 year) for live web, news, maps, shopping and other Google results as JSON, plus an MCP server.</description>
       <pubDate>Mon, 22 Nov 2027 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">searlo-free-credits</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Vercel v0 for Students — $20 Credits/Month Free for 1 Year</title>
@@ -1774,7 +1646,7 @@
       <description>Vercel v0 student monthly credits $20/mo for 1 year Vercel v0 is Vercel&apos;s AI app builder. Verified students at listed active schools get $20 credits per month free for 1 year.</description>
       <pubDate>Mon, 22 Nov 2027 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">vercel-v0-for-students</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Cloudflare Workers Paid Plan Base Fee Waived — Workers Paid Base Fee Waived for 12 Months (Students)</title>
@@ -1782,7 +1654,7 @@
       <description>Cloudflare student Workers Paid base fee waived for 12 months Cloudflare&apos;s student program waives the Workers Paid plan base fee ($5/mo) for one year for eligible US students, with 10M requests/month, 20M logs/month and 6,000 build minutes/month included.</description>
       <pubDate>Mon, 22 Nov 2027 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cloudflare-for-students-workers-paid</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Thunder Compute Student Credit — $20 Free GPU Credit for US University Students</title>
@@ -1790,7 +1662,7 @@
       <description>$20 GPU credit for US university students Thunder Compute rents cloud GPUs. Its student program adds $20 of credit automatically for US university students, usable on A6000 or L40 GPUs.</description>
       <pubDate>Mon, 22 Nov 2027 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">thunder-compute-student-credit</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Langfuse Research Fast Grant — US$2,000 Cloud Credits (12 Months)</title>
@@ -1806,7 +1678,7 @@
       <description>The single best student bundle — Copilot, a free domain, cloud credits, and 100+ partner perks from one verification The anchor student bundle. Verified students get GitHub Copilot, 1TB of storage, $200 in DigitalOcean credit, a free .TECH domain for a year, JetBrains IDEs, and 100+ partner perks behind a single verification.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">github-student-pack</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>JetBrains Educational Licenses — All JetBrains IDEs Free</title>
@@ -1814,7 +1686,7 @@
       <description>Every paid JetBrains IDE free while you study, with annual renewal Free licenses for the full JetBrains range — IntelliJ IDEA Ultimate, PyCharm, WebStorm, CLion, DataGrip — plus JetBrains Academy courses while you are a verified student or teacher. Renew annually while you still qualify.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">jetbrains-students</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>Azure for Students — $100 Credits, No Credit Card</title>
@@ -1822,7 +1694,7 @@
       <description>No credit card required — $100 of Azure credit plus always-free services, renewable every year Verified students get $100 in Azure credits plus 55+ always-free services, with no credit card required at signup. Renew the subscription annually and keep access for as long as you are enrolled.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">azure-for-students</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>Figma for Education — Free Professional Plan</title>
@@ -1830,15 +1702,15 @@
       <description>Full Figma professional plan free for verified students and educators Verified students and educators get Figma at the professional tier for free, including FigJam and Dev Mode. Verification runs through the Figma education portal with a school email address.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">figma-education</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
-      <title>AWS Educate — Free Cloud Labs & Curriculum</title>
+      <title>AWS Educate — Free Cloud Labs &amp; Curriculum</title>
       <link>https://devcheap.click/deals/aws-educate/</link>
       <description>Free AWS labs and coursework with no credit card or account charges Self-paced cloud and AI curriculum with hands-on labs and no credit card. Aimed at students and early-career learners building practical AWS skills before paying for anything.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">aws-educate</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>Notion for Education — Free Personal Plan for Students</title>
@@ -1846,7 +1718,7 @@
       <description>Free Notion workspace with AI included for anyone with a school email A free Education plan for individual students and teachers: a one-member workspace with Notion AI included. Sign up with a school email address to qualify.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">notion-for-education</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>Unity Student — Free Unity Pro-Price License</title>
@@ -1854,7 +1726,7 @@
       <description>Unity&apos;s paid tier free for individual students on their own machines The Unity Student plan gives individual students a free Unity license for their personal machines and renews while they remain enrolled. Institutions and labs apply separately for an education grant.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">unity-student</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>Autodesk Education — Free 1-Year Licenses</title>
@@ -1862,7 +1734,7 @@
       <description>Autodesk&apos;s full design and CAD catalog free for a year with student verification Free one-year educational licenses for AutoCAD, Maya, Fusion 360, Revit, and the rest of the Autodesk catalog, available to verified students, educators, and institutions.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">autodesk-education</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>Miro for Education — Free Education Plan</title>
@@ -1870,7 +1742,7 @@
       <description>Whiteboard collaboration free for verified students and educators Miro&apos;s education plan is free for students and educators who verify with a school account; check the education page for the current board and member limits before you migrate a classroom onto it.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">miro-education</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>MongoDB for Students — $50 Atlas Credit + Free Cluster</title>
@@ -1878,7 +1750,7 @@
       <description>$50 of Atlas credit layered on top of the always-free cluster A free-forever MongoDB Atlas cluster plus a $50 Atlas credit delivered through the GitHub Student Developer Pack, with MongoDB University courses included at no cost.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">mongodb-for-students</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>Postman Student Program — Free API Tooling + Certification</title>
@@ -1886,7 +1758,7 @@
       <description>Free API tooling and a certification track for students Postman&apos;s student program gives free access to the API platform and a certification track, plus a shared workspace for classroom API projects.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">postman-student-program</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
       <title>Microsoft Learn Student Ambassadors — Free Azure Credits + Certification Vouchers</title>
@@ -1894,12 +1766,12 @@
       <description>Azure credits and exam vouchers for students who run a campus community Microsoft&apos;s student ambassador program provides Azure credits, certification exam vouchers, and early access to Microsoft learning resources for accepted students who lead a campus community.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">microsoft-learn-student-ambassadors</guid>
-      <category>Students & Education</category>
+      <category>Students &amp; Education</category>
     </item>
     <item>
-      <title>GitLab for Open Source — Free Ultimate (50,000 Compute Minutes)</title>
+      <title>GitLab for Open Source — GitLab Ultimate + 50,000 Compute Minutes (Application)</title>
       <link>https://devcheap.click/deals/gitlab-open-source/</link>
-      <description>Ultimate tier with 50,000 CI minutes free for qualifying open-source projects Qualifying open-source projects get GitLab Ultimate free, including 50,000 compute minutes, security scanning, and the full CI/CD feature set, for as long as the project stays open.</description>
+      <description>50,000 compute minutes for qualifying public, OSI-licensed open-source projects; annual renewal Qualifying open-source projects can receive GitLab Ultimate features for self-managed or SaaS use, including 50,000 compute minutes at a program-specific cost factor. Every project must have an OSI-approved license and be publicly visible; the organization cannot profit from services or add-ons. Apply in the Customer Portal, renew annually, and expect no included support. GitLab.com applications receive a coupon by email after review; self-managed applications require a project explanation and review.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">gitlab-open-source</guid>
       <category>Open Source Programs</category>
@@ -2438,7 +2310,7 @@
       <description>50k observations a month free and self-hostable — the default choice for LLM tracing Open-source LLM observability and evaluation: hierarchical traces capture every LLM call, tool invocation, and retrieval step. The cloud free tier covers 50,000 observations per month and it is fully self-hostable.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">langfuse</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Helicone — Free Tier</title>
@@ -2446,7 +2318,7 @@
       <description>Drop-in LLM logging and caching that answers what you spend per user A one-line-integration proxy for LLM calls that logs requests, tracks cost and latency per user, and adds caching, rate limiting, and fallbacks. Free at low volume and self-hostable.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">helicone</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>LangSmith — Free Developer Tier</title>
@@ -2454,15 +2326,15 @@
       <description>The default tracing layer if you already build on LangChain LangChain&apos;s tracing, evaluation, and prompt-engineering tooling for LLM applications, with a free tier intended for development and small-scale production.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">langsmith</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
-      <title>Arize Phoenix — Free & Open Source, No Card</title>
+      <title>Arize Phoenix — Free &amp; Open Source, No Card</title>
       <link>https://devcheap.click/deals/arize-phoenix/</link>
       <description>Local-first LLM tracing you can run yourself, free and no card Open-source LLM tracing and evaluation you can run locally with a single command or use on the free Arize AX cloud. No credit card required to start tracing in a notebook.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">arize-phoenix</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Portkey — Free Tier</title>
@@ -2470,7 +2342,7 @@
       <description>One gateway for many models with fallbacks and guardrails, free to start An LLM gateway and observability layer putting 1,600+ models behind one API, with routing, fallbacks, guardrails, and cost tracking. A free tier covers development use.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">portkey</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Braintrust — Free Developer Tier</title>
@@ -2478,15 +2350,15 @@
       <description>Serious eval tooling for comparing models and prompts Evaluation and observability for AI products: datasets, scorers, experiment tracking, and side-by-side model comparisons so changes are measured rather than guessed. Free developer tier available.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">braintrust</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
-      <title>W&B Weave — Free Personal Tier</title>
+      <title>W&amp;B Weave — Free Personal Tier</title>
       <link>https://devcheap.click/deals/wandb-weave/</link>
-      <description>LLM evaluations wired into the experiment tracker you already use Weights & Biases&apos; framework for evaluating and tracing LLM applications, with a free personal tier and tight integration with W&B experiments and datasets you may already use.</description>
+      <description>LLM evaluations wired into the experiment tracker you already use Weights &amp; Biases&apos; framework for evaluating and tracing LLM applications, with a free personal tier and tight integration with W&amp;B experiments and datasets you may already use.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">wandb-weave</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Plunk — 1,000 Emails/Month + Unlimited Contacts</title>
@@ -2494,7 +2366,7 @@
       <description>Unlimited contacts on the free plan and $0.001 per email after that Open-source email platform for transactional and marketing sends. The free plan includes 1,000 emails a month with unlimited contacts, then $0.001 per email — you are never charged per stored contact.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">plunk</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>Mailgun — 100 Emails/Day Free</title>
@@ -2502,7 +2374,7 @@
       <description>Free transactional sending on an API-first platform Transactional email API with a free tier of up to 100 emails per day, plus address validation, inbound routing, and detailed delivery analytics.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">mailgun</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>Brevo — Free Plan, No Credit Card</title>
@@ -2510,7 +2382,7 @@
       <description>Email, SMS, and CRM on one free plan with no card required Email and SMS marketing plus CRM and automation in one platform. Signup requires no credit card and the free plan includes a daily sending allowance with contact storage.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">brevo</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>Loops — Free Tier</title>
@@ -2518,7 +2390,7 @@
       <description>Modern transactional email API with a free tier for SaaS Email built for SaaS products, putting transactional and marketing sends behind one modern API with a visual editor and a free tier for early projects.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">loops</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>Buttondown — Free Newsletter Tier</title>
@@ -2526,7 +2398,7 @@
       <description>The fastest way to start a developer newsletter with a free tier Newsletter platform with a free tier, built-in subscribe pages, and plain-text-first sending. Paid tiers add subscribers, automation, and paid subscriptions.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">buttondown</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>Mailjet — Free Tier</title>
@@ -2534,7 +2406,7 @@
       <description>A free monthly email allowance on EU-hosted infrastructure Transactional and marketing email with a free monthly sending allowance, EU-based infrastructure, and a visual template builder.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">mailjet</guid>
-      <category>APIs & Email</category>
+      <category>APIs &amp; Email</category>
     </item>
     <item>
       <title>RevenueCat — Free Until $2,500 Monthly Revenue</title>
@@ -2542,7 +2414,7 @@
       <description>Full subscription infrastructure free until you are already earning In-app purchase and subscription infrastructure for mobile apps. The full feature set — entitlements, paywall experiments, analytics, and webhooks — is free until you reach $2,500 in monthly tracked revenue.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">revenuecat</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Lemon Squeezy — Free Test Drive, No Card</title>
@@ -2550,7 +2422,7 @@
       <description>Digital-product payments with tax handled and no card to start Merchant of record for digital products with checkout links, licence keys, subscriptions, and global tax handled for you. Sign up and take a test drive free with no card, then pay per transaction rather than a monthly fee.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">lemonsqueezy</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Adapty — Free Until $5K/Month Revenue</title>
@@ -2558,7 +2430,7 @@
       <description>Paywall A/B testing free while you are still under $5K/month Mobile paywall and subscription management with paywall A/B testing, analytics, and no-code builder. Free until you earn $5K per month in tracked revenue.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">adapty</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Paddle — Merchant of Record, No Monthly Fee</title>
@@ -2566,7 +2438,7 @@
       <description>Global tax and VAT handled for you with no monthly platform fee Merchant of record for software and SaaS. Paddle handles global tax, invoicing, and compliance as the seller of record and charges per transaction instead of a monthly platform fee.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">paddle</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Polar — Usage Metering on Per-Transaction Pricing</title>
@@ -2574,7 +2446,7 @@
       <description>Usage metering down to tokens and GPU seconds, priced per transaction Merchant of record built for developers: usage metering down to tokens or GPU seconds, free or paid trials that convert automatically, licence keys, benefits, and GitHub-native workflows.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">polar</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Creem — Merchant of Record With Free Allowances</title>
@@ -2582,7 +2454,7 @@
       <description>Usage-based billing with free allowances and built-in affiliate payouts Merchant of record with usage-based pricing, credit wallets, free allowances, affiliate commission tracking, and per-unit pricing attached to any product.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">creem</guid>
-      <category>APIs & Payments</category>
+      <category>APIs &amp; Payments</category>
     </item>
     <item>
       <title>Semgrep — Free Tier + Free Open Source</title>
@@ -2843,7 +2715,7 @@
     <item>
       <title>SignPath Foundation — Free Code Signing for Open Source</title>
       <link>https://devcheap.click/deals/signpath-foundation/</link>
-      <description>Code signing normally costs $200-$500 a year, and almost no project knows the open source route exists Free code-signing certificates and signing service for qualifying open source projects. SignPath verifies that a binary was built from your repository and vouches for it under their own name, which removes the "unknown publisher" warning from Windows builds. Projects are required to display attribution on their site.</description>
+      <description>Code signing normally costs $200-$500 a year, and almost no project knows the open source route exists Free code-signing certificates and signing service for qualifying open source projects. SignPath verifies that a binary was built from your repository and vouches for it under their own name, which removes the &quot;unknown publisher&quot; warning from Windows builds. Projects are required to display attribution on their site.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">signpath-foundation</guid>
       <category>Open Source Programs</category>
@@ -2854,7 +2726,7 @@
       <description>100M DeepSeek V4.1 Flash tokens every day at 10 RPM, no credit card required — mind the data-use terms. OpenAI-compatible API serving DeepSeek V4.1 Flash with 100M free tokens every day, a 10 RPM rate limit, 3 concurrent requests and a 200K context window. The allowance resets at 00:00 UTC and no credit card is required; paid passes and top-up request credits are optional. Its terms are marked caution because data may be used to improve the service, so keep sensitive prompts off it.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">megaseek</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Z.AI / Zhipu Open Platform — Free GLM-4.7-Flash + GLM-4.6V-Flash</title>
@@ -2862,7 +2734,7 @@
       <description>Two GLM Flash models at no charge with cache included — free input, output and cached tokens on a 200K context window. Zhipu&apos;s open platform makes GLM-4.7-Flash (200K context) and GLM-4.6V-Flash free, including input, output and cache. Create an account and issue an API key to call them. A card requirement is not published on the pricing page.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">zhipu-bigmodel</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Sail Research — $5 Free Credits/Month</title>
@@ -2870,7 +2742,7 @@
       <description>$5 in recurring monthly credits — cached input on DeepSeek V4.1 Flash is free in the Flex tier. Open-model inference API with $5 in free credits every month. The Starter plan runs at $0 plus compute, and cached input is free on DeepSeek V4.1 Flash in the Flex tier. An account is required; card requirement is not verified.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">sail-research</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Voyage AI — 200M Free Embedding Tokens (Voyage-4 Family)</title>
@@ -2878,7 +2750,7 @@
       <description>200M free embedding tokens on the voyage-4 family — one grant that covers a serious RAG index before billing starts. Every account gets the first 200 million tokens free on the voyage-4 family — voyage-4-large, voyage-4, voyage-4-lite, voyage-context-4 and voyage-code-4 — plus 50 million free tokens on voyage-finance-2 and voyage-law-2. One-time grant, then usage is billed.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">voyage-ai</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Jina AI Embeddings and Reranker — 10M Free Tokens per API Key</title>
@@ -2886,7 +2758,7 @@
       <description>10M free tokens per new key across embeddings and reranker — enough to prototype retrieval, for non-commercial use. New API keys include 10 million free tokens for Jina AI embeddings, reranker and reader endpoints. The free tokens are licensed for non-commercial use only (CC-BY-NC).</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">jina-embeddings</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>LlamaParse — 10,000 Free Credits/Month</title>
@@ -2894,7 +2766,7 @@
       <description>10,000 parsing credits every month with a published $1.25 per 1,000 overage instead of a sales call. Document parsing API from LlamaIndex that turns PDFs and complex documents into RAG-ready text. The free plan includes 10,000 credits every month; beyond that, purchased or auto-reloaded credits cost $1.25 per 1,000. Credits cover LlamaParse and other LlamaIndex cloud services.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">llama-parse</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Unstructured — $150 Free Credit (No Card Required)</title>
@@ -2902,7 +2774,7 @@
       <description>$150 one-time credit with no credit card required — parse a large document set into RAG-ready chunks before paying. Document ingestion and ETL API for RAG: parse PDFs, emails, HTML and Office files into structured chunks. Personal accounts get a one-time $150 credit and no credit card is required. The Team plan is $0.01 per page and carries no free credit.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">unstructured</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Speechmatics — $100 Free Speech-to-Text Credits (12 Months)</title>
@@ -2910,7 +2782,7 @@
       <description>$100 of transcription credit valid for a full year — a long window to benchmark accuracy on your own audio. Speech-to-text API with a one-time $100 sign-up credit valid for 12 months. Credit-pack and annual-plan credits also last 12 months. It is a trial allowance rather than a recurring free tier; card requirement is not verified.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">speechmatics</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Cartesia — 20K Free Credits/Month</title>
@@ -2918,7 +2790,7 @@
       <description>20K credits renewed every month — test low-latency TTS and voice agents before paying; commercial use needs a $5/mo plan. Voice and text-to-speech API with 20K free credits every month on the free plan, plus $1 per month in prepaid agent credit. Credits renew monthly. Commercial use requires a paid plan starting at $5 per month.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cartesia</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>MiniMax Audio — 10K Free Credits/Month</title>
@@ -2926,7 +2798,7 @@
       <description>10k free credits a month, around 12 minutes of HD audio or 33 songs, and commercial use for free-period outputs. MiniMax&apos;s AI audio and music studio. The free plan gives 10k credits every month — about 12 minutes of HD audio or roughly 33 songs generated — plus 3 voice slots. Songs created during the free period can be used commercially.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">minimax-audio</guid>
-      <category>AI & LLM</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Firecrawl — 500 Searches or 1,000 Pages/Month Free</title>
@@ -2934,7 +2806,7 @@
       <description>500 searches or 1,000 scraped pages every month, no credit card required — clean markdown for RAG without managing a headless browser. Crawl, scrape and search the web for AI agents, returning clean markdown or structured data. The free plan covers 500 searches or 1,000 scraped pages per month with 2 concurrent requests and no credit card required; rate limits are low.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">firecrawl</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Browserbase — 3 Concurrent Browsers + 1 Browser Hour</title>
@@ -2942,7 +2814,7 @@
       <description>Three concurrent cloud browsers plus 1,000 search and 1,000 fetch calls a month — headless browsing for agents without running Chromium. Cloud browser infrastructure for AI agents. The free plan includes 3 concurrent browsers, 1 browser hour, 3 agent runs, 1,000 search calls and 1,000 fetch calls, with 15-minute session caps and $5 in model tokens. Card requirement is not verified.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">browserbase</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Brave Search API — Up to $20 in Free Calls/Month</title>
@@ -2950,7 +2822,7 @@
       <description>Up to $20 of free search calls every month with no subscription — an independent index behind a simple REST API. Independent web, news and local search API. Up to $20 in free API calls every month, credited monthly on prepaid credits with no subscription; per-query rates vary by endpoint. Card requirement is not verified.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">brave-search-api</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>SerpApi — 250 Free Searches/Month</title>
@@ -2958,7 +2830,7 @@
       <description>250 structured SERP queries every month — enough to prototype rank tracking or search-grounded agents. Search API that returns Google and other search engine results as structured JSON. The free plan includes 250 searches per month with 50 searches per hour throughput.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">serpapi</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Apify — $5 Free Usage/Month</title>
@@ -2966,7 +2838,7 @@
       <description>$5 of free platform usage every month, no credit card required — run Apify actors or your own Puppeteer and Playwright jobs. Web scraping and automation platform with thousands of ready-made actors and a serverless compute runtime. The free plan includes $5 of usage every month that renews, with no credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">apify</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Nimble — 5,000 Free Requests/Month</title>
@@ -2974,7 +2846,7 @@
       <description>5,000 free requests a month across the whole API range, no credit card required — generous room to evaluate search and extraction. Web search and data APIs for agents, with 5,000 free requests per month across every API and no credit card required. The free plan is intended for evaluation before usage-based paid plans.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">nimble</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>WebScraping.AI — 2,000 Free API Credits/Month</title>
@@ -2982,7 +2854,7 @@
       <description>2,000 scraping credits every month with proxies handled — no credit card required. Web scraping API with proxy handling and JS rendering. The free plan gives 2,000 API credits each month with up to 2 concurrent requests, and no credit card required. Credit cost per request varies by feature.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">webscraping-ai</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>OCR.Space — 500 Free OCR Requests/Day</title>
@@ -2990,7 +2862,7 @@
       <description>500 OCR calls every day per IP with a free API key — quick text extraction from images and short PDFs. OCR API with a free key good for 500 requests per day per IP address, 1 MB files and 3 pages per PDF on shared servers. Card requirement is not verified.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">ocr-space</guid>
-      <category>APIs & Search</category>
+      <category>APIs &amp; Search</category>
     </item>
     <item>
       <title>Sightengine — 2,000 Free Moderation Operations/Month</title>
@@ -2998,7 +2870,7 @@
       <description>2,000 moderation operations a month across image, video and OCR endpoints — enough to test content safety before you ship. Image, video and text moderation API covering nudity, violence, offensive content, OCR and AI-generated content detection. The free plan includes 2,000 operations per month, capped at 500 per day.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">sightengine</guid>
-      <category>Media & Images</category>
+      <category>Media &amp; Images</category>
     </item>
     <item>
       <title>Streamlit Community Cloud — Free App Hosting for Public Streamlit Apps</title>
@@ -3006,7 +2878,7 @@
       <description>Host and share data apps for free from a GitHub repo — 50 GB storage and up to 2 CPU cores, with idle apps going to sleep. Free hosting for public Streamlit apps: 690 MB to 2.7 GB memory, up to 2 CPU cores and 50 GB storage, with apps sleeping after 12 hours without traffic. All Community Cloud users share the same resource limits.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">streamlit-cloud</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Azion — Free Hobby Plan (1TB Transfer + 10M Requests)</title>
@@ -3014,7 +2886,7 @@
       <description>1 TB transfer and 10M requests a month on the edge — AI Inference preview is available by approval request. Edge platform with a free Hobby plan: 1 TB of data transfer, 10M requests and 10 GB of storage per month, covering edge hosting and SQL preview. AI Inference preview access is available on request, subject to approval.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">azion</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Render for Startups — $500-$25,000 Startup Credits (12 Months)</title>
@@ -3022,7 +2894,7 @@
       <description>$25K in Render credits for funded startups, valid for a year — hosting, databases and cron jobs covered while you build. Render&apos;s startup program hands out $500 to $25,000 in platform credits depending on tier, valid for one year from approval. Startups with $1M or more in funding can qualify for the $25K tier. Credits cover Render hosting rather than model inference.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">render-startups</guid>
-      <category>Hosting & Cloud</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>GMI Cloud SCALE — Up to $40K+ Structured Credits (Equity-Free)</title>
@@ -3055,6 +2927,22 @@
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">heroku-oss</guid>
       <category>Open Source Programs</category>
+    </item>
+    <item>
+      <title>Mailtrap — Email Live Sending Free: 4,000 Emails/Month</title>
+      <link>https://devcheap.click/deals/mailtrap/</link>
+      <description>4,000 free Email Live Sending emails/month — no credit card required; 150/day and one domain Mailtrap has separate Email Live Sending, Email Sandbox, and Email Marketing products. The Free Email Live Sending plan includes 4,000 emails per month (150 per day), one user, one domain, and three-day logs. Overage is not included on Free and is capped on paid Live Sending plans; Sandbox and Marketing are billed separately. No credit card required for Free Live Sending.</description>
+      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="false">mailtrap</guid>
+      <category>APIs &amp; Email</category>
+    </item>
+    <item>
+      <title>SMTP2GO — Free Plan: 1,000 Emails/Month</title>
+      <link>https://devcheap.click/deals/smtp2go/</link>
+      <description>1,000 free emails/month — no credit card required; extra emails are not permitted on Free SMTP2GO offers transactional email through API or SMTP. The Free plan includes 1,000 emails per month, up to 200 per day, and five days of reporting; no credit card is required to sign up. Extra emails are not permitted on Free, and paid-plan overage varies by plan.</description>
+      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="false">smtp2go</guid>
+      <category>APIs &amp; Email</category>
     </item>
   </channel>
 </rss>

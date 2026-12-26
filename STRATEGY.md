@@ -121,7 +121,7 @@ The persona prompt used to generate use-case pages is in `VOICE.md` §4. The pro
 
 **Week 2–3 (in progress):**
 
-- Comparison template: `/deals/<id>/vs/<other-id>/` (200 pairs, same-category, similar rating)
+- Comparison template: retired; legacy `/deals/<id>/vs/<other-id>/` URLs redirect to category pages
 - Alternatives template: `/alternatives/<tool-slug>/` (212 pages, 1 per deal)
 - Use-case template: `/use-case/<slug>/` (25 hand-curated pages, AI-drafted in Sahil's voice)
 - Internal link graph: every generated page links to ≥ 3 deal pages, ≥ 1 category page, ≥ 1 homepage anchor
@@ -151,7 +151,7 @@ The persona prompt used to generate use-case pages is in `VOICE.md` §4. The pro
 
 ### Month 4 — Distribution
 
-- Show HN submission: "Show: I indexed 215+ dev tool deals and built a programmatic comparison engine"
+- Show HN submission: "Show: I indexed 215+ dev tool deals and built a programmatic deal catalog"
 - 3 podcast pitches (anonymous, product-first)
 - Cross-promo with 3 dev newsletters of similar size
 - 30 more deals added

@@ -5,6 +5,11 @@ foreach ($line in $jsonl) {
   if ([string]::IsNullOrWhiteSpace($line)) { continue }
   $deal = $line | ConvertFrom-Json
 
+  # The feed is for live discovery; keep retired and expired rows only in the
+  # source dataset and historical pages.
+  if ($deal.status -and $deal.status -ne 'active') { continue }
+  if ($deal.expires -and ([DateTime]::Parse($deal.expires) -lt [DateTime]::UtcNow)) { continue }
+
   $title = [System.Security.SecurityElement]::Escape($deal.name + ' — ' + $deal.deal)
   $link = 'https://devcheap.click/deals/' + $deal.id + '/'
   $desc = [System.Security.SecurityElement]::Escape($deal.why + ' ' + $deal.desc)

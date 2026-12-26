@@ -72,12 +72,12 @@
       
       <section class="article-section">
         <h2>Start with Ease, not the model</h2>
-        <p>The model barely matters at the free tier. What matters is how fast you get a key. I rank providers by Ease: 100 means email signup, instant key, no card. Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun all score 100 — you are sending requests in two minutes. Two names that used to sit in that tier have moved down: Cerebras now asks for a card for its $5 credit (30-day expiry, Ease 60), and Hugging Face inference credits are PRO-only ($9/mo includes $2), with free accounts keeping Static Spaces and up to two ZeroGPU Spaces (5 GPU-minutes/day). Google AI Studio is close to the top but needs a Google account (phone-verified for new users), so it sits a tier lower. Lower scores mean a gate (card, phone, KYC, or captcha) sits between you and production. Pick Ease 100 unless you have a reason not to.</p>
+        <p>The model barely matters at the free tier. What matters is how fast you get a key. I rank providers by Ease: 100 means email signup, instant key, no card. OpenRouter, Pollinations AI, bazaarlink, and BlockRun score 100 — you are sending requests in two minutes. Groq requires an account and its Developer upgrade needs a payment method. Two names that used to sit in that tier have moved down: Cerebras now asks for a card for its $5 credit (30-day expiry, Ease 60), and Hugging Face inference credits are PRO-only ($9/mo includes $2), with free accounts keeping Static Spaces and up to two ZeroGPU Spaces (5 GPU-minutes/day). Google AI Studio is close to the top but needs a Google account, and some projects require verification, so it sits a tier lower. Lower scores mean a gate (card, phone, KYC, or captcha) sits between you and production. Pick Ease 100 unless you have a reason not to.</p>
       </section>
 
       <section class="article-section">
         <h2>Count the rate limits like they are money</h2>
-        <p>Free tiers are not equal. Groq gives 14,400 requests/day at low latency. Google AI Studio gives 1,500 requests/day on Gemini with a Google account (no card). OpenRouter gives 20 RPM and 50 RPD, rising to 1,000 after a $10 top-up. Cloudflare Workers AI gives 10,000 neurons/day. Cerebras is no longer a daily free allowance — it is a $5 credit that expires in 30 days and requires a card, so treat it as a trial. Megaseek offers 100M DeepSeek V4.1 Flash tokens a day at 10 RPM with no card (its terms allow data use, so keep sensitive prompts off it), and Z.AI&#039;s GLM-4.7-Flash is free on the open platform. The RPM column is your real ceiling — a free tier that throttles at 1 request/minute is a demo, not a product. Match the limit to your traffic, not your ambition.</p>
+        <p>Free tiers are not equal. Groq limits are organization- and model-specific. Google AI Studio limits are per project and vary by model and usage tier; check the active limits before building. OpenRouter gives 20 RPM and 50 RPD, rising to 1,000 after a $10 top-up. Cloudflare Workers AI gives 10,000 neurons/day. Cerebras is no longer a daily free allowance — it is a $5 credit that expires in 30 days and requires a card, so treat it as a trial. Megaseek offers 100M DeepSeek V4.1 Flash tokens a day at 10 RPM with no card (its terms allow data use, so keep sensitive prompts off it), and Z.AI&#039;s GLM-4.7-Flash is free on the open platform. The RPM column is your real ceiling — a free tier that throttles at 1 request/minute is a demo, not a product. Match the limit to your traffic, not your ambition.</p>
       </section>
 
       <section class="article-section">
@@ -92,9 +92,9 @@
 
       <section class="article-section">
         <h2>The move I would actually make</h2>
-        <p>If I were shipping today: open Google AI Studio for a free Gemini key (Google account needed, 1.5K RPD), add Groq for speed (14.4K RPD), and put OpenRouter in front as the fallback. That is three keys and no credit cards, and you cover chat, speed, and failover. Then pick one provider to go deep on once the traffic shows up. See the LLM Providers directory for the full ranked list with live rate limits.</p>
+        <p>If I were shipping today: open Google AI Studio for a free Gemini key after checking project eligibility, add Groq for speed after checking its model limits, and put OpenRouter in front as the fallback. You cover chat, speed, and failover without assuming every project has the same quota. Then pick one provider to go deep on once the traffic shows up. See the LLM Providers directory for the full ranked list with live rate limits.</p>
       </section>
-      <p style="margin-top:28px;font-size:14.5px;color:var(--text-secondary)">Want the same providers ranked by how fast you actually get a key — no credit card, no KYC paths flagged? See our <a href="/llm-providers/">LLM Providers directory</a>, which ranks 181 providers by signup friction.</p>
+      <p style="margin-top:28px;font-size:14.5px;color:var(--text-secondary)">Want the same providers ranked by how fast you actually get a key — with no-card and no-KYC filters? See our <a href="/llm-providers/">LLM Providers directory</a>, which ranks 181 providers by signup friction.</p>
       <section class="article-deals">
         <h2>Relevant Deals</h2>
         <div class="deals-grid">
@@ -119,11 +119,12 @@
           <h3 class="deal-card-title"><a href="/deals/google-ai-studio/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">Google AI Studio</a></h3>
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
-        <div class="deal-card-deal">1.5M Free Tokens/Day (Gemini Flash)</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
-        <p class="deal-card-why">1.5M free tokens/day on Gemini Flash — no credit card, perfect for prototyping</p>
-        <p class="deal-card-desc">Google AI Studio provides free access to Gemini Flash models with 1.5 million free tokens per day. No credit card required. Includes access to various Gemini models with generous daily limits. Perfect for development, testing, and prototyping.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">google</span><span class="deal-card-tag">gemini</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">free-tokens</span><span class="deal-card-tag">no-credit-card</span><span class="deal-card-tag">recommended</span></div>
+        <div class="deal-card-deal">Free Gemini API Tier (Selected Models)</div>
+        
+        <p class="deal-card-why">Free input/output tokens on eligible Gemini models; limits are project and model specific</p>
+        <p class="deal-card-access">Free access is model-dependent; some projects require verification. Limits are per project, not per API key.</p>
+        <p class="deal-card-desc">Google AI Studio offers a Free tier with free input and output tokens only on models that support it. Model access and quotas vary by model, project, and usage tier; check the active limits in AI Studio. Some projects require verification. The Paid tier provides higher production limits and usage-based pricing, and Free-tier prompts and responses may be used to improve Google products.</p>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-warn">Account/OAuth required</span><span class="deal-card-tag-gate deal-card-tag-gate-warn">Possible verification</span><span class="deal-card-tag">google</span><span class="deal-card-tag">gemini</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">free-tier</span><span class="deal-card-tag">model-limits</span><span class="deal-card-tag">project-limits</span></div>
         <div class="deal-card-footer">
             <a href="https://aistudio.google.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=googleaistudio" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="google-ai-studio">Claim Deal</a>
           <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
@@ -135,11 +136,12 @@
           <h3 class="deal-card-title"><a href="/deals/groq/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">Groq</a></h3>
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
-        <div class="deal-card-deal">Free Tier (30 RPM, 14,400 req/day)</div>
+        <div class="deal-card-deal">Free GroqCloud Tier (Model-Specific Limits)</div>
         
-        <p class="deal-card-why">Fastest LLM inference at 30 RPM free — no credit card, 240 tok/s on Llama 3</p>
-        <p class="deal-card-desc">Ultra-fast LLM inference API with free tier supporting 30 requests/min and 14,400 requests/day. No credit card required.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">inference</span><span class="deal-card-tag">api</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">fast</span></div>
+        <p class="deal-card-why">Free GroqCloud API tier for prototyping; check model and organization limits before scaling</p>
+        <p class="deal-card-access">Limits vary by organization and model; a payment method is required for the Developer upgrade.</p>
+        <p class="deal-card-desc">GroqCloud offers a Free tier for building and testing with model-specific, organization-level rate limits. Check the current limits in account settings rather than assuming one universal quota. Upgrading to Developer requires a credit card, US bank account, or SEPA debit account and enables pay-as-you-go billing with higher limits and paid features.</p>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-warn">Account/OAuth required</span><span class="deal-card-tag-gate deal-card-tag-gate-warn">Payment for upgrade</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">inference</span><span class="deal-card-tag">api</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">fast</span><span class="deal-card-tag">free-tier</span><span class="deal-card-tag">model-limits</span></div>
         <div class="deal-card-footer">
             <a href="https://groq.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=groq" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="groq">Claim Deal</a>
           <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>

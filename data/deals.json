@@ -1039,43 +1039,61 @@
     "name": "AWS Activate",
     "category": "Hosting & Cloud",
     "pricing": "free",
-    "deal": "$1,000-$100,000 Startup Credits",
-    "code": "Automatic (Link)",
+    "deal": "Up to $200,000 AWS Activate Credits",
+    "code": "",
     "url": "https://aws.amazon.com/activate/",
     "affiliate_url": "",
     "tracking_id": "awsactivate",
     "has_affiliate": false,
-    "desc": "AWS Activate provides startups with $1,000-$100,000 in cloud credits, technical support, and training. Founders tier offers $1,000-$5,000 automatically. Portfolio tier (VC-backed) offers up to $100,000. Includes access to AWS services, support credits, and training resources.",
-    "tags": "aws,cloud,credits,startup,infrastructure,ec2,s3,lambda,startup-only,recommended",
-    "why": "$1K-$100K AWS credits for startups — Founders tier is automatic, Portfolio tier requires VC backing",
+    "desc": "AWS Activate offers tiered promotional credits: Founders starts at $1,000 and can reach $5,000 for self-funded startups; Portfolio offers up to $200,000 with an Activate Provider Org ID. Eligibility requires pre-Series B, a company founded within 10 years, a paid-tier AWS account, and new or additional credits. Apply with a Builder ID; AWS estimates a 5–10 business-day response. Credit card required to activate or redeem the AWS account.",
+    "tags": "aws,cloud,credits,startup,infrastructure,ec2,s3,lambda,startup-only,application",
+    "why": "Up to $200K in tiered AWS credits; self-funded starts at $1K, Portfolio requires a provider Org ID",
     "expires": null,
-    "rating": 8,
+    "rating": 7,
     "requiresProgram": "startup",
     "offer_type": "credits",
     "value": {
-      "headline": "$1,000-$100,000 Startup Credits",
-      "usd": 100000,
+      "headline": "Up to $200,000 AWS Activate Credits",
+      "usd": 200000,
       "unit": "usd"
     },
     "eligibility": {
       "audience": [
         "startup"
-      ]
+      ],
+      "requirements": [
+        "aws_paid_account",
+        "portfolio_org_id",
+        "application_review"
+      ],
+      "summary": "Application review; paid-tier AWS account and valid card for activation/redeeming credits. Portfolio needs a provider Org ID."
     },
     "gates": {
-      "card": null,
+      "card": true,
       "phone": null,
       "kyc": null,
-      "oauth": null,
+      "oauth": true,
       "captcha": null,
       "ease_score": null
     },
     "claim": {
-      "url": "https://aws.amazon.com/activate/",
+      "url": "https://aws.amazon.com/startups/join?destination=/credits/apply",
       "method": "application"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "terms": {
+      "application_review": "AWS estimates a response within 5–10 business days.",
+      "quota_scope": "Founders: starts at $1,000, select participants up to $5,000. Portfolio: up to $200,000. AI Startup credits are invite-only after Portfolio.",
+      "payment": "A paid-tier AWS account is required; AWS account activation and promotional-credit redemption require a valid credit card.",
+      "post_credit_billing": "Eligible AWS usage above the available promotional credit is billed. Credit expiration is the date shown when the credit is issued."
+    },
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://aws.amazon.com/startups/credits/",
+      "additional_source_url": "https://aws.amazon.com/awscredits/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "aws-bedrock-free",
@@ -1573,28 +1591,34 @@
     "id": "bitrig",
     "name": "Bitrig",
     "category": "Developer Tools",
-    "pricing": "paid",
-    "deal": "60% Off Bitrig Pro ($10/month)",
+    "pricing": "free",
+    "deal": "Free Plan: 10 Daily Messages + Up to 60 Monthly Credits",
     "code": "Automatic (Link)",
     "url": "https://bitrig.com/",
     "affiliate_url": "",
     "tracking_id": "bitrig",
     "has_affiliate": false,
-    "desc": "Build native Swift apps with AI. 60% off Bitrig Pro ($10/month) through Shipaton 2026. Unlimited daily requests, 200 monthly credits, TestFlight and App Store distribution, and Claude/ChatGPT integration.",
-    "tags": "swift,ios,ai,app-builder,shipaton2026",
-    "why": "60% off Bitrig Pro ($10/mo) — build native Swift apps with AI and distribute to TestFlight/App Store",
+    "desc": "Build native Swift apps for Apple platforms with AI. The Free plan includes 10 messages per day and up to 60 monthly credits. Bitrig requires an Apple Silicon Mac running macOS Tahoe 26 or later. Bitrig Pro costs $15/month and requires an existing supported AI subscription; a paid Apple Developer account is needed only for TestFlight or App Store distribution.",
+    "tags": "swift,ios,mac,ai,app-builder,credits,apple-silicon,macos",
+    "why": "Free native Swift app building with 10 daily messages and up to 60 monthly credits",
     "expires": null,
-    "rating": 7,
-    "offer_type": "discount",
+    "rating": 6.2,
+    "offer_type": "free_plan",
     "value": {
-      "headline": "60% Off Bitrig Pro ($10/month)",
+      "headline": "10 Daily Messages + 60 Monthly Credits Free",
       "usd": null,
       "unit": null
     },
     "eligibility": {
       "audience": [
         "anyone"
-      ]
+      ],
+      "requirements": [
+        "hardware",
+        "ai_subscription",
+        "apple_developer"
+      ],
+      "summary": "Apple Silicon/macOS Tahoe 26+ required; Bitrig Pro needs an AI subscription. Apple Developer is only for distribution."
     },
     "gates": {
       "card": null,
@@ -1605,11 +1629,20 @@
       "ease_score": null
     },
     "claim": {
-      "url": "https://bitrig.com/",
+      "url": "https://bitrig.com/pricing",
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://bitrig.com/pricing",
+      "verified_by": "editorial"
+    },
+    "terms": {
+      "quota_scope": "Free: 10 messages/day and up to 60 monthly credits. Pro: $15/month with unlimited messages; an AI subscription is required.",
+      "distribution": "A paid Apple Developer account ($99/year) is required only for TestFlight/App Store distribution."
+    }
   },
   {
     "id": "bitrise",
@@ -3708,27 +3741,28 @@
     "name": "Credit for Startups",
     "category": "Developer Tools",
     "pricing": "free",
-    "deal": "$1M+ Startup Credits Directory",
-    "code": "Automatic (Link)",
+    "deal": "82 Programs / $10M+ in Potential Startup Credits",
+    "code": "",
     "url": "https://creditforstartups.com",
     "affiliate_url": "",
     "tracking_id": "creditforstartups",
     "has_affiliate": false,
-    "desc": "Credit for Startups is a comprehensive directory of 43+ credit programs worth over $1M total. Browse AI/ML credits (21 programs), Cloud credits (8 programs), and Developer Tool credits (18 programs). Includes programs from Google Cloud, Microsoft, AWS, Anthropic, Mixpanel, Sentry, and more.",
-    "tags": "directory,startup,credits,ai,cloud,developer-tools,recommended",
-    "why": "Directory of 43+ credit programs worth $1M+ — find and compare all available startup credits",
+    "desc": "Credit for Startups is a directory of 82 startup credit programs and advertises over $10M in potential credits across AI, cloud, and developer tools. Potential value and eligibility vary by program; use the linked official provider pages before applying. The directory also offers a free biweekly email.",
+    "tags": "directory,startup,credits,ai,cloud,developer-tools",
+    "why": "Compare 82 startup credit programs advertised at $10M+ in total potential value",
     "expires": null,
-    "rating": 8.5,
-    "offer_type": "credits",
+    "rating": 7.9,
+    "offer_type": "directory",
     "value": {
-      "headline": "$1M+ Startup Credits Directory",
-      "usd": 1000000,
-      "unit": "usd"
+      "headline": "82 Programs / $10M+ in Potential Startup Credits",
+      "usd": null,
+      "unit": null
     },
     "eligibility": {
       "audience": [
-        "startup"
-      ]
+        "anyone"
+      ],
+      "summary": "Directory only; each program has its own eligibility, application, and approval rules."
     },
     "gates": {
       "card": null,
@@ -3739,11 +3773,16 @@
       "ease_score": null
     },
     "claim": {
-      "url": "https://creditforstartups.com",
+      "url": "https://creditforstartups.com/",
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://creditforstartups.com/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "creem",
@@ -5997,42 +6036,61 @@
     "name": "GitLab for Open Source",
     "category": "Open Source Programs",
     "pricing": "free",
-    "deal": "Free Ultimate (50,000 Compute Minutes)",
-    "code": "Automatic (Link)",
+    "deal": "GitLab Ultimate + 50,000 Compute Minutes (Application)",
+    "code": "",
     "url": "https://about.gitlab.com/solutions/open-source/",
     "affiliate_url": "",
     "tracking_id": "gitlabopensource",
     "has_affiliate": false,
-    "desc": "Qualifying open-source projects get GitLab Ultimate free, including 50,000 compute minutes, security scanning, and the full CI/CD feature set, for as long as the project stays open.",
-    "tags": "open-source,git,ci-cd,devops,security,recommended",
-    "why": "Ultimate tier with 50,000 CI minutes free for qualifying open-source projects",
+    "desc": "Qualifying open-source projects can receive GitLab Ultimate features for self-managed or SaaS use, including 50,000 compute minutes at a program-specific cost factor. Every project must have an OSI-approved license and be publicly visible; the organization cannot profit from services or add-ons. Apply in the Customer Portal, renew annually, and expect no included support. GitLab.com applications receive a coupon by email after review; self-managed applications require a project explanation and review.",
+    "tags": "open-source,git,ci-cd,devops,security,application",
+    "why": "50,000 compute minutes for qualifying public, OSI-licensed open-source projects; annual renewal",
     "expires": null,
-    "rating": 8.7,
-    "offer_type": "free_plan",
+    "rating": 6.5,
+    "offer_type": "membership",
     "value": {
-      "headline": "Free Ultimate (50,000 Compute Minutes)",
+      "headline": "GitLab Ultimate + 50,000 Compute Minutes (Application)",
       "usd": null,
       "unit": null
     },
     "eligibility": {
       "audience": [
         "oss"
-      ]
+      ],
+      "requirements": [
+        "osi_license",
+        "public_source",
+        "nonprofit_only",
+        "annual_renewal",
+        "application_review"
+      ],
+      "summary": "Application review; public source, OSI-licensed projects, no profit from services/add-ons, and annual renewal."
     },
     "gates": {
       "card": null,
       "phone": null,
       "kyc": null,
-      "oauth": null,
+      "oauth": true,
       "captcha": null,
       "ease_score": null
     },
     "claim": {
-      "url": "https://about.gitlab.com/solutions/open-source/",
-      "method": "link"
+      "url": "https://customers.gitlab.com/subscriptions/community_program/coupons/new",
+      "method": "application"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "terms": {
+      "quota_scope": "50,000 compute minutes at the program-specific cost factor.",
+      "renewal": "Renew the program membership annually or the account downgrades.",
+      "support": "No support is included for program members; self-managed application responses can be delayed during holidays.",
+      "post_credit_billing": "GitLab Credits for Duo Agent Platform are not available to community program subscriptions."
+    },
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://about.gitlab.com/solutions/open-source/join/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "gitpod",
@@ -6132,85 +6190,120 @@
     "name": "Google AI Studio",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "1.5M Free Tokens/Day (Gemini Flash)",
+    "deal": "Free Gemini API Tier (Selected Models)",
     "code": "Automatic (Link)",
     "url": "https://aistudio.google.com",
     "affiliate_url": "",
     "tracking_id": "googleaistudio",
     "has_affiliate": false,
-    "desc": "Google AI Studio provides free access to Gemini Flash models with 1.5 million free tokens per day. No credit card required. Includes access to various Gemini models with generous daily limits. Perfect for development, testing, and prototyping.",
-    "tags": "google,gemini,ai,llm,free-tokens,no-credit-card,recommended",
-    "why": "1.5M free tokens/day on Gemini Flash — no credit card, perfect for prototyping",
+    "desc": "Google AI Studio offers a Free tier with free input and output tokens only on models that support it. Model access and quotas vary by model, project, and usage tier; check the active limits in AI Studio. Some projects require verification. The Paid tier provides higher production limits and usage-based pricing, and Free-tier prompts and responses may be used to improve Google products.",
+    "tags": "google,gemini,ai,llm,free-tier,model-limits,project-limits",
+    "why": "Free input/output tokens on eligible Gemini models; limits are project and model specific",
     "expires": null,
-    "rating": 7,
+    "rating": 6.2,
     "offer_type": "free_plan",
     "value": {
-      "headline": "1.5M Free Tokens/Day (Gemini Flash)",
+      "headline": "Free Gemini API Tier (Selected Models)",
       "usd": null,
       "unit": null
     },
     "eligibility": {
       "audience": [
         "anyone"
-      ]
+      ],
+      "requirements": [
+        "model_dependent",
+        "project_verification"
+      ],
+      "summary": "Free access is model-dependent; some projects require verification. Limits are per project, not per API key."
     },
     "gates": {
-      "card": false,
+      "card": null,
       "phone": null,
       "kyc": null,
-      "oauth": null,
+      "oauth": true,
       "captcha": null,
       "ease_score": null
     },
     "claim": {
-      "url": "https://aistudio.google.com",
+      "url": "https://aistudio.google.com/api-keys",
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "terms": {
+      "quota_scope": "Per project, not per API key; RPM/TPM/RPD/TPD vary by model and usage tier. Daily quotas reset at midnight Pacific.",
+      "overage": "Free tier has limited model access. Paid tier offers higher production limits and usage-based pricing.",
+      "payment": "Paid and Prepay upgrades require billing or payment setup.",
+      "data_use": "Free-tier prompts and responses may be used to improve Google products."
+    },
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://aistudio.google.com/docs/pricing.md",
+      "additional_source_url": "https://aistudio.google.com/docs/rate-limits.md",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "google-cloud-startups",
     "name": "Google Cloud for Startups",
     "category": "Hosting & Cloud",
     "pricing": "free",
-    "deal": "$1,000-$350,000 Startup Credits",
-    "code": "Automatic (Link)",
+    "deal": "Start $2K / Scale up to $350K Startup Credits",
+    "code": "",
     "url": "https://cloud.google.com/startup",
     "affiliate_url": "",
     "tracking_id": "googlecloudstartups",
     "has_affiliate": false,
-    "desc": "Google Cloud startup program grants $1,000 to $350,000 in credits over 2 years. Tiers: Start ($1K), Build ($25K), Scale ($100K), AI-First ($350K). Credits cover all GCP services including Vertex AI, BigQuery, Cloud Run, Compute Engine, and storage. AI-First tier requires accelerator alumni status.",
-    "tags": "google-cloud,gcp,credits,startup,vertex-ai,bigquery,ai,startup-only,recommended",
-    "why": "$1K-$350K Google Cloud credits — AI-First tier offers $350K for AI-native startups",
+    "desc": "Google for Startups offers Start credits up to $2,000 for one year and Scale credits up to $200,000, or up to $350,000 for AI startups, over two years. Apply with a business email matching your company domain and an 18-character Google Cloud billing account ID. Review usually takes 5–7 days; incomplete or specialized applications can take 10+ days.",
+    "tags": "google-cloud,gcp,credits,startup,vertex-ai,bigquery,ai,startup-only,application",
+    "why": "Start with $2K or apply for up to $350K in AI startup credits; application review required",
     "expires": null,
-    "rating": 8,
+    "rating": 7.5,
     "requiresProgram": "startup",
     "offer_type": "credits",
     "value": {
-      "headline": "$1,000-$350,000 Startup Credits",
+      "headline": "Start $2K / Scale up to $350K Startup Credits",
       "usd": 350000,
       "unit": "usd"
     },
     "eligibility": {
       "audience": [
         "startup"
-      ]
+      ],
+      "requirements": [
+        "billing_account_id",
+        "business_email",
+        "application_review"
+      ],
+      "summary": "Application review; business email must match the company domain and a Google Cloud billing account ID is required."
     },
     "gates": {
       "card": null,
       "phone": null,
       "kyc": null,
-      "oauth": null,
+      "oauth": true,
       "captcha": null,
       "ease_score": null
     },
     "claim": {
-      "url": "https://cloud.google.com/startup",
+      "url": "https://cloud.google.com/startup/apply",
       "method": "application"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "terms": {
+      "plan": "Start, Scale, and AI tracks",
+      "quota_scope": "Start: up to $2,000 for one year. Scale: up to $200,000, or up to $350,000 for AI startups, over two years.",
+      "application_review": "Usually 5–7 days; incomplete or specialized applications may take 10+ days.",
+      "post_credit_billing": "Only eligible first-party Google Cloud products billed pay-as-you-go/consumption are covered; subscription and third-party Marketplace/Model Garden purchases are excluded."
+    },
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://cloud.google.com/startup",
+      "additional_source_url": "https://cloud.google.com/startup/benefits",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "google-colab",
@@ -6438,42 +6531,58 @@
     "name": "Groq",
     "category": "AI & LLM",
     "pricing": "free",
-    "deal": "Free Tier (30 RPM, 14,400 req/day)",
+    "deal": "Free GroqCloud Tier (Model-Specific Limits)",
     "code": "Automatic (Link)",
     "url": "https://groq.com",
     "affiliate_url": "",
     "tracking_id": "groq",
     "has_affiliate": false,
-    "desc": "Ultra-fast LLM inference API with free tier supporting 30 requests/min and 14,400 requests/day. No credit card required.",
-    "tags": "llm,inference,api,gpu,fast",
-    "why": "Fastest LLM inference at 30 RPM free — no credit card, 240 tok/s on Llama 3",
+    "desc": "GroqCloud offers a Free tier for building and testing with model-specific, organization-level rate limits. Check the current limits in account settings rather than assuming one universal quota. Upgrading to Developer requires a credit card, US bank account, or SEPA debit account and enables pay-as-you-go billing with higher limits and paid features.",
+    "tags": "llm,inference,api,gpu,fast,free-tier,model-limits",
+    "why": "Free GroqCloud API tier for prototyping; check model and organization limits before scaling",
     "expires": null,
-    "rating": 7.6,
+    "rating": 7.3,
     "offer_type": "free_plan",
     "value": {
-      "headline": "Free Tier (30 RPM, 14,400 req/day)",
+      "headline": "Free GroqCloud Tier (Model-Specific Limits)",
       "usd": null,
       "unit": null
     },
     "eligibility": {
       "audience": [
         "anyone"
-      ]
+      ],
+      "requirements": [
+        "organization_limits",
+        "paid_upgrade"
+      ],
+      "summary": "Limits vary by organization and model; a payment method is required for the Developer upgrade."
     },
     "gates": {
-      "card": false,
+      "card": null,
       "phone": null,
       "kyc": null,
-      "oauth": null,
+      "oauth": true,
       "captcha": null,
       "ease_score": null
     },
     "claim": {
-      "url": "https://groq.com",
+      "url": "https://console.groq.com/home",
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "terms": {
+      "quota_scope": "Organization-level and model-specific; exact limits are shown in account settings.",
+      "payment": "Developer upgrade requires a credit card, US bank account, or SEPA debit account and enables pay-as-you-go billing.",
+      "overage": "Higher limits and paid features require the Developer plan; Free-tier usage remains subject to its restrictions."
+    },
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://console.groq.com/docs/billing-faqs.md",
+      "additional_source_url": "https://console.groq.com/docs/rate-limits.md",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "growthbook",
@@ -7671,21 +7780,21 @@
     "id": "jetbrains-junie",
     "name": "JetBrains Junie",
     "category": "Developer Tools",
-    "pricing": "trial",
-    "deal": "2 Months Free Access",
+    "pricing": "free",
+    "deal": "Junie Lite Free (Until December 31, 2026)",
     "code": "Automatic (Link)",
-    "url": "https://www.jetbrains.com/junie/",
+    "url": "https://junie.jetbrains.com/",
     "affiliate_url": "",
     "tracking_id": "jetbrains-junie",
     "has_affiliate": false,
-    "desc": "AI coding agent by JetBrains that plans, writes, and tests code directly in your IDE. 2 months of free access through Shipaton 2026. Available in IntelliJ IDEA Ultimate, PyCharm, WebStorm, GoLand, PhpStorm, Rider, and RustRover.",
-    "tags": "ai,ide,coding-agent,junie,shipaton2026",
-    "why": "2 months free JetBrains Junie — AI coding agent that writes and tests code in your IDE",
-    "expires": null,
-    "rating": 7.5,
-    "offer_type": "discount",
+    "desc": "AI coding agent that plans, writes, tests code, and reviews diffs in JetBrains IDEs, the terminal, GitHub, and GitLab. Junie Lite is free in every JetBrains account; other models use bring-your-own-key or purchased credits.",
+    "tags": "ai,ide,coding-agent,junie,free",
+    "why": "Junie Lite is free with no card required; offer valid through December 31, 2026",
+    "expires": "2026-12-31",
+    "rating": 6.4,
+    "offer_type": "free_plan",
     "value": {
-      "headline": "2 Months Free Access",
+      "headline": "Junie Lite Free (Until December 31, 2026)",
       "usd": null,
       "unit": null
     },
@@ -7695,7 +7804,7 @@
       ]
     },
     "gates": {
-      "card": null,
+      "card": false,
       "phone": null,
       "kyc": null,
       "oauth": null,
@@ -7703,11 +7812,16 @@
       "ease_score": null
     },
     "claim": {
-      "url": "https://www.jetbrains.com/junie/",
+      "url": "https://junie.jetbrains.com/",
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://junie.jetbrains.com/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "jetbrains-open-source",
@@ -8356,20 +8470,20 @@
     "name": "Layers",
     "category": "Design & Collaboration",
     "pricing": "trial",
-    "deal": "2 Months Free Access",
+    "deal": "2 Months Free Access — Retired",
     "code": "Automatic (Link)",
     "url": "https://www.layers.com/",
     "affiliate_url": "",
     "tracking_id": "layers",
     "has_affiliate": false,
-    "desc": "AI skills for product designers that walks through seven layers of product design. 2 months of free Layers Pro access through Shipaton 2026. Automate content generation, paid ads, social management, and App Store listing optimization.",
-    "tags": "product-design,ai,design-framework,shipaton2026",
-    "why": "2 months free Layers Pro — AI-powered product design framework for content, ads, social, and ASO",
-    "expires": null,
+    "desc": "Retired: Layers Pro was free only through the end of Shipaton on October 1, 2026. AI skills for product designers that walks through seven layers of product design. 2 months of free Layers Pro access through Shipaton 2026. Automate content generation, paid ads, social management, and App Store listing optimization.",
+    "tags": "product-design,ai,design-framework,shipaton2026,retired",
+    "why": "Retired: Layers Pro was free only through the end of Shipaton on October 1, 2026.",
+    "expires": "2026-10-01",
     "rating": 7,
     "offer_type": "discount",
     "value": {
-      "headline": "2 Months Free Access",
+      "headline": "2 Months Free Access — Retired",
       "usd": null,
       "unit": null
     },
@@ -8388,10 +8502,15 @@
     },
     "claim": {
       "url": "https://www.layers.com/",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://layers.com/blog/shipaton-26/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "lemonsqueezy",
@@ -8481,28 +8600,32 @@
     "id": "limrun",
     "name": "Limrun",
     "category": "Developer Tools",
-    "pricing": "free",
-    "deal": "2,000 Free Credits ($100 Value)",
-    "code": "LIMSHIPATON2026",
-    "url": "https://lim.run/",
+    "pricing": "trial",
+    "deal": "2,000 Free Minutes (One-Time Trial)",
+    "code": "Automatic (Link)",
+    "url": "https://limrun.com/",
     "affiliate_url": "",
     "tracking_id": "limrun",
     "has_affiliate": false,
-    "desc": "Cloud infrastructure for mobile development with remote Xcode, iOS/Android simulators, and Xcode build environments. 2,000 free credits ($100 value) upon account creation, plus 50% off additional credits with code LIMSHIPATON2026.",
-    "tags": "mobile,ios,android,xcode,simulators,cloud,shipaton2026",
-    "why": "2,000 free mobile dev credits ($100 value) — cloud Xcode and iOS/Android simulators for AI agents",
+    "desc": "Cloud infrastructure for remote iOS simulators, Android emulators, and Xcode builds. The one-time Trial includes 2,000 minutes for first builds and tests; paid overage is optional.",
+    "tags": "mobile,ios,android,xcode,simulators,cloud,api",
+    "why": "2,000 one-time trial minutes for remote mobile builds and tests",
     "expires": null,
-    "rating": 7,
-    "offer_type": "credits",
+    "rating": 5.8,
+    "offer_type": "allocation",
     "value": {
-      "headline": "2,000 Free Credits ($100 Value)",
-      "usd": 100,
-      "unit": "usd"
+      "headline": "2,000 Free Minutes (One-Time Trial)",
+      "usd": null,
+      "unit": null
     },
     "eligibility": {
       "audience": [
         "anyone"
-      ]
+      ],
+      "requirements": [
+        "overage_payment"
+      ],
+      "summary": "One-time trial; optional overage requires payment setup and bills monthly."
     },
     "gates": {
       "card": null,
@@ -8513,11 +8636,23 @@
       "ease_score": null
     },
     "claim": {
-      "url": "https://lim.run/",
-      "method": "coupon"
+      "url": "https://console.limrun.com/",
+      "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://limrun.com/pricing",
+      "verified_by": "editorial"
+    },
+    "terms": {
+      "trial": "One-time 2,000-minute trial; the free grant does not renew.",
+      "plan": "Trial — 2,000 minutes",
+      "quota_scope": "2,000 minutes total; usage rates vary by platform and active/warm state.",
+      "overage": "Optional paid overage; enabling it requires billing/Stripe payment-method confirmation and bills monthly.",
+      "payment": "No payment method is needed for the trial grant itself; optional overage requires payment setup."
+    }
   },
   {
     "id": "linear",
@@ -8944,6 +9079,61 @@
     },
     "status": "active",
     "disclosure": "editorial"
+  },
+  {
+    "id": "mailtrap",
+    "name": "Mailtrap",
+    "category": "APIs & Email",
+    "pricing": "free",
+    "deal": "Email Live Sending Free: 4,000 Emails/Month",
+    "code": "Automatic (Link)",
+    "url": "https://mailtrap.io/",
+    "affiliate_url": "",
+    "tracking_id": "mailtrap",
+    "has_affiliate": false,
+    "desc": "Mailtrap has separate Email Live Sending, Email Sandbox, and Email Marketing products. The Free Email Live Sending plan includes 4,000 emails per month (150 per day), one user, one domain, and three-day logs. Overage is not included on Free and is capped on paid Live Sending plans; Sandbox and Marketing are billed separately. No credit card required for Free Live Sending.",
+    "tags": "email,transactional,api,smtp,deliverability,live-sending",
+    "why": "4,000 free Email Live Sending emails/month — no credit card required; 150/day and one domain",
+    "expires": null,
+    "rating": 6.9,
+    "offer_type": "free_plan",
+    "value": {
+      "headline": "4,000 Emails/Month Free",
+      "usd": null,
+      "unit": null
+    },
+    "eligibility": {
+      "audience": [
+        "anyone"
+      ],
+      "summary": "Free Live Sending only; overage is not included and Sandbox/Marketing are billed separately."
+    },
+    "gates": {
+      "card": false,
+      "phone": null,
+      "kyc": null,
+      "oauth": null,
+      "captcha": null,
+      "ease_score": null
+    },
+    "claim": {
+      "url": "https://mailtrap.io/register/signup",
+      "method": "link"
+    },
+    "status": "active",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://mailtrap.io/pricing/",
+      "additional_source_url": "https://mailtrap.io/register/signup",
+      "verified_by": "editorial"
+    },
+    "terms": {
+      "plan": "Email Live Sending — Free",
+      "quota_scope": "4,000 emails/month; 150/day; one user, one domain, three-day logs.",
+      "overage": "Overage is not included on Free; paid Live Sending plans have overage caps. Sandbox and Marketing are separate products.",
+      "payment": "No credit card required for Free Live Sending; paid upgrades may require billing."
+    }
   },
   {
     "id": "matomo-cloud",
@@ -11081,20 +11271,20 @@
     "name": "OneSignal",
     "category": "Customer Support",
     "pricing": "trial",
-    "deal": "100% Off Growth Plan for Up to 3 Months",
+    "deal": "100% Off Growth Plan for Up to 3 Months — Retired",
     "code": "Automatic (Link)",
     "url": "https://onesignal.com/",
     "affiliate_url": "",
     "tracking_id": "onesignal",
     "has_affiliate": false,
-    "desc": "Customer engagement platform for push notifications, in-app messaging, email, and SMS. 100% off the Growth plan for up to 3 months (up to $600/month in usage) through Shipaton 2026.",
-    "tags": "push-notifications,email,sms,customer-engagement,shipaton2026",
-    "why": "3 months free OneSignal Growth plan — push, in-app, email, and SMS at no cost",
-    "expires": null,
+    "desc": "Retired: the Shipaton Growth-plan coupon had to be redeemed by September 30, 2026 and expired for all users on October 22, 2026. Customer engagement platform for push notifications, in-app messaging, email, and SMS. 100% off the Growth plan for up to 3 months (up to $600/month in usage) through Shipaton 2026.",
+    "tags": "push-notifications,email,sms,customer-engagement,shipaton2026,retired",
+    "why": "Retired: the Shipaton Growth-plan coupon had to be redeemed by September 30, 2026 and expired for all users on October 22, 2026.",
+    "expires": "2026-10-22",
     "rating": 7.5,
     "offer_type": "discount",
     "value": {
-      "headline": "100% Off Growth Plan for Up to 3 Months",
+      "headline": "100% Off Growth Plan for Up to 3 Months — Retired",
       "usd": null,
       "unit": null
     },
@@ -11113,10 +11303,15 @@
     },
     "claim": {
       "url": "https://onesignal.com/",
-      "method": "link"
+      "method": "none"
     },
-    "status": "active",
-    "disclosure": "editorial"
+    "status": "retired",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://onesignal.com/shipaton",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "openai-startup-credits",
@@ -13816,6 +14011,61 @@
     "disclosure": "editorial"
   },
   {
+    "id": "smtp2go",
+    "name": "SMTP2GO",
+    "category": "APIs & Email",
+    "pricing": "free",
+    "deal": "Free Plan: 1,000 Emails/Month",
+    "code": "Automatic (Link)",
+    "url": "https://www.smtp2go.com/",
+    "affiliate_url": "",
+    "tracking_id": "smtp2go",
+    "has_affiliate": false,
+    "desc": "SMTP2GO offers transactional email through API or SMTP. The Free plan includes 1,000 emails per month, up to 200 per day, and five days of reporting; no credit card is required to sign up. Extra emails are not permitted on Free, and paid-plan overage varies by plan.",
+    "tags": "email,transactional,api,smtp,deliverability,free-plan",
+    "why": "1,000 free emails/month — no credit card required; extra emails are not permitted on Free",
+    "expires": null,
+    "rating": 6.9,
+    "offer_type": "free_plan",
+    "value": {
+      "headline": "1,000 Emails/Month Free",
+      "usd": null,
+      "unit": null
+    },
+    "eligibility": {
+      "audience": [
+        "anyone"
+      ],
+      "summary": "Free plan has no extra-email allowance; paid-plan overage varies by plan."
+    },
+    "gates": {
+      "card": false,
+      "phone": null,
+      "kyc": null,
+      "oauth": null,
+      "captcha": null,
+      "ease_score": null
+    },
+    "claim": {
+      "url": "https://www.smtp2go.com/pricing/",
+      "method": "link"
+    },
+    "status": "active",
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://www.smtp2go.com/pricing/",
+      "additional_source_url": "https://www.smtp2go.com/blog/the-right-plan/",
+      "verified_by": "editorial"
+    },
+    "terms": {
+      "plan": "Free — 1,000 emails/month",
+      "quota_scope": "1,000 emails/month; up to 200/day; five days of reporting.",
+      "overage": "Free: extra emails are not permitted. Paid-plan overage varies; the current page lists $1.20/1,000 extra emails on the 10K Starter plan and $0.85/1,000 on the 100K Professional plan.",
+      "payment": "No credit card required for Free; paid plans require billing."
+    }
+  },
+  {
     "id": "snyk",
     "name": "Snyk",
     "category": "Security",
@@ -14729,70 +14979,88 @@
     "id": "tenjin",
     "name": "Tenjin",
     "category": "Sales & Marketing",
-    "pricing": "trial",
-    "deal": "All-Inclusive Plan S Free for 3 Months ($600 Value)",
-    "code": "SHIPATON2026",
+    "pricing": "free",
+    "deal": "2,000 Free Conversions/Month",
+    "code": "Automatic (Link)",
     "url": "https://tenjin.com/",
     "affiliate_url": "",
     "tracking_id": "tenjin",
     "has_affiliate": false,
-    "desc": "Mobile marketing analytics and attribution platform. All-Inclusive Plan S free for 3 months ($600 value) using promo code SHIPATON2026. Includes attribution, cohort reports, LTV, ROAS, SKAN, raw data access, and fraud prevention.",
-    "tags": "mobile,marketing,analytics,attribution,shipaton2026",
-    "why": "3 months free Tenjin Plan S ($600 value) — mobile attribution and analytics for gaming studios and app teams",
+    "desc": "Mobile measurement and attribution with cohort reports, LTV, ROAS, SKAdNetwork, raw data access, and fraud prevention. The All-Inclusive Free plan includes 2,000 conversions per month and access to the full product suite.",
+    "tags": "mobile,marketing,analytics,attribution,cohorts,fraud-prevention",
+    "why": "2,000 free conversions every month — no credit card required, but work email and phone required",
     "expires": null,
-    "rating": 7,
-    "offer_type": "discount",
+    "rating": 6.5,
+    "offer_type": "free_plan",
     "value": {
-      "headline": "All-Inclusive Plan S Free for 3 Months ($600 Value)",
+      "headline": "2,000 Free Conversions/Month",
       "usd": null,
       "unit": null
     },
     "eligibility": {
       "audience": [
         "anyone"
-      ]
+      ],
+      "company_email_required": true,
+      "requirements": [
+        "work_email",
+        "phone"
+      ],
+      "summary": "Work email and phone required at signup; additional conversions cost $0.04 each."
     },
     "gates": {
-      "card": null,
-      "phone": null,
+      "card": false,
+      "phone": true,
       "kyc": null,
       "oauth": null,
       "captcha": null,
       "ease_score": null
     },
     "claim": {
-      "url": "https://tenjin.com/",
-      "method": "coupon"
+      "url": "https://dashboard.tenjin.com/signup",
+      "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://tenjin.com/pricing/",
+      "verified_by": "editorial"
+    },
+    "terms": {
+      "plan": "All-Inclusive Free — 2,000 conversions/month",
+      "quota_scope": "2,000 conversions/month; additional conversions cost $0.04 each.",
+      "overage": "$0.04 per conversion above the Free plan allowance.",
+      "payment": "No credit card for Free; work email and phone are required at signup."
+    }
   },
   {
     "id": "testmu-ai-kane-cli-hackathon-credits",
-    "name": "TestMu AI Kane CLI Hackathon",
+    "name": "TestMu AI Kane CLI Free Credits",
     "category": "Developer Tools",
     "pricing": "free",
-    "deal": "10,000 Free Kane CLI Credits + $3K Cash Prizes",
+    "deal": "10,000 Kane CLI Trial Credits (7 Days)",
     "code": "Automatic (Link)",
-    "url": "https://that.promo/testmu-ai-kane-cli-hackathon-credits",
+    "url": "https://www.testmuai.com/kane-cli/",
     "affiliate_url": "",
     "tracking_id": "testmu-ai-kane-cli-hackathon-credits",
     "has_affiliate": false,
-    "desc": "TestMu AI gives new Kane CLI accounts 10,000 free credits valid for one month, plus $3,000 in cash prizes, for its AI coding CLI hackathon.",
-    "tags": "testmu,kane,coding-agent,hackathon,credits,free",
-    "why": "10K Kane CLI credits (1 month) + $3K prize pool for AI coding hackathon",
-    "expires": "2026-12-22",
-    "rating": 7.5,
+    "desc": "Terminal-native AI testing agent for web and mobile apps. New accounts can claim 10,000 Kane CLI credits valid for seven days. This is a trial offer, not a fixed calendar-date promotion.",
+    "tags": "testmu,kane,coding-agent,testing,credits,free,trial",
+    "why": "10,000 free Kane CLI credits for seven days — browser and mobile testing for coding agents",
+    "expires": null,
+    "rating": 6.8,
     "offer_type": "credits",
     "value": {
-      "headline": "10,000 Free Kane CLI Credits + $3K Cash Prizes",
-      "usd": 3000,
-      "unit": "usd"
+      "headline": "10,000 Kane CLI Trial Credits (7 Days)",
+      "usd": null,
+      "unit": null
     },
     "eligibility": {
       "audience": [
         "anyone"
-      ]
+      ],
+      "summary": "Seven-day trial; credits expire seven days after issue."
     },
     "gates": {
       "card": null,
@@ -14803,11 +15071,22 @@
       "ease_score": null
     },
     "claim": {
-      "url": "https://that.promo/testmu-ai-kane-cli-hackathon-credits",
+      "url": "https://www.testmuai.com/register/?redirectTo=https://kaneai.lambdatest.com/kane-cli",
       "method": "link"
     },
     "status": "active",
-    "disclosure": "editorial"
+    "disclosure": "editorial",
+    "verification": {
+      "verified_at": "2026-12-26",
+      "source_url": "https://www.testmuai.com/pricing.md",
+      "additional_source_url": "https://www.testmuai.com/kane-cli/",
+      "verified_by": "editorial"
+    },
+    "terms": {
+      "expiry_days": 7,
+      "trial": "Seven-day trial; credits valid for seven days.",
+      "quota_scope": "10,000 Kane CLI credits; no fixed calendar expiry is claimed."
+    }
   },
   {
     "id": "thunder-compute-student-credit",

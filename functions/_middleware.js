@@ -1,5 +1,52 @@
 const ALLOWED_ORIGINS = ['https://devcheap.click', 'https://devcheap-3uq.pages.dev'];
 
+// Legacy comparison URLs are retired; Functions must redirect them too because
+// Pages Functions can take precedence over _redirects.
+const COMPARISON_CATEGORIES = Object.freeze({
+  "amd-ai-developer-program": "/category/gpu-compute/",
+  "anthropic-claude-startups": "/category/ai-and-llm/",
+  "arize-phoenix": "/category/ai-and-llm/",
+  "aws-activate": "/category/hosting-and-cloud/",
+  "cloudflare": "/category/hosting-and-cloud/",
+  "cloudflare-for-startups": "/category/hosting-and-cloud/",
+  "cloudflare-workers-ai": "/category/ai-and-llm/",
+  "credit-for-startups": "/category/developer-tools/",
+  "deepgram": "/category/ai-and-llm/",
+  "digitalocean": "/category/hosting-and-cloud/",
+  "digitalocean-startups": "/category/hosting-and-cloud/",
+  "eurohpc-ai-factories": "/category/gpu-compute/",
+  "github-copilot": "/category/ai-and-llm/",
+  "gitlab-open-source": "/category/open-source-programs/",
+  "google-cloud-startups": "/category/hosting-and-cloud/",
+  "google-colab": "/category/gpu-compute/",
+  "google-tpu-research-cloud": "/category/gpu-compute/",
+  "helicone": "/category/ai-and-llm/",
+  "huggingface-free": "/category/gpu-compute/",
+  "ionos": "/category/domains-and-hosting/",
+  "kaggle-gpu": "/category/gpu-compute/",
+  "langfuse": "/category/ai-and-llm/",
+  "langsmith": "/category/ai-and-llm/",
+  "launchdarkly": "/category/developer-tools/",
+  "lightning-ai": "/category/gpu-compute/",
+  "linode": "/category/hosting-and-cloud/",
+  "microsoft-for-startups": "/category/hosting-and-cloud/",
+  "n8n": "/category/self-hosted-tools/",
+  "neon-startup-credits": "/category/database/",
+  "netlify": "/category/hosting-and-cloud/",
+  "openai-codex-oss": "/category/open-source-programs/",
+  "openai-startup-credits": "/category/ai-and-llm/",
+  "postman-free": "/category/developer-tools/",
+  "read-the-docs-community": "/category/open-source-programs/",
+  "revenuecat": "/category/apis-and-payments/",
+  "runpod": "/category/gpu-compute/",
+  "sentry": "/category/monitoring/",
+  "sentry-free": "/category/monitoring/",
+  "signpath-foundation": "/category/open-source-programs/",
+  "supabase": "/category/database/",
+  "vercel": "/category/hosting-and-cloud/",
+  "vercel-oss": "/category/open-source-programs/"
+});
+
 function htmlToMarkdown(html) {
   // Extract main content area only — strip nav, newsletter, footer, etc.
   let md = html;
@@ -83,6 +130,12 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const accept = request.headers.get('Accept') || '';
   const url = new URL(request.url);
+
+  const comparisonMatch = url.pathname.match(/^\/deals\/([^/]+)\/vs\/[^/]+\/?$/);
+  const comparisonCategory = comparisonMatch && COMPARISON_CATEGORIES[comparisonMatch[1]];
+  if (comparisonCategory && (request.method === 'GET' || request.method === 'HEAD')) {
+    return Response.redirect(new URL(comparisonCategory, url.origin), 301);
+  }
 
   // Skip well-known routes, API routes, and non-HTML assets — let their own handlers serve them
   const skipPaths = ['/.well-known/', '/api/', '/data/', '/images/', '/css/', '/js/', '/auth.md'];

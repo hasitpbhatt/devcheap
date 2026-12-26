@@ -31,9 +31,9 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
-      { "@type": "Question", "name": "What is the easiest free LLM API to get started with?", "acceptedAnswer": { "@type": "Answer", "text": "The providers at the top of the table score 100 on Ease — you sign up with an email and get a key with no credit card or phone. Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun are the fastest paths from zero to a working chat/completions call. Google AI Studio also gives a free Gemini key, but it requires a Google account, and Google asks for a phone number on new accounts, so it sits one tier lower. Groq gives 14,400 requests/day on custom LPU hardware; Google AI Studio gives 1.5K requests/day on Gemini with a Google login." } },
-      { "@type": "Question", "name": "Which LLM APIs need no credit card?", "acceptedAnswer": { "@type": "Answer", "text": "Filter the table by 'No credit card' to see them all. The zero-friction tier (Ease 100) is entirely card-free for active LLM providers: Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun issue keys without billing (Deepgram and AssemblyAI on the speech side also score 100). Cerebras now asks for a card for its $5, 30-day credit (Ease 60), and Hugging Face's inference credits are PRO-only ($9/mo), so neither is zero-friction anymore. Most 'no card' providers still ask for a payment method only when you exceed the free tier." } },
-      { "@type": "Question", "name": "What are the real rate limits on free LLM tiers?", "acceptedAnswer": { "@type": "Answer", "text": "They vary wildly and change often. As of our last check: Groq ~30–60 RPM / 14.4K RPD, Google AI Studio 5–30 RPM / 1.5K RPD, OpenRouter 20 RPM / 50 RPD (1K after a $10 top-up), Cloudflare Workers AI 10K neurons/day, and Cerebras a $5 credit for 30 days (card required). Hugging Face no longer gives free inference credits — free accounts get Static Spaces and up to two ZeroGPU Spaces (5 GPU-minutes/day), while PRO includes $2 of inference credits. The RPM column is the free-tier request rate; always confirm on the provider's pricing page before you build a product on it." } },
+      { "@type": "Question", "name": "What is the easiest free LLM API to get started with?", "acceptedAnswer": { "@type": "Answer", "text": "Providers without a card gate can be a fast path, but account and verification gates still matter. OpenRouter, Pollinations AI, bazaarlink, and BlockRun score 100 on Ease in our catalog. Groq requires an account and its Developer upgrade needs a payment method. Google AI Studio requires a Google account and some projects require verification; its quotas vary by model and project." } },
+      { "@type": "Question", "name": "Which APIs have no card gate listed?", "acceptedAnswer": { "@type": "Answer", "text": "The no-card list means no card gate is listed in our catalog; it does not guarantee that every signup or upgrade is card-free. Account, phone, project verification, and paid-upgrade requirements can still apply. Cerebras asks for a card for its $5, 30-day credit, and Hugging Face inference credits are PRO-only." } },
+      { "@type": "Question", "name": "What are the real rate limits on free LLM tiers?", "acceptedAnswer": { "@type": "Answer", "text": "Limits vary by model, project, organization, and usage tier. Groq publishes organization/model-specific limits and Google AI Studio publishes per-project limits; check active limits in each console. OpenRouter gives 20 RPM / 50 RPD (1K after a $10 top-up), Cloudflare Workers AI gives 10,000 neurons/day, and Cerebras has a $5 credit for 30 days (card required). Always confirm current limits before shipping." } },
       { "@type": "Question", "name": "Is OpenRouter the best LLM gateway?", "acceptedAnswer": { "@type": "Answer", "text": "OpenRouter is the most popular gateway because it puts 25+ free :free models behind one API key and one OpenAI-compatible endpoint. But it is not the only one. LiteLLM, Portkey AI, 9Router, OrcaRouter, and Pollinations offer similar 'one key, many models' access. If OpenRouter is down or rate-limited, the table shows a dozen drop-in alternatives with their own free tiers." } },
       { "@type": "Question", "name": "How do Chinese LLM providers compare for free tiers?", "acceptedAnswer": { "@type": "Answer", "text": "DeepSeek gives 5M tokens/30 days with no phone number. Qwen (Alibaba) gives 70M signup tokens. Zhipu GLM, Baidu Qianfan, Tencent Hunyuan, iFlytek Spark, and SenseNova all offer free tokens — but most require real-name (KYC) verification, which drops their Ease score. SenseNova's beta is the rare exception with no real-name gate." } },
       { "@type": "Question", "name": "Where can I find the raw data?", "acceptedAnswer": { "@type": "Answer", "text": "The full dataset behind this table is published as machine-readable JSON at /data/llm-providers.json and summarized in llms.txt. Use it to build your own comparison tools — attribution is appreciated but not required." } }
@@ -169,7 +169,7 @@
         <div class="hub-stats">
           <span class="hub-stat"><strong>{{HUB_COUNT}}</strong>providers ranked</span>
           <span class="hub-stat"><strong id="hub-llm-count">—</strong>LLM / chat capable</span>
-          <span class="hub-stat"><strong id="hub-nogate-count">—</strong>no credit card</span>
+          <span class="hub-stat"><strong id="hub-nogate-count">—</strong>no card/phone/KYC gate</span>
           <span class="hub-stat"><strong>0–100</strong>Ease score</span>
         </div>
       </div>
@@ -188,18 +188,18 @@
       </div>
 
       <div class="hub-legend">
-        <strong>How to read this table.</strong> Every provider gets an <strong>Ease score (0–100)</strong> — how fast you reach your first API call with just an email. 100 means zero friction (sign up, get a key). Lower scores mean a gate stands between you and a working key:
-        <strong>Card</strong> (billing required), <strong>Phone</strong> (SMS verify), <strong>KYC</strong> (real-name auth), <strong>Captcha</strong> / <strong>Cloudflare</strong> (bot challenge), <strong>OAuth</strong> (Google/GitHub only).
-        Free-tier value, rate limits (RPM = requests/min, RPD = requests/day), and context window are pulled from each provider's free plan.
+        <strong>How to read this table.</strong> Every provider gets an <strong>Ease score (0–100)</strong> — how much signup friction stands between you and your first API call. 100 means email signup and an instant key in our catalog; check account and verification gates. Lower scores mean a gate stands between you and a working key:
+        <strong>Card</strong> (billing required), <strong>Phone</strong> (SMS verify), <strong>KYC</strong> (real-name auth), <strong>Captcha</strong> / <strong>Cloudflare</strong> (bot challenge), <strong>OAuth</strong> (provider account sign-in).
+        Free-tier notes and rate-limit guidance (RPM = requests/min, RPD = requests/day) come from provider docs; check current limits before shipping.
       </div>
 
-        <p class="hub-slices">Smaller lists: <a href="/llm-providers/no-credit-card/">No credit card</a> · <a href="/llm-providers/media-apis/">Image, speech &amp; embedding APIs</a> · <a href="/llm-providers/openrouter-alternatives/">OpenRouter alternatives</a></p>
+        <p class="hub-slices">Smaller lists: <a href="/llm-providers/no-credit-card/">No card gate listed</a> · <a href="/llm-providers/media-apis/">Image, speech &amp; embedding APIs</a> · <a href="/llm-providers/openrouter-alternatives/">OpenRouter alternatives</a></p>
         <p class="hub-slices">Building a company? See <a href="/startup-programs/">startup programs and credits</a> for $1K–$350K in cloud, AI, and infra credits (AWS, Google, Azure, Anthropic, OpenAI, and more).</p>
 
       <div class="hub-toolbar" role="search" aria-label="Filter LLM providers">
         <div class="hub-search">
           <svg class="icon icon-search" width="16" height="16"><use href="/images/icons.svg#icon-search"/></svg>
-          <input id="hub-search-input" type="text" placeholder="Search providers, e.g. Groq, OpenRouter, no credit card…" aria-label="Search providers" autocomplete="off">
+          <input id="hub-search-input" type="text" placeholder="Search providers, e.g. Groq, OpenRouter, no card gate…" aria-label="Search providers" autocomplete="off">
         </div>
         <div class="hub-filters" id="hub-type-filters">
           <button type="button" class="hub-chip" data-filter="type" data-value="all" aria-pressed="true">All types</button>
@@ -212,7 +212,7 @@
           <button type="button" class="hub-chip" data-filter="type" data-value="GPU" aria-pressed="false">GPU</button>
         </div>
         <div class="hub-filters" id="hub-gate-filters">
-          <button type="button" class="hub-chip" data-filter="gate" data-value="nocard" aria-pressed="false">No credit card</button>
+          <button type="button" class="hub-chip" data-filter="gate" data-value="nocard" aria-pressed="false">No card gate listed</button>
           <button type="button" class="hub-chip" data-filter="gate" data-value="nophone" aria-pressed="false">No phone</button>
           <button type="button" class="hub-chip" data-filter="gate" data-value="nokyc" aria-pressed="false">No KYC</button>
           <button type="button" class="hub-chip" data-filter="gate" data-value="nocaptcha" aria-pressed="false">No captcha</button>
@@ -252,10 +252,10 @@
       </div>
 
       <section class="hub-content" aria-label="LLM provider guide">
-        <h2 class="hub-section-title">The 5 fastest free LLM APIs (no card, no KYC)</h2>
-        <p>You want a working chat or completions call in under two minutes. Five active LLM providers score 100 on our Ease scale: email signup, instant key, zero billing. Here they are, with the free-tier numbers we verified — and two former mainstays that have since added a gate. For the broader landscape, our <a href="/articles/best-free-ai-apis/">Best Free AI APIs</a> guide ranks providers by use case, and <a href="/articles/how-to-pick-free-llm-api/">How to pick a free LLM API</a> walks the tradeoffs.</p>
+        <h2 class="hub-section-title">Fast free LLM APIs — compare the gates</h2>
+        <p>These providers offer a Free tier, but signup and upgrade gates differ. Groq requires an account and its Developer upgrade needs a payment method; Google AI Studio requires a Google account and some projects require verification. Check current limits before you build. For the broader landscape, our <a href="/articles/best-free-ai-apis/">Best Free AI APIs</a> guide ranks providers by use case, and <a href="/articles/how-to-pick-free-llm-api/">How to pick a free LLM API</a> walks the tradeoffs.</p>
         <ul class="hub-list">
-          <li><a href="/deals/groq/">Groq</a> — 30–60 RPM and 14,400 requests/day on LPU hardware. No card. The fastest raw free tier in the table.</li>
+          <li><a href="/deals/groq/">Groq</a> — Free tier with organization- and model-specific limits. A payment method is required for the Developer upgrade; check current limits in the console.</li>
           <li><a href="/deals/openrouter/">OpenRouter</a> — one key, 25+ free <code>:free</code> models behind an OpenAI-compatible endpoint. 20 RPM / 50 RPD.</li>
           <li>Pollinations AI — OpenAI-compatible text and image API; a key is required and free balance comes from Quests. Zero-price image models run 20 RPM / 2,000 requests per 24 hours.</li>
           <li>bazaarlink — instant key, no auth, 10 RPM / 130 RPD across its free gateway models.</li>
@@ -297,7 +297,7 @@
           <li><a href="/deals/google-cloud-startups/">Google for Startups</a> — $2K–$350K cloud + Gemini.</li>
           <li><a href="/deals/aws-activate/">AWS Activate</a> — $1K–$200K, includes Bedrock.</li>
           <li><a href="/deals/microsoft-for-startups/">Microsoft for Startups</a> — $5K–$150K Azure OpenAI.</li>
-          <li><a href="/deals/groq/">Groq</a> — free LPU tier, 14,400 req/day.</li>
+          <li><a href="/deals/groq/">Groq</a> — Free tier with model-specific limits; Developer upgrade requires payment.</li>
           <li><a href="/deals/together-ai/">Together AI</a> — $1–$25 trial + $15K–$50K accelerator.</li>
           <li><a href="/deals/modal/">Modal</a> — $30/mo free plan + $5K–$25K startup.</li>
           <li><a href="/deals/nvidia-inception/">NVIDIA Inception</a> — up to ~$300K in benefits.</li>
@@ -316,15 +316,15 @@
         <h2 class="hub-section-title">Frequently Asked Questions</h2>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">What is the easiest free LLM API to get started with?</button>
-          <div class="faq-answer" aria-hidden="true">The providers at the top of the table score 100 on Ease — you sign up with an email and get a key with no credit card or phone. Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun are the fastest paths from zero to a working <code>chat/completions</code> call. Google AI Studio also gives a free Gemini key, but it requires a Google account, and Google asks for a phone number on new accounts, so it sits one tier lower. Groq gives 14,400 requests/day on custom LPU hardware; Google AI Studio gives 1.5K requests/day on Gemini with a Google login.</div>
+          <div class="faq-answer" aria-hidden="true">Providers without a card gate can be a fast path, but account and verification gates still matter. OpenRouter, Pollinations AI, bazaarlink, and BlockRun score 100 on Ease in our catalog. Groq requires an account and its Developer upgrade needs a payment method. Google AI Studio requires a Google account and some projects require verification; its quotas vary by model and project.</div>
         </div>
         <div class="faq-item">
-          <button class="faq-question" aria-expanded="false">Which LLM APIs need no credit card?</button>
-          <div class="faq-answer" aria-hidden="true">Filter the table by "No credit card" to see them all. The zero-friction tier (Ease 100) is entirely card-free for active LLM providers: Groq, OpenRouter, Pollinations AI, bazaarlink, and BlockRun issue keys without billing (Deepgram and AssemblyAI on the speech side also score 100). Cerebras now asks for a card for its $5, 30-day credit (Ease 60), and Hugging Face's inference credits are PRO-only ($9/mo), so neither is zero-friction anymore. Most "no card" providers still ask for a payment method only when you exceed the free tier.</div>
+          <button class="faq-question" aria-expanded="false">Which APIs have no card gate listed?</button>
+          <div class="faq-answer" aria-hidden="true">The no-card list means no card gate is listed in our catalog; it does not guarantee that every signup or upgrade is card-free. Account, phone, project verification, and paid-upgrade requirements can still apply. Cerebras asks for a card for its $5, 30-day credit, and Hugging Face inference credits are PRO-only.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">What are the real rate limits on free LLM tiers?</button>
-          <div class="faq-answer" aria-hidden="true">They vary wildly and change often. As of our last check: Groq ~30–60 RPM / 14.4K RPD, Google AI Studio 5–30 RPM / 1.5K RPD, OpenRouter 20 RPM / 50 RPD (1K after a $10 top-up), Cloudflare Workers AI 10K neurons/day, and Cerebras a $5 credit for 30 days (card required). Hugging Face no longer gives free inference credits — free accounts get Static Spaces and up to two ZeroGPU Spaces (5 GPU-minutes/day), while PRO includes $2 of inference credits. The "RPM" column is the free-tier request rate; always confirm on the provider's pricing page before you build a product on it.</div>
+          <div class="faq-answer" aria-hidden="true">Limits vary by model, project, organization, and usage tier. Groq publishes organization/model-specific limits and Google AI Studio publishes per-project limits; check active limits in each console. OpenRouter gives 20 RPM / 50 RPD (1K after a $10 top-up), Cloudflare Workers AI gives 10,000 neurons/day, and Cerebras has a $5 credit for 30 days (card required). Always confirm current limits before shipping.</div>
         </div>
         <div class="faq-item">
           <button class="faq-question" aria-expanded="false">Is OpenRouter the best LLM gateway?</button>

@@ -2,37 +2,37 @@
   "aws-activate": [
     {
       "q": "How do I apply for AWS Activate credits?",
-      "a": "Create an AWS Builder ID, choose your credit tier (Founders for self-funded or Portfolio for VC-backed), provide startup details, link your AWS account, and submit. Self-funded startups get $1,000 automatically. VC-backed startups can get up to $100,000 with an Org ID from their accelerator or VC. Applications are reviewed within 5-10 business days."
+      "a": "Create or sign in with an AWS Builder ID, choose Founders for self-funded startups or Portfolio for VC-backed startups, provide your startup details, and link a paid-tier AWS account. Portfolio requires an Activate Provider Org ID. AWS estimates a response within 5–10 business days."
     },
     {
       "q": "Can I get AWS Activate credits without VC funding?",
-      "a": "Yes. The AWS Activate Founders package offers $1,000 in credits for self-funded, bootstrapped startups. You need to be pre-Series B, founded within the last 10 years, and have a functioning company website. No VC or accelerator affiliation is required."
+      "a": "Yes. Activate Founders starts at $1,000 for self-funded startups, and select participants can qualify for up to $5,000. You need to be pre-Series B, founded within the last 10 years, have a paid-tier AWS account, and be new to Activate Credits or requesting additional credits."
     },
     {
       "q": "What can AWS Activate credits be used for?",
-      "a": "Credits work across 200+ AWS services including EC2, S3, Lambda, RDS, and Amazon Bedrock (Claude models). You can use them for compute, storage, databases, AI/ML services, and more. Credits cannot be used for third-party marketplace purchases."
+      "a": "Activate Credits can offset eligible AWS service charges and, under the promotional credit terms, certain third-party foundation-model spend on Amazon Bedrock. Some services and upfront purchases are ineligible; charges above the available credit are billed."
     },
     {
       "q": "How long are AWS Activate credits valid?",
-      "a": "AWS Activate credits are typically valid for 12 months from the date they are applied to your account. If you reapply and qualify for a higher tier, you receive the difference as additional credits."
+      "a": "Each promotional credit has an expiration date shown when it is issued or designated by AWS. There is no universal 12-month expiry in the Activate offer; check the terms attached to your credit. Activation and redemption require a valid credit card."
     }
   ],
   "google-cloud-startups": [
     {
       "q": "How do I apply for Google Cloud for Startups?",
-      "a": "Have your 18-character Google Cloud billing account ID ready and apply at cloud.google.com/startup. Choose the Start tier ($2,000 credits) if you're pre-funded with an MVP, or the Scale tier ($200,000, up to $350,000 for AI startups) if you have institutional funding. Applications are reviewed within a few business days."
+      "a": "Apply at cloud.google.com/startup/apply with your 18-character Google Cloud billing account ID and a business email matching your company website domain. Start offers up to $2,000 for one year; Scale offers up to $200,000, or up to $350,000 for AI startups, over two years. Review usually takes 5–7 days, and incomplete or specialized applications can take 10+ days."
     },
     {
       "q": "What are the eligibility requirements for Google Cloud startup credits?",
-      "a": "Start tier: founded within 24 months, working MVP, planning to seek funding soon. Scale tier: founded within 5 years, raised pre-seed to Series A from institutional investors, received less than $5,000 in prior Google Cloud credits. AI-first startups may qualify for an additional $150,000."
+      "a": "Start is for startups founded within 24 months with a working MVP, clear business model, and plans to seek venture funding. Scale is designed for Pre-Seed/Seed funding within five years and Series A within 12 months, founded within five years, with no more than $5,000 in prior Google Cloud credits. Acceptance is at Google’s discretion."
     },
     {
       "q": "Can I get Google Cloud credits without VC funding?",
-      "a": "Yes, through the Start tier which offers up to $2,000 in credits for pre-funded startups. You need a working MVP, a clear business model, and plans to seek venture funding soon. The company must be founded within the last 24 months."
+      "a": "Yes, through Start: up to $2,000 for one year for a pre-funded startup founded within 24 months with a working MVP and plans to seek venture funding soon. Scale requires verifiable funding and has separate eligibility rules."
     },
     {
       "q": "What services can Google Cloud credits be used for?",
-      "a": "Credits cover Google Cloud services including BigQuery, Compute Engine, Cloud Run, Vertex AI, and Gemini Enterprise Agent Platform. They cannot be applied to third-party services on Google Cloud Marketplace. Program credits also cover Google's proprietary models like Gemini and Gemma."
+      "a": "Credits cover eligible first-party Google Cloud products billed pay-as-you-go or consumption-based. Program credits cover Google models like Gemini and Gemma, but subscription-billed products and third-party Marketplace or Model Garden purchases are excluded and billed separately."
     }
   ],
   "microsoft-for-startups": [
@@ -236,11 +236,11 @@
   "google-ai-studio": [
     {
       "q": "Is Google AI Studio really free?",
-      "a": "Yes. Google AI Studio offers 1.5 million free tokens per day on Gemini Flash models. No credit card required. You also get access to Gemini Pro models with generous daily limits. It's one of the most generous free AI API offerings available."
+      "a": "The Free tier offers free input and output tokens only on models that support it. Quotas are per project and vary by model and usage tier; some projects require verification. Paid tier provides higher production limits and usage-based pricing, and Free-tier prompts and responses may be used to improve Google products."
     },
     {
       "q": "What can I build with Google AI Studio?",
-      "a": "AI Studio provides API access to Google's Gemini models including Gemini Flash (fast, cost-effective) and Gemini Pro (powerful). You can build chatbots, content generators, code assistants, multimodal apps, and more. The 1M token context window supports large document processing."
+      "a": "AI Studio provides API access to selected Gemini models for chatbots, code assistants, multimodal apps, and other prototypes. Check the current model pricing, context window, and active project limits before choosing a model."
     }
   ],
   "retool": [
@@ -276,11 +276,11 @@
   "groq": [
     {
       "q": "Is Groq free to use?",
-      "a": "Yes, Groq offers a free tier with 30 requests per minute and 14,400 requests per day. No credit card required. It's one of the fastest LLM inference APIs available, achieving up to 240 tokens/second on Llama 3 models."
+      "a": "Yes, GroqCloud has a Free tier for building and testing. Limits are organization- and model-specific, and exact limits appear in account settings. Upgrading to Developer requires a credit card, US bank account, or SEPA debit account and enables pay-as-you-go billing."
     },
     {
-      "q": "What models are available on Groq's free tier?",
-      "a": "Groq provides access to Llama 3 and other open-source models running on their custom LPU (Language Processing Unit) hardware. The free tier includes all available models with the same 30 RPM rate limit."
+      "q": "What models are available on Groq’s free tier?",
+      "a": "Groq provides access to available models on its custom LPU hardware. Free-tier model availability and limits vary; check the current model and organization limits instead of assuming all models share one RPM."
     }
   ],
   "deepgram": [
