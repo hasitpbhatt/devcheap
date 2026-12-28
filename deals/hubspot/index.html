@@ -238,6 +238,78 @@
       cursor: not-allowed;
       font-weight: 500;
     }
+    .sidebar-btn-auto {
+      border-style: dashed;
+      cursor: default;
+      opacity: 0.85;
+      font-family: inherit;
+    }
+    .claim-feedback {
+      margin: 4px 0 10px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: rgba(48, 209, 88, 0.1);
+      border-left: 3px solid var(--green);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .claim-safety {
+      margin: 4px 0 14px;
+      color: var(--text-tertiary);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .report-box {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .report-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .report-panel { margin-top: 12px; }
+    .report-field {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .report-field select, .report-field textarea, .report-field input {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .report-submit {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .report-status { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+    .report-status--success { color: var(--green); }
+    .report-status--error { color: var(--red); }
     .meta-list {
       display: flex;
       flex-direction: column;
@@ -418,7 +490,7 @@
   "name": "HubSpot",
   "description": "CRM, marketing automation, and sales tools with generous startup program credits.",
   "image": "https://devcheap.click/images/og-image.svg",
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-26",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -475,6 +547,7 @@
         </a>
         <div class="nav-links">
           <a href="../../#deals" class="nav-link">All Deals</a>
+          <a href="../../how-verification-works/" class="nav-link">How verification works</a>
           <a href="../../#newsletter" class="nav-link">Newsletter</a>
           <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
             <svg class="icon icon-moon" width="18" height="18" style="display:none"><use href="/images/icons.svg#icon-moon"/></svg>
@@ -501,7 +574,7 @@
               <span class="detail-cat">APIs &amp; Email</span>
             </div>
             <div class="detail-badges-row">
-              
+              <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 6.7 out of 10. How we rate deals">★ 6.7/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
             </div>
             <div class="detail-offer-badge">Free CRM + $1,000 Startup Credits</div>
           </div>
@@ -525,10 +598,20 @@
           <div class="sidebar-box">
             <h2 class="sidebar-action-title">Get this Deal</h2>
             
-            <a href="https://www.hubspot.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=hubspot" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" aria-label="Claim HubSpot deal - opens in new tab">Claim Deal</a>
-            <button id="copy-coupon-btn" class="sidebar-btn sidebar-btn-secondary" data-code="HUBSPOT1000" aria-label="Copy coupon code HUBSPOT1000 for HubSpot"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Coupon (HUBSPOT1000)</button>
+            <a href="https://www.hubspot.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=hubspot" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" id="claim-offer-btn" aria-label="Go to the HubSpot offer (external site, opens in a new tab)">Go to offer ↗</a>
+            <button type="button" id="copy-coupon-btn" class="sidebar-btn sidebar-btn-secondary" data-code="HUBSPOT1000" aria-label="Copy coupon code HUBSPOT1000 for HubSpot"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy coupon (HUBSPOT1000)</button>
+            <p id="claim-feedback" class="claim-feedback" role="status" aria-live="polite" hidden></p>
+            <p class="claim-safety">&ldquo;Go to offer&rdquo; opens the provider&rsquo;s site in a new tab. You&rsquo;ll finish signup there &mdash; DevCheap never asks for card or payment details.</p>
 
             <div class="meta-list">
+              <div class="meta-item">
+                <span class="meta-label">Rating</span>
+                <span class="meta-val"><a href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 6.7 out of 10. How we rate deals">6.7/10 ★</a></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Last verified</span>
+                <span class="meta-val">Not recorded — confirm terms on the provider site</span>
+              </div>
               <div class="meta-item">
                 <span class="meta-label">Status</span>
                 <span class="meta-val" style="color:var(--green)">✓ Verified Deal</span>
@@ -544,6 +627,29 @@
                 </div>
               </div>
             </div>
+            <div class="report-box">
+              <button type="button" id="report-deal-toggle" class="report-toggle" aria-expanded="false" aria-controls="report-deal-panel">Report an issue with this deal</button>
+              <div id="report-deal-panel" class="report-panel" hidden>
+                <form id="report-deal-form" data-deal-id="hubspot">
+                  <label class="report-field">What looks wrong?
+                    <select name="field">
+                      <option value="expiry">Offer expired or ended</option>
+                      <option value="offer">Eligibility or card requirement changed</option>
+                      <option value="price">Price or credit amount changed</option>
+                      <option value="code">Coupon code no longer works</option>
+                      <option value="url">Link is broken</option>
+                      <option value="description">Description is wrong</option>
+                      <option value="other">Something else</option>
+                    </select></label>
+                  <label class="report-field">Details
+                    <textarea name="detail" rows="3" minlength="4" required placeholder="What changed, and where did you see it?"></textarea></label>
+                  <label class="report-field">Correct value (optional)
+                    <input type="text" name="reported_value" placeholder="e.g. $50 credit, or no card needed"></label>
+                  <button type="submit" class="report-submit">Send report</button>
+                  <p id="report-deal-status" class="report-status" role="status" aria-live="polite" hidden></p>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -551,7 +657,7 @@
             <section class="deal-eligibility">
         <h2>Eligibility &amp; access</h2>
         <p class="deal-eligibility-note">What this offer actually asks of you, in fields rather than prose.</p>
-        <div class="eligibility-grid"><div class="eligibility-row"><span class="eligibility-label">Offer type</span><span class="eligibility-val">Credits</span></div><div class="eligibility-row"><span class="eligibility-label">Who can claim</span><span class="eligibility-val">startup</span></div></div>
+        <div class="eligibility-grid"><div class="eligibility-row"><span class="eligibility-label">Offer type</span><span class="eligibility-val">Credits</span></div><div class="eligibility-row"><span class="eligibility-label">Who can claim</span><span class="eligibility-val">Startups</span></div></div>
         <div class="eligibility-chips"><span class="eligibility-chip">Card requirement not confirmed</span></div>
         <p class="eligibility-source">Eligibility is the provider's, not ours — confirm the terms before you apply.</p>
       </section>
@@ -598,13 +704,14 @@
           <span class="deal-card-cat">APIs &amp; Email</span>
         </div>
         <div class="deal-card-deal">Free Plan, No Credit Card</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.6 out of 10. How we rate deals">★ 7.6/10</a>
         <p class="deal-card-why">Email, SMS, and CRM on one free plan with no card required</p>
         <p class="deal-card-desc">Email and SMS marketing plus CRM and automation in one platform. Signup requires no credit card and the free plan includes a daily sending allowance with contact storage.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">email</span><span class="deal-card-tag">marketing</span><span class="deal-card-tag">sms</span><span class="deal-card-tag">crm</span><span class="deal-card-tag">no-credit-card</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.brevo.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=brevo" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="brevo">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.brevo.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=brevo" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="brevo" aria-label="Go to the Brevo offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Brevo — the discount applies automatically">No code needed</span>
+          <a href="../brevo/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Brevo">View details</a>
         </div>
       </div>
 
@@ -614,13 +721,14 @@
           <span class="deal-card-cat">APIs &amp; Email</span>
         </div>
         <div class="deal-card-deal">Free Newsletter Tier</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.4 out of 10. How we rate deals">★ 7.4/10</a>
         <p class="deal-card-why">The fastest way to start a developer newsletter with a free tier</p>
         <p class="deal-card-desc">Newsletter platform with a free tier, built-in subscribe pages, and plain-text-first sending. Paid tiers add subscribers, automation, and paid subscriptions.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">email</span><span class="deal-card-tag">newsletter</span><span class="deal-card-tag">marketing</span></div>
         <div class="deal-card-footer">
-            <a href="https://buttondown.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=buttondown" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="buttondown">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://buttondown.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=buttondown" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="buttondown" aria-label="Go to the Buttondown offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Buttondown — the discount applies automatically">No code needed</span>
+          <a href="../buttondown/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Buttondown">View details</a>
         </div>
       </div>
 
@@ -630,13 +738,14 @@
           <span class="deal-card-cat">APIs &amp; Email</span>
         </div>
         <div class="deal-card-deal">Free Tier</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.5 out of 10. How we rate deals">★ 7.5/10</a>
         <p class="deal-card-why">Modern transactional email API with a free tier for SaaS</p>
         <p class="deal-card-desc">Email built for SaaS products, putting transactional and marketing sends behind one modern API with a visual editor and a free tier for early projects.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">email</span><span class="deal-card-tag">transactional</span><span class="deal-card-tag">saas</span><span class="deal-card-tag">api</span></div>
         <div class="deal-card-footer">
-            <a href="https://loops.so/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=loops" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="loops">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://loops.so/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=loops" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="loops" aria-label="Go to the Loops offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Loops — the discount applies automatically">No code needed</span>
+          <a href="../loops/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Loops">View details</a>
         </div>
       </div>
       
@@ -652,6 +761,9 @@
         </div>
         <div class="footer-links">
           <a href="https://github.com/hasitpbhatt/devcheap" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="../../how-verification-works/" class="footer-link">How verification works</a>
+          <a href="../../disclosure/" class="footer-link">Disclosure</a>
+          <a href="mailto:hi@devcheap.page" class="footer-link">Contact</a>
           <a href="../../#newsletter" class="footer-link">Newsletter</a>
         </div>
       </div>
@@ -660,6 +772,7 @@
   </div>
 
 <script type="module" src="../../js/detail-page.js"></script>
+<script src="../../js/report-deal.js"></script>
 <script>
   document.querySelectorAll('.faq-question').forEach(btn => {
     btn.addEventListener('click', () => {

@@ -310,6 +310,9 @@
     .hub-sort select { background: var(--bg-surface); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius-lg); padding: 7px 10px; font-size: 13px; }
     .hub-table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); margin-top: 8px; }
     table.hub-table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 920px; }
+    .hub-trust-strip { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; margin: 0 0 18px; }
+    .hub-trust-strip a { color: var(--accent); }
+    .hub-table caption { text-align: left; font-size: 13px; color: var(--text-tertiary); padding: 0 0 10px; line-height: 1.5; }
     table.hub-table thead th { text-align: left; padding: 12px 14px; background: var(--bg-surface); color: var(--text-tertiary); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); position: sticky; top: var(--nav-height); z-index: 2; }
     table.hub-table tbody td { padding: 12px 14px; border-bottom: 1px solid var(--border); color: var(--text-secondary); vertical-align: top; }
     table.hub-table tbody tr:hover { background: var(--bg-surface); }
@@ -468,9 +471,11 @@
         </div>
       </div>
 
+      <p class="hub-trust-strip">Last verified <strong>Dec 28, 2026</strong> &middot; Raw data: <a href="/data/llm-providers.json">/data/llm-providers.json</a> (JSON) &middot; Limits drift &mdash; confirm on the provider&rsquo;s pricing page before you ship. <a href="/how-verification-works/">How verification works</a></p>
       <h2 class="hub-section-title" id="media">Image, speech & embedding APIs, ranked by Ease score</h2>
       <div class="hub-table-wrap">
         <table class="hub-table">
+          <caption>LLM and AI API providers ranked by Ease score, with signup gates, free-tier terms, rate limits, and context windows. Use the filters above the table to narrow by type or gate.</caption>
           <thead>
             <tr>
               <th scope="col">#</th>
@@ -953,7 +958,7 @@
       </section>
 
       <p class="hub-note">
-        DevCheap is editorial. Provider names that link to a <a href="/#deals">DevCheap deal page</a> may be partner/affiliate links, in which case the deal page carries our full disclosure. External "visit" links open the provider's site directly. Ease scores and rate limits reflect our last verification pass and drift over time — always confirm on the provider's site before relying on a free tier in production. Last verified Dec 26, 2026.
+        DevCheap is editorial. Provider names that link to a <a href="/#deals">DevCheap deal page</a> may be partner/affiliate links, in which case the deal page carries our full disclosure. External "visit" links open the provider's site directly. Ease scores and rate limits reflect our last verification pass and drift over time — always confirm on the provider's site before relying on a free tier in production. Last verified Dec 28, 2026.
       </p>
     </main>
 

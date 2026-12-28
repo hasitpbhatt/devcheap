@@ -238,6 +238,78 @@
       cursor: not-allowed;
       font-weight: 500;
     }
+    .sidebar-btn-auto {
+      border-style: dashed;
+      cursor: default;
+      opacity: 0.85;
+      font-family: inherit;
+    }
+    .claim-feedback {
+      margin: 4px 0 10px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: rgba(48, 209, 88, 0.1);
+      border-left: 3px solid var(--green);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .claim-safety {
+      margin: 4px 0 14px;
+      color: var(--text-tertiary);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .report-box {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .report-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .report-panel { margin-top: 12px; }
+    .report-field {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .report-field select, .report-field textarea, .report-field input {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .report-submit {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .report-status { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+    .report-status--success { color: var(--green); }
+    .report-status--error { color: var(--red); }
     .meta-list {
       display: flex;
       flex-direction: column;
@@ -410,6 +482,7 @@
         </a>
         <div class="nav-links">
           <a href="../../#deals" class="nav-link">All Deals</a>
+          <a href="../../how-verification-works/" class="nav-link">How verification works</a>
           <a href="../../#newsletter" class="nav-link">Newsletter</a>
           <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
             <svg class="icon icon-moon" width="18" height="18" style="display:none"><use href="/images/icons.svg#icon-moon"/></svg>
@@ -462,8 +535,18 @@
             
             {{DEAL_CLAIM_BUTTON}}
             {{DEAL_COUPON_BUTTON}}{{DEAL_ACCESS_NOTE}}
+            <p id="claim-feedback" class="claim-feedback" role="status" aria-live="polite" hidden></p>
+            <p class="claim-safety">&ldquo;Go to offer&rdquo; opens the provider&rsquo;s site in a new tab. You&rsquo;ll finish signup there &mdash; DevCheap never asks for card or payment details.</p>
 
             <div class="meta-list">
+              <div class="meta-item">
+                <span class="meta-label">Rating</span>
+                <span class="meta-val">{{DEAL_RATING}}</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Last verified</span>
+                <span class="meta-val">{{DEAL_VERIFIED}}</span>
+              </div>
               <div class="meta-item">
                 <span class="meta-label">Status</span>
                 <span class="meta-val" style="color:{{DEAL_STATUS_COLOR}}">{{DEAL_STATUS}}</span>
@@ -477,6 +560,29 @@
                 <div class="detail-tags">
                   {{DEAL_TAGS}}
                 </div>
+              </div>
+            </div>
+            <div class="report-box">
+              <button type="button" id="report-deal-toggle" class="report-toggle" aria-expanded="false" aria-controls="report-deal-panel">Report an issue with this deal</button>
+              <div id="report-deal-panel" class="report-panel" hidden>
+                <form id="report-deal-form" data-deal-id="{{DEAL_ID}}">
+                  <label class="report-field">What looks wrong?
+                    <select name="field">
+                      <option value="expiry">Offer expired or ended</option>
+                      <option value="offer">Eligibility or card requirement changed</option>
+                      <option value="price">Price or credit amount changed</option>
+                      <option value="code">Coupon code no longer works</option>
+                      <option value="url">Link is broken</option>
+                      <option value="description">Description is wrong</option>
+                      <option value="other">Something else</option>
+                    </select></label>
+                  <label class="report-field">Details
+                    <textarea name="detail" rows="3" minlength="4" required placeholder="What changed, and where did you see it?"></textarea></label>
+                  <label class="report-field">Correct value (optional)
+                    <input type="text" name="reported_value" placeholder="e.g. $50 credit, or no card needed"></label>
+                  <button type="submit" class="report-submit">Send report</button>
+                  <p id="report-deal-status" class="report-status" role="status" aria-live="polite" hidden></p>
+                </form>
               </div>
             </div>
           </div>
@@ -525,6 +631,9 @@
         </div>
         <div class="footer-links">
           <a href="https://github.com/hasitpbhatt/devcheap" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="../../how-verification-works/" class="footer-link">How verification works</a>
+          <a href="../../disclosure/" class="footer-link">Disclosure</a>
+          <a href="mailto:hi@devcheap.page" class="footer-link">Contact</a>
           <a href="../../#newsletter" class="footer-link">Newsletter</a>
         </div>
       </div>
@@ -533,6 +642,7 @@
   </div>
 
 <script type="module" src="../../js/detail-page.js"></script>
+<script src="../../js/report-deal.js"></script>
 <script>
   document.querySelectorAll('.faq-question').forEach(btn => {
     btn.addEventListener('click', () => {

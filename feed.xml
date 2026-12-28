@@ -6,7 +6,7 @@
     <description>Verified deals on APIs, hosting, databases, and AI tools. Free credits, lifetime discounts, and limited offers curated weekly. Some links are affiliate links (disclosed at https://devcheap.click/disclosure/).</description>
     <copyright>DevCheap. Some links are affiliate links.</copyright>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 06:19:11 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:00:33 GMT</lastBuildDate>
     <atom:link href="https://devcheap.click/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>AI21 Studio — $10 Free Credits (7-Day Trial)</title>
@@ -233,14 +233,6 @@
       <category>Auth</category>
     </item>
     <item>
-      <title>ClickUp — 20% Off Workspace Plans</title>
-      <link>https://devcheap.click/deals/clickup/</link>
-      <description>20% off workspaces — saves $100+/year on project management All-in-one productivity platform with docs, sprints, goals, and AI-powered project management.</description>
-      <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">clickup</guid>
-      <category>Developer Tools</category>
-    </item>
-    <item>
       <title>Cloudflare — Free Tier (CDN, Workers, Pages, D1, R2)</title>
       <link>https://devcheap.click/deals/cloudflare/</link>
       <description>Free CDN + Workers + Pages + D1 + R2 — saves $200+/mo vs. AWS Free CDN, DDoS protection, serverless Workers, Pages hosting, D1 database, and R2 storage — unlimited bandwidth on the free plan and 100,000 Workers requests per day.</description>
@@ -262,7 +254,7 @@
       <description>Cheapest domain registration available — pay exact registry cost with no markup, free WHOIS privacy Domain registration with zero markup — you pay only the wholesale registry cost plus ICANN fee. No hidden fees, no renewal surprises, no upsells. Free WHOIS privacy redaction, free DNSSEC, and Cloudflare DNS management. Typical .com domains around $9.15/year.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">cloudflare-registrar</guid>
-      <category>Domains &amp; Hosting</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Cloudflare Workers AI — 10,000 Neurons/Day Free</title>
@@ -406,7 +398,7 @@
       <description>1 month free DeepLearning.AI Pro — full AI course catalog with labs and projects, use code AMDAIDEV22 DeepLearning.AI Pro membership gives you full access to the complete course catalog including hands-on labs, projects, and expert-led content. Get 1 month free exclusively through the AMD AI Developer Program. Code works for new DeepLearning.AI Pro members. Must join the free AMD AI Developer Pro...</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">deeplearning-ai</guid>
-      <category>AI</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>DigitalOcean — $200 Free Credits (60 days)</title>
@@ -470,7 +462,7 @@
       <description>Free AI presentation and doc creation — no credit card needed, 10 cards per prompt AI-powered presentation, document, and webpage creator with free tier. No credit card needed.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">gamma</guid>
-      <category>AI</category>
+      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>GitHub — Free for Public Repos</title>
@@ -622,7 +614,7 @@
       <description>93% off hosting + free domain — cheapest entry point for new projects Web hosting, domains, VPS, and cloud solutions from a global provider. Deep discounts on hosting plans.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">ionos</guid>
-      <category>Domains &amp; Hosting</category>
+      <category>Hosting &amp; Cloud</category>
     </item>
     <item>
       <title>Kong for Startups — Up to $100,000 Credits + 50% Off</title>
@@ -1161,9 +1153,9 @@
       <category>Hosting &amp; Cloud</category>
     </item>
     <item>
-      <title>Vultr — $100 Free Credit (New Customers)</title>
+      <title>Vultr — $300 Free Credit (New Customers)</title>
       <link>https://devcheap.click/deals/vultr/</link>
-      <description>$100 free credit — deploy bare metal or GPU instances to evaluate performance Global cloud infrastructure with bare metal, GPU instances, object storage, and 33 data center regions.</description>
+      <description>$300 new-customer credit with code FLY300VULTR — expires 30 days after activation; select products only Global cloud infrastructure with bare metal, GPU instances, object storage, and 33 data center regions. Vultr lists several new-customer promo codes on its coupons page (currently $200–$300); the credit expires 30 days after activation, applies to select products only, and requires a linked card or PayPal to redeem.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">vultr</guid>
       <category>Hosting &amp; Cloud</category>

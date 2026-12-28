@@ -56,7 +56,7 @@
   "cloudflare": [
     {
       "q": "Is Cloudflare actually free for developers?",
-      "a": "Yes. Cloudflare's free tier includes CDN, DDoS protection, Workers (100,000 requests/day), Pages (unlimited sites), D1 database, R2 object storage (10GB), and Workers AI (10,000 neurons/day). No credit card required for the free tier. It saves developers $200+/month compared to equivalent AWS services."
+      "a": "Yes. Cloudflare's free tier includes CDN, DDoS protection, Workers (100,000 requests/day), Pages (unlimited sites), D1 database, R2 object storage (10GB), and Workers AI (10,000 neurons/day). Our catalog has not confirmed whether a card is asked for at signup, so check the current signup flow before you rely on it. It saves developers $200+/month compared to equivalent AWS services."
     },
     {
       "q": "What are the limitations of Cloudflare's free tier?",
@@ -64,7 +64,7 @@
     },
     {
       "q": "Does Cloudflare Workers AI require a credit card?",
-      "a": "No. The free allocation of 10,000 neurons per day is available on the Workers Free plan with no credit card required. You only need to upgrade to Workers Paid ($0.011 per 1,000 additional neurons) if you exceed the daily free limit."
+      "a": "The free allocation of 10,000 neurons per day is available on the Workers Free plan. Our catalog has not confirmed whether a card is asked for at signup, so check the current signup flow. You only need to upgrade to Workers Paid ($0.011 per 1,000 additional neurons) if you exceed the daily free limit."
     }
   ],
   "cloudflare-for-startups": [

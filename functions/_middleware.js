@@ -22,7 +22,7 @@ const COMPARISON_CATEGORIES = Object.freeze({
   "google-tpu-research-cloud": "/category/gpu-compute/",
   "helicone": "/category/ai-and-llm/",
   "huggingface-free": "/category/gpu-compute/",
-  "ionos": "/category/domains-and-hosting/",
+  "ionos": "/category/hosting-and-cloud/",
   "kaggle-gpu": "/category/gpu-compute/",
   "langfuse": "/category/ai-and-llm/",
   "langsmith": "/category/ai-and-llm/",
@@ -46,6 +46,21 @@ const COMPARISON_CATEGORIES = Object.freeze({
   "vercel": "/category/hosting-and-cloud/",
   "vercel-oss": "/category/open-source-programs/"
 });
+
+// Pages are authored as UTF-8 (every HTML file declares <meta charset="utf-8">),
+// but if a response ever goes out as bare text/html without a charset,
+// HTTP's legacy default (ISO-8859-1) makes clients render em dashes and
+// euro signs as mojibake ("â€”"). Stamp charset=utf-8 on textual responses.
+function withUtf8Charset(response) {
+  if (!response) return response;
+  const contentType = response.headers.get('Content-Type') || '';
+  const isTextual = /text\/(html|markdown|plain|css|javascript)/i.test(contentType)
+    || /application\/(json|javascript|xml)/i.test(contentType);
+  if (!isTextual || /charset=/i.test(contentType)) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Content-Type', `${contentType}; charset=utf-8`);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
 
 function htmlToMarkdown(html) {
   // Extract main content area only — strip nav, newsletter, footer, etc.
@@ -118,6 +133,11 @@ function htmlToMarkdown(html) {
   md = md.replace(/&quot;/g, '"');
   md = md.replace(/&#039;/g, "'");
   md = md.replace(/&nbsp;/g, ' ');
+  md = md.replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(parseInt(hex, 16)));
+  md = md.replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)));
+  md = md.replaceAll('&mdash;', '—').replaceAll('&ndash;', '–').replaceAll('&euro;', '€')
+    .replaceAll('&lsquo;', '‘').replaceAll('&rsquo;', '’').replaceAll('&ldquo;', '“').replaceAll('&rdquo;', '”')
+    .replaceAll('&hellip;', '…').replaceAll('&rarr;', '→').replaceAll('&larr;', '←').replaceAll('&middot;', '·');
 
   // Clean up excessive whitespace
   md = md.replace(/[ \t]+\n/g, '\n');
@@ -141,8 +161,8 @@ export async function onRequest(context) {
   // Skip well-known routes, API routes, and non-HTML assets — let their own handlers serve them
   const skipPaths = ['/.well-known/', '/api/', '/data/', '/images/', '/css/', '/js/', '/auth.md'];
   if (skipPaths.some(p => url.pathname.startsWith(p))) {
-    if (next) return next(request);
-    return env.ASSETS.fetch(request);
+    if (next) return withUtf8Charset(await next(request));
+    return withUtf8Charset(await env.ASSETS.fetch(request));
   }
 
   // CORS preflight
@@ -155,26 +175,26 @@ export async function onRequest(context) {
   }
 
   if (request.method !== 'GET') {
-    if (next) return next(request);
-    return env.ASSETS.fetch(request);
+    if (next) return withUtf8Charset(await next(request));
+    return withUtf8Charset(await env.ASSETS.fetch(request));
   }
 
   // Serve HTML normally, except when agent requests markdown
   const wantsMarkdown = accept.includes('text/markdown') || accept.includes('text/x-markdown');
 
   if (!wantsMarkdown) {
-    if (next) return next(request);
-    return env.ASSETS.fetch(request);
+    if (next) return withUtf8Charset(await next(request));
+    return withUtf8Charset(await env.ASSETS.fetch(request));
   }
 
   try {
     const htmlReq = new Request(url, { headers: { 'Accept': 'text/html' } });
     const response = await env.ASSETS.fetch(htmlReq);
 
-    if (!response.ok) return response;
+    if (!response.ok) return withUtf8Charset(response);
 
     const contentType = response.headers.get('Content-Type') || '';
-    if (!contentType.includes('text/html')) return response;
+    if (!contentType.includes('text/html')) return withUtf8Charset(response);
 
     const html = await response.text();
     const markdown = htmlToMarkdown(html);
@@ -189,7 +209,7 @@ export async function onRequest(context) {
       }
     });
   } catch {
-    if (next) return next(request);
-    return env.ASSETS.fetch(request);
+    if (next) return withUtf8Charset(await next(request));
+    return withUtf8Charset(await env.ASSETS.fetch(request));
   }
 }

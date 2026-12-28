@@ -2,21 +2,26 @@
 
 > Curated deals, discounts, and free tiers for developers. Updated daily with verified listings across cloud, AI, DevOps, databases, and more.
 
-DevCheap tracks **367 active deals** across **26 categories** (**383 cataloged entries including retired history**). Every deal is manually reviewed, rated (1-10), and categorized. All deals include pricing, expiration dates, coupon codes, and affiliate tracking where available.
+DevCheap tracks **366 active deals** across **24 categories** (**383 cataloged entries**). Catalog math: active = **46 featured** (homepage shortlist) + **320 archived** (still active, not shortlisted); the remaining **17** cataloged entries are not live (retired, paused, or unverified) and keep their detail pages for history. Every deal is manually reviewed, rated (1-10), and categorized. Deals carry pricing, expiration dates where they apply, and coupon codes where the provider offers one (otherwise the discount applies via the offer link — no code needed).
 
 ## Featured
 - [Homepage — Browse All Deals](https://devcheap.click/): All active deals with filtering, search, and pagination
-- [Archive — Expired & Lower-Rated Deals](https://devcheap.click/archive.html): Historical deals kept for reference
+- [Archive — Still-active deals below the featured shortlist](https://devcheap.click/archive.html): Active but not shortlisted on the homepage (lower-rated or program-gated); still claimable, check eligibility and expiry
+- [How verification works](https://devcheap.click/how-verification-works/): What "verified" means, catalog definitions (active / featured / archived / retired), and how to report a wrong deal
+- [Plain-JSON deal dataset](https://devcheap.click/data/deals.json): Same catalog as the JSONL above, as a plain JSON array
 - [Raw Deal Data (JSONL)](https://devcheap.click/data/deals.jsonl): Full dataset, including retired history, for programmatic consumption
 
 ## Quick Stats
-- Active deals: **367**
-- Cataloged deals (including retired): **383**
-- Categories: **26**
+- Active deals (status active, not expired): **366**
+- Featured shortlist (homepage default grid; rating ≥ 8.0 or affiliate, excluding program-only deals): **46**
+- Archived deals (active but not shortlisted — still claimable): **320**
+- Not-live cataloged entries (retired: 15, paused: 1, unverified: 1): **17**
+- Cataloged deals total (= featured + archived + not-live): **383**
+- Categories (with active deals): **24**
 - Top-rated active deals (≥ 8.0): **56**
-- Expired catalog entries: **8**
-- Active pricing: free: 340, paid: 16, trial: 11
-- Last updated: 2026-12-26
+- Catalog entries past their expires date (all already retired): **8**
+- Active pricing: free: 340, paid: 15, trial: 11
+- Last updated: 2026-12-28
 
 ## Top Deals
 - [GitHub Student Developer Pack](https://education.github.com/pack) — The anchor student bundle. Verified students get GitHub Copilot, 1TB of storage, $200 in DigitalOcean credit, a free .TE… [rating: 9] [free] (no expiry) — [Details](https://devcheap.click/deals/github-student-pack/)
@@ -36,10 +41,10 @@ DevCheap tracks **367 active deals** across **26 categories** (**383 cataloged e
 - [RunPod Startup Program](https://www.runpod.io/startup-program) — Tiered GPU credits decided by how much the company has raised and whether it is VC-backed: Starter for teams under $1M r… [rating: 8.4] [free] (no expiry) — [Details](https://devcheap.click/deals/runpod-startup-program/)
 
 ## Categories
-- **AI & LLM** (57 deals, free: 53, trial: 4) — [Langfuse](https://devcheap.click/deals/langfuse/) [rating: 8.5, free]; [Anthropic Claude for Startups](https://devcheap.click/deals/anthropic-claude-startups/) [rating: 8.2, free]; [OpenAI Startup Credits](https://devcheap.click/deals/openai-startup-credits/) [rating: 8.2, free]
-- **Developer Tools** (55 deals, free: 52, paid: 2, trial: 1) — [Postman](https://devcheap.click/deals/postman-free/) [rating: 8.5, free]; [LaunchDarkly](https://devcheap.click/deals/launchdarkly/) [rating: 8.4, free]; [StackBlitz](https://devcheap.click/deals/stackblitz-free/) [rating: 8.2, free]
+- **AI & LLM** (59 deals, free: 55, trial: 4) — [Gamma](https://devcheap.click/deals/gamma/) [rating: 8.5, free]; [Langfuse](https://devcheap.click/deals/langfuse/) [rating: 8.5, free]; [Anthropic Claude for Startups](https://devcheap.click/deals/anthropic-claude-startups/) [rating: 8.2, free]
+- **Developer Tools** (54 deals, free: 52, paid: 1, trial: 1) — [Postman](https://devcheap.click/deals/postman-free/) [rating: 8.5, free]; [LaunchDarkly](https://devcheap.click/deals/launchdarkly/) [rating: 8.4, free]; [StackBlitz](https://devcheap.click/deals/stackblitz-free/) [rating: 8.2, free]
 - **Database** (43 deals, free: 39, paid: 2, trial: 2) — [Neon Startup Credits](https://devcheap.click/deals/neon-startup-credits/) [rating: 8.3, free]; [Supabase](https://devcheap.click/deals/supabase/) [rating: 8.2, free]; [Turbopuffer for Startups](https://devcheap.click/deals/turbopuffer-startup-credits/) [rating: 8.2, free]
-- **Hosting & Cloud** (35 deals, free: 34, paid: 1) — [Netlify](https://devcheap.click/deals/netlify/) [rating: 8.4, free]; [Cloudflare](https://devcheap.click/deals/cloudflare/) [rating: 8.1, free]; [Render for Startups](https://devcheap.click/deals/render-startups/) [rating: 8.1, free]
+- **Hosting & Cloud** (37 deals, free: 35, paid: 2) — [Netlify](https://devcheap.click/deals/netlify/) [rating: 8.4, free]; [Cloudflare](https://devcheap.click/deals/cloudflare/) [rating: 8.1, free]; [Render for Startups](https://devcheap.click/deals/render-startups/) [rating: 8.1, free]
 - **Monitoring** (19 deals, free: 18, trial: 1) — [Sentry](https://devcheap.click/deals/sentry-free/) [rating: 8.2, free]; [Langfuse Research Fast Grant](https://devcheap.click/deals/langfuse-research-fast-grant/) [rating: 7.8, free]; [Axiom](https://devcheap.click/deals/axiom/) [rating: 7.8, free]
 - **Open Source Programs** (16 deals, free: 16) — [SignPath Foundation](https://devcheap.click/deals/signpath-foundation/) [rating: 8.4, free]; [Read the Docs Community](https://devcheap.click/deals/read-the-docs-community/) [rating: 8.3, free]; [Vercel for Open Source](https://devcheap.click/deals/vercel-oss/) [rating: 8.1, free]
 - **GPU Compute** (15 deals, free: 10, paid: 4, trial: 1) — [Google TPU Research Cloud](https://devcheap.click/deals/google-tpu-research-cloud/) [rating: 8.8, free]; [EuroHPC AI Factories](https://devcheap.click/deals/eurohpc-ai-factories/) [rating: 8.6, free]; [Kaggle GPU Quota](https://devcheap.click/deals/kaggle-gpu/) [rating: 8.4, free]
@@ -59,8 +64,6 @@ DevCheap tracks **367 active deals** across **26 categories** (**383 cataloged e
 - **Testing & QA** (3 deals, free: 3) — [Cypress](https://devcheap.click/deals/cypress/) [rating: 7.5, free]; [Qase](https://devcheap.click/deals/qase-test-management/) [rating: 7.4, free]; [BrowserStack](https://devcheap.click/deals/browserstack/) [rating: 7.1, free]
 - **Media & Images** (3 deals, free: 3) — [Sightengine](https://devcheap.click/deals/sightengine/) [rating: 7.2, free]; [ImageKit](https://devcheap.click/deals/imagekit/) [rating: 7, free]; [Cloudinary](https://devcheap.click/deals/cloudinary/) [rating: 6.9, free]
 - **Customer Support** (3 deals, free: 3) — [Slack](https://devcheap.click/deals/slack-free/) [rating: 7.8, free]; [Intercom Early Stage](https://devcheap.click/deals/intercom-early-stage/) [rating: 7.3, free]; [Zendesk](https://devcheap.click/deals/zendesk/) [rating: 6, free]
-- **Domains & Hosting** (2 deals, paid: 1, free: 1) — [Cloudflare Registrar](https://devcheap.click/deals/cloudflare-registrar/) [rating: 7.5, paid]; [IONOS](https://devcheap.click/deals/ionos/) [rating: 6.5, free]
-- **AI** (2 deals, free: 2) — [Gamma](https://devcheap.click/deals/gamma/) [rating: 8.5, free]; [DeepLearning.AI](https://devcheap.click/deals/deeplearning-ai/) [rating: 7.5, free]
 - **Sales & Marketing** (1 deals, free: 1) — [Tenjin](https://devcheap.click/deals/tenjin/) [rating: 6.5, free]
 
 ## Alternatives
@@ -69,13 +72,13 @@ Alternative picks for popular tools — each links to a curated page of verified
 - [Google TPU Research Cloud Alternatives](https://devcheap.click/alternatives/google-tpu-research-cloud/): 14 comparable GPU Compute deals with verified pricing
 - [JetBrains Educational Licenses Alternatives](https://devcheap.click/alternatives/jetbrains-educational-licenses/): 11 comparable Students & Education deals with verified pricing
 - [EuroHPC AI Factories Alternatives](https://devcheap.click/alternatives/eurohpc-ai-factories/): 14 comparable GPU Compute deals with verified pricing
-- [Gamma Alternatives](https://devcheap.click/alternatives/gamma/): 1 comparable AI deals with verified pricing
+- [Gamma Alternatives](https://devcheap.click/alternatives/gamma/): 58 comparable AI & LLM deals with verified pricing
 - [Notion Alternatives](https://devcheap.click/alternatives/notion/): 5 comparable Productivity deals with verified pricing
-- [Postman Alternatives](https://devcheap.click/alternatives/postman/): 54 comparable Developer Tools deals with verified pricing
-- [Langfuse Alternatives](https://devcheap.click/alternatives/langfuse/): 56 comparable AI & LLM deals with verified pricing
+- [Postman Alternatives](https://devcheap.click/alternatives/postman/): 53 comparable Developer Tools deals with verified pricing
+- [Langfuse Alternatives](https://devcheap.click/alternatives/langfuse/): 58 comparable AI & LLM deals with verified pricing
 - [Figma Alternatives](https://devcheap.click/alternatives/figma/): 6 comparable Design & Collaboration deals with verified pricing
-- [LaunchDarkly Alternatives](https://devcheap.click/alternatives/launchdarkly/): 54 comparable Developer Tools deals with verified pricing
-- [Netlify Alternatives](https://devcheap.click/alternatives/netlify/): 34 comparable Hosting & Cloud deals with verified pricing
+- [LaunchDarkly Alternatives](https://devcheap.click/alternatives/launchdarkly/): 53 comparable Developer Tools deals with verified pricing
+- [Netlify Alternatives](https://devcheap.click/alternatives/netlify/): 36 comparable Hosting & Cloud deals with verified pricing
 - [Azure for Students Alternatives](https://devcheap.click/alternatives/azure-for-students/): 11 comparable Students & Education deals with verified pricing
 - [Kaggle GPU Quota Alternatives](https://devcheap.click/alternatives/kaggle-gpu-quota/): 14 comparable GPU Compute deals with verified pricing
 - [RevenueCat Alternatives](https://devcheap.click/alternatives/revenuecat/): 8 comparable APIs & Payments deals with verified pricing
@@ -86,8 +89,8 @@ Alternative picks for popular tools — each links to a curated page of verified
 - [n8n Alternatives](https://devcheap.click/alternatives/n8n/): 8 comparable Self-Hosted Tools deals with verified pricing
 - [Nebius for Startups Alternatives](https://devcheap.click/alternatives/nebius-for-startups/): 14 comparable GPU Compute deals with verified pricing
 - [Read the Docs Community Alternatives](https://devcheap.click/alternatives/read-the-docs-community/): 15 comparable Open Source Programs deals with verified pricing
-- [Anthropic Claude for Startups Alternatives](https://devcheap.click/alternatives/anthropic-claude-for-startups/): 56 comparable AI & LLM deals with verified pricing
-- [OpenAI Startup Credits Alternatives](https://devcheap.click/alternatives/openai-startup-credits/): 56 comparable AI & LLM deals with verified pricing
+- [Anthropic Claude for Startups Alternatives](https://devcheap.click/alternatives/anthropic-claude-for-startups/): 58 comparable AI & LLM deals with verified pricing
+- [OpenAI Startup Credits Alternatives](https://devcheap.click/alternatives/openai-startup-credits/): 58 comparable AI & LLM deals with verified pricing
 - [PostHog Alternatives](https://devcheap.click/alternatives/posthog/): 8 comparable Web Analytics deals with verified pricing
 - [Supabase Alternatives](https://devcheap.click/alternatives/supabase/): 42 comparable Database deals with verified pricing
 
@@ -113,9 +116,10 @@ A directory of LLM, image, speech, and embedding API providers ranked by an Ease
 ## How to Use This Site
 - **Browse**: Visit the [homepage](https://devcheap.click/) to see all active deals. Use category buttons and search to filter.
 - **Detail pages**: Each deal has a dedicated page at `https://devcheap.click/deals/{id}/` with full description, pricing, coupon code, and affiliate tracking.
-- **Coupon codes**: If a deal has a coupon code, it is shown on the detail page. Click "Copy Code" to copy it to clipboard.
+- **Coupon codes**: If a deal has a coupon code, it is shown on the detail page. Click "Copy code" and you will see a "Copied: CODE" confirmation.
 - **Affiliate links**: Some deals use affiliate links (marked with tracking_id) to support the site. These are always disclosed.
-- **Ratings**: Each deal is rated 1-10. Deals ≥ 8.0 are featured on the homepage. Deals < 8.0 are moved to the [archive](https://devcheap.click/archive.html).
+- **Ratings**: Each deal is rated 1-10 (shown on every card and detail page; see the [rating rubric](https://devcheap.click/rating-rubric/)). Active deals rated ≥ 8.0 — plus affiliate deals — are in the homepage featured shortlist, unless they are program-only (startup/student/accelerator), which live under [startup programs](https://devcheap.click/startup-programs/). Other active deals are [archived](https://devcheap.click/archive.html) but still claimable. Retired deals keep their detail pages for history and are not claimable.
+- **Verification**: Detail pages show when terms were last checked and link the provider source where recorded. See [How verification works](https://devcheap.click/how-verification-works/) for what "verified" does and does not guarantee, and use the "Report an issue" form on any deal page to flag expired offers or wrong gates.
 - **RSS**: Subscribe to [feed.xml](https://devcheap.click/feed.xml) for deal updates.
 - **Data access**: Full dataset at [data/deals.jsonl](https://devcheap.click/data/deals.jsonl) (one JSON object per line).
 - **Affiliate disclosure**: Some links are affiliate links. See the [affiliate disclosure page](https://devcheap.click/disclosure/) for the full list of partners and editorial policy.
@@ -128,7 +132,7 @@ A directory of LLM, image, speech, and embedding API providers ranked by an Ease
 
 ## About
 - **Site**: [devcheap.click](https://devcheap.click/)
-- **Deal count**: 367 active; 383 cataloged
-- **Categories**: 26
+- **Deal count**: 366 active (46 featured + 320 archived); 17 not-live (retired: 15, paused: 1, unverified: 1); 383 cataloged total
+- **Categories**: 24
 - **Content**: Deals are added and updated continuously. Each deal has a dedicated detail page with description, pricing, coupon code, and affiliate link.
 - **Pricing types**: free, paid, trial

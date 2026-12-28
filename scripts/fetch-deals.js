@@ -86,7 +86,7 @@ const newDeals = [
   {
     id: 'ionos',
     name: 'IONOS',
-    category: 'Domains & Hosting',
+    category: 'Hosting & Cloud',
     deal: '93% OFF All Hosting Plans + Free Domain',
     code: 'IONOS93',
     url: 'https://www.ionos.com',
@@ -138,7 +138,7 @@ const newDeals = [
   {
     id: 'siteground',
     name: 'SiteGround',
-    category: 'Domains & Hosting',
+    category: 'Hosting & Cloud',
     deal: '75% OFF Web Hosting Plans',
     code: 'SITEGROUND75',
     url: 'https://www.siteground.com',

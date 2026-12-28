@@ -766,3 +766,9 @@
 /deals/supabase/vs/* /category/database/ 301
 /deals/vercel/vs/* /category/hosting-and-cloud/ 301
 /deals/vercel-oss/vs/* /category/open-source-programs/ 301
+
+# Categories merged into broader buckets (AI -> AI & LLM, Domains & Hosting -> Hosting & Cloud).
+/category/ai/ /category/ai-and-llm/ 301
+/category/ai /category/ai-and-llm/ 301
+/category/domains-and-hosting/ /category/hosting-and-cloud/ 301
+/category/domains-and-hosting /category/hosting-and-cloud/ 301

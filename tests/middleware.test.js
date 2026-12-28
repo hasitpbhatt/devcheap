@@ -10,13 +10,13 @@ function loadMiddleware() {
   return fn(module, module.exports);
 }
 
-function mockContext({ accept, method = 'GET', url = 'https://devcheap.click/', html = '<!DOCTYPE html><html><head><title>DevCheap</title></head><body><h1>Deals</h1><p>$200 free credits</p></body></html>' }) {
+function mockContext({ accept, method = 'GET', url = 'https://devcheap.click/', contentType = 'text/html; charset=utf-8', html = '<!DOCTYPE html><html><head><title>DevCheap</title></head><body><h1>Deals</h1><p>$200 free credits</p></body></html>' }) {
   const headers = new Headers();
   if (accept) headers.set('Accept', accept);
   const request = new Request(url, { method, headers });
   const response = new Response(html, {
     status: 200,
-    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+    headers: { 'Content-Type': contentType },
   });
   const env = {
     ASSETS: { fetch: async () => response },
@@ -107,6 +107,24 @@ describe('middleware content negotiation', () => {
       await onRequest(c);
       expect(c.next).toHaveBeenCalled();
     }
+  });
+
+  it('stamps charset=utf-8 on HTML responses that arrive without one (mojibake guard)', async () => {
+    const { onRequest } = loadMiddleware();
+    const ctx = mockContext({ accept: 'text/html', contentType: 'text/html' });
+    const res = await onRequest(ctx);
+    expect(res.headers.get('Content-Type')).toContain('charset=utf-8');
+  });
+
+  it('decodes named and numeric HTML entities in markdown output', async () => {
+    const { onRequest } = loadMiddleware();
+    const ctx = mockContext({ accept: 'text/markdown', html: '<html><body><h1>Deals &mdash; \u20ac100 credits &#8212; now</h1><p>Save &euro;50 &hellip;</p></body></html>' });
+    const res = await onRequest(ctx);
+    const body = await res.text();
+    expect(body).toContain('—');
+    expect(body).toContain('€');
+    expect(body).not.toContain('&mdash;');
+    expect(body).not.toContain('&#8212;');
   });
 
   it('strips nav, newsletter, and footer from markdown output', async () => {

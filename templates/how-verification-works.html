@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="https://devcheap.click/how-verification-works/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme:dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
+  <title>How Verification Works — DevCheap</title>
+  <meta name="description" content="What “verified” means on DevCheap: terms checked against the provider's own pages, dated on every deal page, with catalog definitions for active, featured, archived, and retired deals.">
+  <meta property="og:title" content="How Verification Works — DevCheap">
+  <meta property="og:description" content="What “verified” means, what it does not guarantee, and how the active / featured / archived / retired counts fit together.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://devcheap.click/how-verification-works/">
+  <meta property="og:site_name" content="DevCheap">
+  <meta property="og:image" content="https://devcheap.click/images/og-image.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How Verification Works — DevCheap">
+  <meta name="twitter:description" content="What “verified” means, what it does not guarantee, and how the catalog counts fit together.">
+  <meta name="twitter:image" content="https://devcheap.click/images/og-image.svg">
+  <link rel="stylesheet" href="/css/style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9QV2CZSZP4"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-9QV2CZSZP4');</script>
+  <style>
+    .hv-page { padding-top: var(--nav-height); min-height: 100vh; display: flex; flex-direction: column; }
+    .hv-page main { flex: 1; max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; width: 100%; box-sizing: border-box; }
+    .hv-page h1 { font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.15; margin-bottom: 14px; color: var(--text); }
+    .hv-page h2 { font-size: 21px; font-weight: 700; margin: 36px 0 10px; color: var(--text); letter-spacing: -0.3px; }
+    .hv-page p, .hv-page li { font-size: 15px; color: var(--text-secondary); line-height: 1.7; }
+    .hv-page p { margin-bottom: 14px; }
+    .hv-page ul { margin: 0 0 14px; padding-left: 22px; }
+    .hv-page li { margin-bottom: 6px; }
+    .hv-page a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+    .hv-page a:hover { color: var(--accent-hover); }
+    .hv-meta { font-size: 13px; color: var(--text-tertiary); margin-bottom: 28px; }
+    .hv-counts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 18px 0 8px; }
+    @media (max-width: 560px) { .hv-counts { grid-template-columns: 1fr; } }
+    .hv-count { border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); padding: 16px 18px; }
+    .hv-count strong { display: block; font-size: 26px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+    .hv-count span { font-size: 13px; color: var(--text-secondary); line-height: 1.5; display: block; margin-top: 4px; }
+    .breadcrumb { font-size: 13px; font-weight: 500; color: var(--text-tertiary); margin-bottom: 24px; }
+    .breadcrumb a { color: var(--text-secondary); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--accent); }
+    .breadcrumb .sep { margin: 0 8px; color: var(--text-tertiary); }
+  </style>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7046934020222763"
+     crossorigin="anonymous"></script>
+</head>
+<body>
+  <div class="hv-page">
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a href="/" class="nav-logo"><span class="nav-logo-badge">devcheap</span></a>
+        <div class="nav-links">
+          <a href="/#deals" class="nav-link">All Deals</a>
+          <a href="/llm-providers/" class="nav-link">LLM Providers</a>
+          <a href="/#newsletter" class="nav-link">Newsletter</a>
+          <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
+            <svg class="icon icon-moon" width="18" height="18" style="display:none"><use href="/images/icons.svg#icon-moon"/></svg>
+            <svg class="icon icon-sun" width="18" height="18"><use href="/images/icons.svg#icon-sun"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <div class="breadcrumb">
+        <a href="/">Home</a><span class="sep">/</span><span>How verification works</span>
+      </div>
+      <h1>How verification works</h1>
+      <p class="hv-meta">Last updated: {{LAST_UPDATED}}</p>
+
+      <p>“Verified” on DevCheap means a human-readable claim with a source and a date behind it — not a guarantee that an offer will work when you sign up. This page explains exactly what we check, what we don’t, and how the catalog counts fit together.</p>
+
+      <h2>What “verified” means</h2>
+      <ul>
+        <li><strong>Terms checked against the provider’s own page.</strong> The amount, expiry, and eligibility notes on a deal come from the provider’s pricing, free-tier, or program page — the “source of truth” linked from the deal’s Eligibility &amp; access section. Not from a press release or a competitor’s roundup.</li>
+        <li><strong>Dated, on every deal page.</strong> Each detail page shows “Last verified” with the date we last checked the terms where we recorded one. If no date is recorded yet, it says so plainly — we would rather show “not recorded” than invent a date.</li>
+        <li><strong>Rated 1–10, in the open.</strong> Every card and detail page shows the deal’s score out of 10. The <a href="/rating-rubric/">rating rubric</a> documents the six factors and weights behind the score. Affiliate status never changes a rating.</li>
+        <li><strong>Gates stay unknown until known.</strong> Card, phone, and KYC badges only appear when we have established them. “Card requirement not confirmed” means we haven’t verified it — not that you won’t be asked.</li>
+      </ul>
+
+      <h2>What we do not guarantee</h2>
+      <p>Providers change offers without telling anyone. A credit can shrink, a free tier can gain a card gate, and a program can close between our checks. Always confirm the amount, expiry, and eligibility on the provider’s site before you build on an offer — especially before depending on startup credits or free tiers in production. Archived deals (below) may still work, but they sit outside the weekly shortlist for a reason: check them with extra care.</p>
+
+      <h2>The catalog numbers, defined</h2>
+      <p>Three buckets partition the whole catalog, and every count on the site uses these definitions:</p>
+      <div class="hv-counts">
+        <div class="hv-count"><strong>{{ACTIVE_COUNT}}</strong><span><strong>Active</strong> — live right now: status active and not past expiry. These are the deals you can claim.</span></div>
+        <div class="hv-count"><strong>{{FEATURED_COUNT}}</strong><span><strong>Featured</strong> — the homepage shortlist: active deals rated 8.0+ (or affiliate), excluding program-only deals. This is the default grid.</span></div>
+        <div class="hv-count"><strong>{{ARCHIVED_COUNT}}</strong><span><strong>Archived</strong> — still active and claimable, but not shortlisted: rated below 8.0, or gated to a startup, student, or accelerator program. Listed on the <a href="/archive.html">archive page</a> and via “Show all active deals”.</span></div>
+        <div class="hv-count"><strong>{{NOT_LIVE_COUNT}}</strong><span><strong>Retired / paused / unverified</strong> — no longer claimable (or terms not yet re-checked). Their detail pages stay up for history and inbound links, clearly badged, but they are not listed as live deals.</span></div>
+      </div>
+      <p>Active = Featured + Archived. Cataloged total: <strong>{{CATALOG_TOTAL}}</strong> entries (everything above, including history).</p>
+
+      <h2>“Go to offer”, codes, and affiliate links</h2>
+      <p>Every card separates the three actions that used to blur together: <strong>Go to offer ↗</strong> opens the provider’s site in a new tab — you always finish signup there, and DevCheap never asks for card or payment details. <strong>Copy code</strong> copies a coupon code when the provider requires one; <strong>No code needed</strong> means the discount applies automatically via the offer link. <strong>View details</strong> opens the deal page with full terms and FAQs.</p>
+      <p>Some offer links are affiliate links (badged “Affiliate” on the card). If you sign up through one, the provider may pay us a commission at no extra cost to you. The full partner list and editorial policy are on our <a href="/disclosure/">disclosure page</a>, and every affiliate link is listed on the <a href="/transparency/">transparency ledger</a>. “Affiliate partners” in the hero stats counts exactly those deals.</p>
+
+      <h2>Spot something wrong? Tell us</h2>
+      <p>Every deal page has a <strong>“Report an issue with this deal”</strong> form — for an expired offer, a new card requirement, a changed amount, a dead code, or a broken link. A human reads every report and updates the page when the offer changes. You can also reach us any time:</p>
+      <ul>
+        <li>Email: <a href="mailto:hi@devcheap.page">hi@devcheap.page</a> (suggest a deal, ask a question, flag a problem)</li>
+        <li>GitHub: <a href="https://github.com/hasitpbhatt/devcheap">github.com/hasitpbhatt/devcheap</a> issues</li>
+      </ul>
+      <p>Prefer to check the raw catalog yourself? It is published as <a href="/data/deals.jsonl">data/deals.jsonl</a> and <a href="/data/deals.json">data/deals.json</a>, and summarized for machines in <a href="/llms.txt">llms.txt</a>.</p>
+    </main>
+    <footer class="footer" role="contentinfo" aria-label="Site footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="nav-logo-badge">devcheap</span>
+          <p class="footer-text">Verified developer deals, curated weekly.</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://github.com/hasitpbhatt/devcheap" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="/disclosure/" class="footer-link">Disclosure</a>
+          <a href="/transparency/" class="footer-link">Transparency</a>
+          <a href="mailto:hi@devcheap.page" class="footer-link">Contact</a>
+          <a href="/#newsletter" class="footer-link">Newsletter</a>
+        </div>
+      </div>
+      <p class="footer-disclosure">Some links on this page are affiliate links. DevCheap may earn a commission if you sign up through them, at no extra cost to you. <a href="/disclosure/">Read our full disclosure</a>.</p>
+    </footer>
+  </div>
+  <script src="/js/theme.js"></script>
+</body>
+</html>

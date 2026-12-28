@@ -14,8 +14,11 @@ Vary: Accept
 
 /data/deals.jsonl
 Access-Control-Allow-Origin: *
-Content-Type: application/jsonl+json
+Content-Type: application/jsonl+json; charset=utf-8
 
 /data/deals.json
 Access-Control-Allow-Origin: *
-Content-Type: application/json
+Content-Type: application/json; charset=utf-8
+
+/llms.txt
+Content-Type: text/plain; charset=utf-8

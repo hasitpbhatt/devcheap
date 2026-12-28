@@ -78,7 +78,7 @@ Your PR **must** include the following details in its description:
 ### Deal Submission Checklist:
 * `id`: Must be a unique, lowercase string (e.g. `supabase`).
 * `name`: The official brand/service name.
-* `category`: Must match a known catalog category. Current categories: Hosting & Cloud, Database, APIs & Email, APIs & Payments, APIs & Search, AI & LLM, Auth, Developer Tools, Monitoring, Domains & Hosting, Storage & Cloud, Security, Productivity, SEO, AI, Social Media, Customer Support, Sales & Marketing, Services, Design & Collaboration, Web Analytics, Media & Images, CI/CD, Testing & QA, Students & Education, Open Source Programs, GPU Compute, Startup Perks, Self-Hosted Tools.
+* `category`: Must match a known catalog category. Current categories: Hosting & Cloud, Database, APIs & Email, APIs & Payments, APIs & Search, AI & LLM, Auth, Developer Tools, Monitoring, Storage & Cloud, Security, Productivity, SEO, Social Media, Customer Support, Sales & Marketing, Services, Design & Collaboration, Web Analytics, Media & Images, CI/CD, Testing & QA, Students & Education, Open Source Programs, GPU Compute, Startup Perks, Self-Hosted Tools.
 * `deal`: Clear description of the value (e.g., `$100 Free Credit` or `20% Off Lifetime`).
 * `code`: Explicit coupon code, or `Automatic (Link)` if it applies automatically.
 * `url`: Direct signup link (no tracker-hijacked URLs).

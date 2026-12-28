@@ -4,7 +4,7 @@ let dealsData = [];
 const REPORT_EMAIL = 'hi@devcheap.page';
 var activeCategories = [];
 let searchTimeout = null;
-let activeFilters = { recommended: false, spotlight: false, expiringSoon: false, noExpiry: false, hasCoupon: false, free: false, trial: false, paid: false, lifetime: false };
+let activeFilters = { recommended: false, spotlight: false, expiringSoon: false, noExpiry: false, hasCoupon: false, automatic: false, free: false, trial: false, paid: false, lifetime: false };
 const EXPIRY_FILTER_KEYS = ['expiringSoon', 'noExpiry'];
 const PRICING_FILTER_KEYS = ['free', 'trial', 'paid', 'lifetime'];
 
@@ -18,13 +18,45 @@ const FEATURED_RATING_MIN = 8.0;
 let showArchive = false;
 
 function isFeatured(deal) {
-  // Affiliate deals are always featured regardless of rating, but only live
-  // offers belong in the default grid. Keep this in sync with build.js.
+  // Featured = homepage shortlist: live, not program-only, and affiliate or
+  // rating >= FEATURED_RATING_MIN. Keep in sync with isFeaturedDeal() in
+  // scripts/build.js. Program-only deals live on /startup-programs/ and in
+  // the archive view, never in the default grid.
   if (deal.status && deal.status !== 'active') return false;
   if (deal.expires && new Date(deal.expires).getTime() < Date.now()) return false;
+  if (deal.requiresProgram) return false;
   if (deal.has_affiliate) return true;
   const r = typeof deal.rating === 'number' ? deal.rating : 0;
   return r >= FEATURED_RATING_MIN;
+}
+
+// Active = status active (or unset) and not past its expiry date. Active
+// splits into Featured (above) + Archived (everything else active).
+function isActiveDeal(deal) {
+  if (deal.status && deal.status !== 'active') return false;
+  if (deal.expires && new Date(deal.expires).getTime() < Date.now()) return false;
+  return true;
+}
+
+function ratingBadge(deal) {
+  if (typeof deal.rating !== 'number') return '';
+  const label = deal.rating.toFixed(1);
+  return `<a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated ${label} out of 10. How we rate deals">★ ${label}/10</a>`;
+}
+
+function affiliateBadge(deal) {
+  if (!deal.has_affiliate) return '';
+  return '<span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>';
+}
+
+let ctaFeedbackTimer = null;
+function showCtaFeedback(message) {
+  const el = document.getElementById('cta-feedback');
+  if (!el) return;
+  el.textContent = message;
+  el.hidden = false;
+  if (ctaFeedbackTimer) clearTimeout(ctaFeedbackTimer);
+  ctaFeedbackTimer = setTimeout(() => { el.hidden = true; el.textContent = ''; }, 5000);
 }
 
 // Mirrors renderCardBadges()/gateBadges() in scripts/build.js. Only facts we
@@ -41,6 +73,9 @@ function dealCardBadges(deal) {
   const meta = CARD_STATUS_META[deal.status] || (deal.status ? { short: deal.status, cls: 'retired' } : null);
   if (meta && deal.status !== 'active') {
     out.push(`<span class="deal-card-tag-status deal-card-tag-status-${meta.cls}">${escapeHtml(meta.short)}</span>`);
+  }
+  if (deal.verification && deal.verification.verified_at) {
+    out.push(`<span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on ${escapeHtml(deal.verification.verified_at)}">Verified ${escapeHtml(deal.verification.verified_at)}</span>`);
   }
   const g = deal.gates || {};
   if (g.card === false) out.push('<span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span>');
@@ -271,24 +306,36 @@ function renderDeals() {
       return !(codeLower.includes('automatic') || codeLower.includes('link'));
     });
   }
+  if (activeFilters.automatic) {
+    filtered = filtered.filter(deal => {
+      const codeLower = String(deal.code || '').toLowerCase();
+      return codeLower.includes('automatic') || codeLower.includes('link');
+    });
+  }
   PRICING_FILTER_KEYS.forEach(k => {
     if (activeFilters[k]) filtered = filtered.filter(deal => deal.pricing === k);
   });
 
   if (!showArchive) {
     filtered = filtered.filter(deal => isFeatured(deal));
+  } else {
+    // Archive view = every still-active deal (featured + archived).
+    // Retired/paused/unverified deals stay off browse lists entirely.
+    filtered = filtered.filter(deal => isActiveDeal(deal));
   }
 
   if (countEl) {
     const start = (currentPage - 1) * PAGE_SIZE;
     const end = Math.min(start + PAGE_SIZE, filtered.length);
-    const scope = showArchive ? 'all deals' : 'featured deals';
+    const totalActive = dealsData.filter(isActiveDeal).length;
     if (filtered.length === 0) {
-      countEl.textContent = `0 ${scope}`;
+      countEl.textContent = `0 deals match — ${totalActive} active deals in the catalog`;
     } else if (start >= filtered.length) {
-      countEl.textContent = `${filtered.length} ${scope}`;
+      countEl.textContent = `${filtered.length} deals`;
+    } else if (showArchive) {
+      countEl.textContent = `Showing ${start + 1}–${end} of ${filtered.length} active deals (featured + archived)`;
     } else {
-      countEl.textContent = `Showing ${start + 1}–${end} of ${filtered.length} ${scope}`;
+      countEl.textContent = `Showing ${start + 1}–${end} of ${filtered.length} featured deals · ${totalActive} active total`;
     }
   }
 
@@ -303,6 +350,7 @@ function renderDeals() {
     if (activeFilters.expiringSoon) activeChips.push({ label: 'Expiring Soon', type: 'expiringSoon' });
     if (activeFilters.noExpiry) activeChips.push({ label: 'No Expiry', type: 'noExpiry' });
     if (activeFilters.hasCoupon) activeChips.push({ label: 'Coupons', type: 'hasCoupon' });
+    if (activeFilters.automatic) activeChips.push({ label: 'No code needed', type: 'automatic' });
     if (activeFilters.free) activeChips.push({ label: 'Free', type: 'free' });
     if (activeFilters.trial) activeChips.push({ label: 'Trial', type: 'trial' });
     if (activeFilters.paid) activeChips.push({ label: 'Paid', type: 'paid' });
@@ -349,11 +397,12 @@ function renderDeals() {
   const hasCode = String(code).trim() !== '';
 
     // No code means form/application deals — render no copy control at all.
+    // Automatic deals need no code: a plain note, not a dead disabled button.
     const couponBtn = !hasCode
       ? ''
       : isPromoAutomatic
-        ? `<button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg> ${code}</button>`
-        : `<button class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> Copy Code</button>`;
+        ? `<span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for ${escapeHtml(deal.name)} — the discount applies automatically">No code needed</span>`
+        : `<button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}" data-code="${escapeHtml(code)}" aria-label="Copy code ${escapeHtml(code)} for ${escapeHtml(deal.name)}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg> Copy code</button>`;
 
     const expiresHTML = deal.expires
       ? `<span class="deal-card-expires" data-expires="${escapeHtml(deal.expires)}">Expires ${escapeHtml(deal.expires)}</span>`
@@ -370,21 +419,23 @@ function renderDeals() {
     const badgesHTML = dealCardBadges(deal);
     const claimBtn = deal.status === 'retired'
       ? `<span class="deal-card-btn deal-card-btn-primary" aria-disabled="true" title="${escapeHtml(deal.name)} is retired and no longer accepting signups">No longer available</span>`
-      : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}">Claim Deal</a>`;
+      : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>`;
+    const detailsBtn = `<a href="/deals/${deal.id}/" class="deal-card-btn deal-card-btn-details" aria-label="View details for ${escapeHtml(deal.name)}">View details</a>`;
 
     card.innerHTML = `
       <div class="deal-card-header">
-        <h3 class="deal-card-title">${deal.name}</h3>
+        <h3 class="deal-card-title"><a href="/deals/${deal.id}/">${deal.name}</a></h3>
         <span class="deal-card-cat">${deal.category}</span>
       </div>
       <div class="deal-card-deal">${sanitizeDealValue(deal.deal)}</div>
-      ${recommendedBadge}${spotlightBadge}${pricingBadge}
+      ${recommendedBadge}${spotlightBadge}${pricingBadge}${ratingBadge(deal)}${affiliateBadge(deal)}
       ${whyHTML}
       <p class="deal-card-desc">${deal.desc}</p>
       <div class="deal-card-tags">${tagsHTML}${badgesHTML}${expiresHTML}</div>
  <div class="deal-card-footer">
   ${claimBtn}
   ${couponBtn}
+  ${detailsBtn}
   <div class="deal-card-overflow" data-deal-id="${deal.id}" role="button" tabindex="0" aria-label="More options">⋯
    <div class="overflow-menu" role="menu">
     <button type="button" class="overflow-item" data-action="report-expired" data-deal-id="${deal.id}" role="menuitem">Report Expired</button>
@@ -403,8 +454,10 @@ function copyCoupon(button, code) {
   const dealId = button.dataset.dealId;
   navigator.clipboard.writeText(code).then(() => {
     const originalHTML = button.innerHTML;
+    const originalLabel = button.getAttribute('aria-label');
     button.classList.add('copied');
-    button.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied!`;
+    button.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Copied: ${escapeHtml(code)}`;
+    button.setAttribute('aria-label', `Copied code ${code}`);
     button.style.color = 'var(--green)';
     button.style.borderColor = 'var(--green)';
     button.style.boxShadow = '0 0 0 3px rgba(48,209,88,0.25)';
@@ -413,14 +466,17 @@ function copyCoupon(button, code) {
       const deal = dealsData.find(d => d.id === dealId);
       if (deal) trackOutboundClick(deal, 'coupon_copy');
     }
+    const dealForMsg = dealId ? dealsData.find(d => d.id === dealId) : null;
+    showCtaFeedback(`Copied ${code}${dealForMsg ? ` — paste it at signup or checkout on ${dealForMsg.name}` : ''}.`);
     setTimeout(() => {
       button.innerHTML = originalHTML;
+      if (originalLabel) button.setAttribute('aria-label', originalLabel);
       button.style.color = '';
       button.style.borderColor = '';
       button.style.boxShadow = '';
       button.style.transform = '';
       button.classList.remove('copied');
-    }, 1500);
+    }, 2000);
   }).catch(err => console.error('Could not copy code:', err));
 }
 
@@ -477,7 +533,7 @@ async function subscribeToNewsletter(email, source = 'devcheap.click') {
       turnstileToken = null;
     }
 
-    return { ok: true };
+    return { ok: true, welcomed: !!data.welcomed, duplicate: !!data.duplicate };
   } catch (err) {
     console.error('Newsletter subscription error:', err);
     if (turnstileWidgetId !== null && typeof turnstile !== 'undefined') {
@@ -488,17 +544,31 @@ async function subscribeToNewsletter(email, source = 'devcheap.click') {
   }
 }
 
-function showInlineSuccess(form, input, button) {
+function showInlineSuccess(form, input, button, result) {
   input.value = '';
   input.disabled = true;
   button.textContent = '✓ Subscribed!';
   button.disabled = true;
   button.style.opacity = '0.7';
+  const status = document.getElementById('newsletter-status');
+  if (status) {
+    status.textContent = result && result.duplicate
+      ? "You're already subscribed — check your inbox for past issues. Unsubscribe anytime."
+      : result && result.welcomed
+        ? "You're in — check your inbox for a welcome email. One short email a week; unsubscribe anytime."
+        : "You're subscribed. You'll get one short email a week; unsubscribe anytime.";
+    status.hidden = false;
+  }
 }
 
 function showInlineError(button, msg = 'Something went wrong') {
   button.textContent = msg;
   button.style.color = 'var(--red)';
+  const status = document.getElementById('newsletter-status');
+  if (status) {
+    status.textContent = `That didn't go through (${msg}). Check the email address and try again.`;
+    status.hidden = false;
+  }
   setTimeout(() => {
     button.textContent = 'Subscribe';
     button.disabled = false;
@@ -518,7 +588,7 @@ function setupNewsletterForm() {
     btn.disabled = true;
     const result = await subscribeToNewsletter(input.value, 'devcheap.hero');
     if (result.ok) {
-      showInlineSuccess(form, input, btn);
+      showInlineSuccess(form, input, btn, result);
     } else {
       showInlineError(btn, result.reason === 'Forbidden' ? 'Blocked by security' : (result.reason || 'Try again'));
     }
@@ -603,11 +673,15 @@ function updateExpiryCountdowns() {
 }
 
 function animateCounters() {
-  const partnerCompanies = new Set(dealsData.map(d => (d.id || '').split('-')[0]));
+  // Must match the build-time hero stats in scripts/build.js: active deals,
+  // categories with active deals, and live affiliate partners. (Previously
+  // this animated to the full catalog size, so the hero numbers changed
+  // after page load.)
+  const activeDeals = dealsData.filter(isActiveDeal);
   const stats = [
-    { id: 'stat-deals', target: dealsData.length },
-    { id: 'stat-categories', target: new Set(dealsData.map(d => d.category)).size },
-    { id: 'stat-partners', target: partnerCompanies.size },
+    { id: 'stat-deals', target: activeDeals.length },
+    { id: 'stat-categories', target: new Set(activeDeals.map(d => d.category)).size },
+    { id: 'stat-partners', target: activeDeals.filter(d => d.has_affiliate).length },
   ];
   stats.forEach(({ id, target }) => {
     const el = document.getElementById(id);
@@ -749,6 +823,7 @@ function updateFiltersURL() {
   if (activeFilters.expiringSoon) { url.searchParams.set('expiringSoon', '1'); } else { url.searchParams.delete('expiringSoon'); }
   if (activeFilters.noExpiry) { url.searchParams.set('noExpiry', '1'); } else { url.searchParams.delete('noExpiry'); }
   if (activeFilters.hasCoupon) { url.searchParams.set('hasCoupon', '1'); } else { url.searchParams.delete('hasCoupon'); }
+  if (activeFilters.automatic) { url.searchParams.set('automatic', '1'); } else { url.searchParams.delete('automatic'); }
   if (activeFilters.free) { url.searchParams.set('free', '1'); } else { url.searchParams.delete('free'); }
   if (activeFilters.trial) { url.searchParams.set('trial', '1'); } else { url.searchParams.delete('trial'); }
   if (activeFilters.paid) { url.searchParams.set('paid', '1'); } else { url.searchParams.delete('paid'); }
@@ -774,7 +849,8 @@ function setupArchiveToggle() {
   const btn = document.getElementById('toggle-archive-btn');
   if (!btn) return;
   const updateLabel = () => {
-    btn.textContent = showArchive ? 'Show featured deals only' : 'Show all deals (incl. archive)';
+    btn.textContent = showArchive ? 'Show featured shortlist only' : 'Show all active deals (featured + archived)';
+    btn.title = 'Featured = homepage shortlist. Archive = still active, not shortlisted. Retired deals are not listed.';
     btn.setAttribute('aria-pressed', String(showArchive));
     const section = document.getElementById('deals');
     if (section) section.classList.toggle('showing-archive', showArchive);
@@ -898,6 +974,7 @@ function renderActiveFilterBadges() {
   if (activeFilters.expiringSoon) badges.push({ label: 'Expiring Soon', filter: 'expiringSoon' });
   if (activeFilters.noExpiry) badges.push({ label: 'No Expiry', filter: 'noExpiry' });
   if (activeFilters.hasCoupon) badges.push({ label: 'Coupons', filter: 'hasCoupon' });
+  if (activeFilters.automatic) badges.push({ label: 'No code needed', filter: 'automatic' });
   if (activeFilters.free) badges.push({ label: 'Free', filter: 'free' });
   if (activeFilters.trial) badges.push({ label: 'Trial', filter: 'trial' });
   if (activeFilters.paid) badges.push({ label: 'Paid', filter: 'paid' });
@@ -1017,6 +1094,11 @@ async function boot() {
     const chip = document.querySelector('.filter-chip[data-filter="hasCoupon"]');
     if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
   }
+  if (params.get('automatic') === '1') {
+    activeFilters.automatic = true;
+    const chip = document.querySelector('.filter-chip[data-filter="automatic"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
   if (params.get('free') === '1') {
     activeFilters.free = true;
     const chip = document.querySelector('.filter-chip[data-filter="free"]');
@@ -1040,7 +1122,7 @@ async function boot() {
 
   renderDeals();
 
-  const hasDealParams = params.toString() && [...params.keys()].some(k => ['category', 'recommended', 'spotlight', 'expiringSoon', 'noExpiry', 'hasCoupon', 'free', 'trial', 'paid', 'lifetime', 'page', 'sort'].includes(k));
+  const hasDealParams = params.toString() && [...params.keys()].some(k => ['category', 'recommended', 'spotlight', 'expiringSoon', 'noExpiry', 'hasCoupon', 'automatic', 'free', 'trial', 'paid', 'lifetime', 'page', 'sort'].includes(k));
   if (hasDealParams) {
     const dealsSection = document.getElementById('deals');
     if (dealsSection) { try { dealsSection.scrollIntoView({ behavior: 'smooth' }); } catch (_) {} }
@@ -1108,11 +1190,28 @@ const btn = e.target.closest('[data-deal-id]');
         if (deal) {
           const linkType = btn.closest('.top-picks-card') ? 'top_picks_claim' : 'claim_deal';
           trackOutboundClick(deal, linkType);
+          showCtaFeedback(`Opening ${deal.name} in a new tab — you'll finish signup on the provider's site. DevCheap never asks for card or payment details.`);
         }
       } else if (btn.classList.contains('deal-card-btn-code') && !btn.disabled) {
         const deal = dealsData.find(d => d.id === btn.dataset.dealId);
         const code = deal ? deal.code : '';
         copyCoupon(btn, code);
+      }
+    });
+  }
+
+  const topPicksGrid = document.getElementById('top-picks-grid');
+  if (topPicksGrid) {
+    topPicksGrid.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-deal-id]');
+      if (!btn) return;
+      const deal = dealsData.find(d => d.id === btn.dataset.dealId);
+      if (!deal) return;
+      if (btn.classList.contains('deal-card-btn-primary')) {
+        trackOutboundClick(deal, 'top_picks_claim');
+        showCtaFeedback(`Opening ${deal.name} in a new tab — you'll finish signup on the provider's site. DevCheap never asks for card or payment details.`);
+      } else if (btn.classList.contains('deal-card-btn-code') && !btn.disabled) {
+        copyCoupon(btn, deal.code || '');
       }
     });
   }

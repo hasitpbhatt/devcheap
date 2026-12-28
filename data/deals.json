@@ -2762,20 +2762,20 @@
     "name": "ClickUp",
     "category": "Developer Tools",
     "pricing": "paid",
-    "deal": "20% Off Workspace Plans",
+    "deal": "20% Off Workspace Plans — Retired",
     "code": "CLICKUP20",
     "url": "https://clickup.com",
     "affiliate_url": "",
     "tracking_id": "clickup",
     "has_affiliate": false,
-    "desc": "All-in-one productivity platform with docs, sprints, goals, and AI-powered project management.",
-    "tags": "project-management,productivity,tasks,docs,sprints",
-    "why": "20% off workspaces — saves $100+/year on project management",
+    "desc": "Retired: a generic 20% coupon is not a developer-specific deal, so this entry was removed from the active catalog. All-in-one productivity platform with docs, sprints, goals, and AI-powered project management.",
+    "tags": "project-management,productivity,tasks,docs,sprints,retired",
+    "why": "Retired: generic 20% coupon, not a developer-specific offer.",
     "expires": null,
     "rating": 5.8,
     "offer_type": "discount",
     "value": {
-      "headline": "20% Off Workspace Plans",
+      "headline": "20% Off Workspace Plans — Retired",
       "usd": null,
       "unit": null
     },
@@ -2794,9 +2794,9 @@
     },
     "claim": {
       "url": "https://clickup.com",
-      "method": "coupon"
+      "method": "none"
     },
-    "status": "active",
+    "status": "retired",
     "disclosure": "editorial"
   },
   {
@@ -2929,7 +2929,7 @@
   {
     "id": "cloudflare-registrar",
     "name": "Cloudflare Registrar",
-    "category": "Domains & Hosting",
+    "category": "Hosting & Cloud",
     "pricing": "paid",
     "deal": "At-Cost Domain Registration",
     "code": "Automatic (Link)",
@@ -4214,7 +4214,7 @@
   {
     "id": "deeplearning-ai",
     "name": "DeepLearning.AI",
-    "category": "AI",
+    "category": "AI & LLM",
     "pricing": "free",
     "deal": "1 Month Free Pro Membership",
     "code": "AMDAIDEV22",
@@ -5480,7 +5480,7 @@
   {
     "id": "gamma",
     "name": "Gamma",
-    "category": "AI",
+    "category": "AI & LLM",
     "pricing": "free",
     "deal": "Free Tier — 10 Cards/Prompt",
     "code": "Automatic (Link)",
@@ -7647,7 +7647,7 @@
   {
     "id": "ionos",
     "name": "IONOS",
-    "category": "Domains & Hosting",
+    "category": "Hosting & Cloud",
     "pricing": "free",
     "deal": "93% OFF All Hosting Plans + Free Domain",
     "code": "IONOS93",
@@ -16151,21 +16151,21 @@
     "name": "Vultr",
     "category": "Hosting & Cloud",
     "pricing": "free",
-    "deal": "$100 Free Credit (New Customers)",
-    "code": "VULTR100",
+    "deal": "$300 Free Credit (New Customers)",
+    "code": "FLY300VULTR",
     "url": "https://www.vultr.com",
     "affiliate_url": "https://www.vultr.com/?ref=9910327",
     "tracking_id": "vultr",
     "has_affiliate": true,
-    "desc": "Global cloud infrastructure with bare metal, GPU instances, object storage, and 33 data center regions.",
-    "tags": "vps,cloud,gpu,bare-metal,compute,hosting",
-    "why": "$100 free credit — deploy bare metal or GPU instances to evaluate performance",
+    "desc": "Global cloud infrastructure with bare metal, GPU instances, object storage, and 33 data center regions. Vultr lists several new-customer promo codes on its coupons page (currently $200–$300); the credit expires 30 days after activation, applies to select products only, and requires a linked card or PayPal to redeem.",
+    "tags": "vps,cloud,gpu,bare-metal,compute,hosting,cc-required",
+    "why": "$300 new-customer credit with code FLY300VULTR — expires 30 days after activation; select products only",
     "expires": null,
     "rating": 7.4,
     "offer_type": "credits",
     "value": {
-      "headline": "$100 Free Credit (New Customers)",
-      "usd": 100,
+      "headline": "$300 Free Credit (New Customers)",
+      "usd": 300,
       "unit": "usd"
     },
     "eligibility": {
@@ -16174,7 +16174,7 @@
       ]
     },
     "gates": {
-      "card": null,
+      "card": true,
       "phone": null,
       "kyc": null,
       "oauth": null,
@@ -16186,7 +16186,12 @@
       "method": "coupon"
     },
     "status": "active",
-    "disclosure": "affiliate"
+    "disclosure": "affiliate",
+    "verification": {
+      "verified_at": "2026-12-28",
+      "source_url": "https://www.vultr.com/coupons/",
+      "verified_by": "editorial"
+    }
   },
   {
     "id": "wandb-weave",

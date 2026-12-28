@@ -533,9 +533,26 @@ body {
 /** Filter chips **/
 .filter-chips {
   display: flex;
-  gap: 6px;
+  gap: 10px 18px;
   flex-wrap: wrap;
   margin-top: 10px;
+}
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.filter-group-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.filter-group-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 .filter-chip {
   height: 30px;
@@ -619,6 +636,43 @@ body {
   color: var(--purple);
   background: rgba(191, 90, 242, 0.1);
   border-color: rgba(191, 90, 242, 0.25);
+}
+
+.deal-card-badge-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  padding: 2px 10px;
+  border-radius: 980px;
+  margin-bottom: 8px;
+  margin-right: 6px;
+  text-decoration: none;
+}
+.deal-card-badge-rating:hover {
+  border-color: var(--border-hover);
+  color: var(--accent);
+}
+.deal-card-badge-affiliate {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--purple);
+  background: rgba(191, 90, 242, 0.1);
+  border: 1px solid rgba(191, 90, 242, 0.25);
+  padding: 2px 10px;
+  border-radius: 980px;
+  margin-bottom: 8px;
+  margin-right: 6px;
+}
+.deal-card-tag-gate-verified {
+  color: var(--green);
+  border-color: rgba(48, 209, 88, 0.3);
 }
 
 /* ---- Deals Grid ---- */
@@ -1048,6 +1102,7 @@ body {
 
 .deal-card-footer {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-top: auto;
 }
@@ -1090,6 +1145,25 @@ body {
 }
 .deal-card-btn-code.copied {
   animation: copyPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.deal-card-btn-auto {
+  border-style: dashed;
+  cursor: default;
+  color: var(--text-tertiary);
+  font-family: inherit;
+  opacity: 0.85;
+}
+.deal-card-btn-auto:hover {
+  border-color: var(--border);
+  background: var(--bg-surface);
+}
+.deal-card-btn-details {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-tertiary);
+}
+.deal-card-btn-details:hover {
+  color: var(--accent);
 }
 @keyframes copyPop {
   0% { transform: scale(1); }
@@ -1256,6 +1330,39 @@ body {
   color: var(--text-tertiary);
   margin-top: 8px;
 }
+.newsletter-status {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--green);
+  margin-top: 10px;
+}
+.cta-safety-note {
+  font-size: 12.5px;
+  color: var(--text-tertiary);
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+.cta-safety-note a { color: var(--accent); }
+.cta-feedback {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+}
+.catalog-definitions-note {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  max-width: 760px;
+  margin-top: 14px;
+}
+.catalog-definitions-note a { color: var(--accent); }
+.catalog-definitions { line-height: 1.6; }
 
 /** Mock email card **/
 .newsletter-visual {
@@ -1461,6 +1568,8 @@ body {
   .filter-chips { overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(to right, black calc(100% - 32px), transparent 100%); mask-image: linear-gradient(to right, black calc(100% - 32px), transparent 100%); }
   .filter-chips::-webkit-scrollbar { display: none; }
   .filter-chip { white-space: nowrap; }
+  .filter-group { flex-shrink: 0; }
+  .filter-group-chips { flex-wrap: nowrap; }
 }
 
 @media (max-width: 480px) {
