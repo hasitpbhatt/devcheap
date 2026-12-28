@@ -43,7 +43,9 @@ Deal rows carry structured eligibility metadata (see `README.md` § Deal data & 
 
 To take an offer off the site, set `status: "retired"` and `claim.method: "none"` — **do not delete the row.** A retired deal keeps its detail page, `/r/` redirect, `/alternatives/` page, and sitemap entries (that URL has inbound links), drops out of the homepage grid, Top Picks and related-deals lists, and renders a non-clickable "No longer available". Deleting a row instead breaks the orphan-directory and sitemap-count tests and strands the URL.
 
-Allowed `status` values: `active`, `unverified`, `paused`, `retired`. Allowed `offer_type` values: `credits`, `directory`, `free_plan`, `allocation`, `membership`, `stepped_discount`, `discount`, `spend_match`. `disclosure` must agree with `has_affiliate`. `tests/deals-schema.test.js` enforces all of this — extend it when you add a new field or allowed value.
+Allowed `status` values: `active`, `unverified`, `paused`, `retired`.
+
+Catalog counts have ONE definition, mirrored in `scripts/build.js` (`catalogCounts()` / `isFeaturedDeal()`), `js/search.js` (`isActiveDeal()` / `isFeatured()`), and `scripts/generate-llmstxt.js`: **Active** (live) = **Featured** (homepage shortlist: active, not program-only, rating ≥ 8.0 or affiliate) + **Archived** (active, not shortlisted — this is what `/archive.html` lists); **Cataloged** = Active + not-live (retired/paused/unverified/expired). Retired deals keep their detail pages but are NOT in the archive list. If you touch one implementation, update all three and run `npm run build`. Allowed `offer_type` values: `credits`, `directory`, `free_plan`, `allocation`, `membership`, `stepped_discount`, `discount`, `spend_match`. `disclosure` must agree with `has_affiliate`. `tests/deals-schema.test.js` enforces all of this — extend it when you add a new field or allowed value.
 
 ## Known Categories
 
@@ -54,8 +56,8 @@ When adding a new category to a deal, add it to all three:
 
 Current categories:
 - Hosting & Cloud, Database, APIs & Email, APIs & Payments, APIs & Search
-- AI & LLM, Auth, Developer Tools, Monitoring, Domains & Hosting
-- Storage & Cloud, Security, Productivity, SEO, AI, Social Media
+- AI & LLM, Auth, Developer Tools, Monitoring
+- Storage & Cloud, Security, Productivity, SEO, Social Media
 - Customer Support, Sales & Marketing, Services
 - Design & Collaboration, Web Analytics, Media & Images, CI/CD, Testing & QA
 - Students & Education, Open Source Programs, GPU Compute

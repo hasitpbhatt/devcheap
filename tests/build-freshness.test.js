@@ -43,7 +43,7 @@ describe('build freshness', () => {
     const urlCount = (sitemap.match(/<loc>/g) || []).length;
     const categories = [...new Set(deals.map(d => d.category))].length;
     const articles = 9;
-    const legal = 1;
+    const legal = 2; // /disclosure/ + /how-verification-works/
     const alternatives = dealCount;
     const llmHub = 4; // /llm-providers/ directory hub + 3 sub-pages (no-credit-card, media-apis, openrouter-alternatives)
     const startupPrograms = 1; // /startup-programs/ landing page

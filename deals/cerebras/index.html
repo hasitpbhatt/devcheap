@@ -238,6 +238,78 @@
       cursor: not-allowed;
       font-weight: 500;
     }
+    .sidebar-btn-auto {
+      border-style: dashed;
+      cursor: default;
+      opacity: 0.85;
+      font-family: inherit;
+    }
+    .claim-feedback {
+      margin: 4px 0 10px;
+      padding: 10px 12px;
+      border-radius: 4px;
+      background: rgba(48, 209, 88, 0.1);
+      border-left: 3px solid var(--green);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .claim-safety {
+      margin: 4px 0 14px;
+      color: var(--text-tertiary);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .report-box {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+    .report-toggle {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .report-panel { margin-top: 12px; }
+    .report-field {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .report-field select, .report-field textarea, .report-field input {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+      box-sizing: border-box;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .report-submit {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .report-status { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--text-secondary); }
+    .report-status--success { color: var(--green); }
+    .report-status--error { color: var(--red); }
     .meta-list {
       display: flex;
       flex-direction: column;
@@ -418,7 +490,7 @@
   "name": "Cerebras Inference",
   "description": "Cerebras hands out a one-time $5 promotional credit once you add a payment method, and the credit expires 30 days after activation. Its rate-limit docs confirm the free trial tier applies only while that credit lasts: 1 RPM for most models and 1M tokens per day. After it lapses, you buy PayGo credits. $5 on Wafer-Scale inference is enough for a benchmark, but expect the card gate first.",
   "image": "https://devcheap.click/images/og-image.svg",
-  "dateModified": "2026-12-24",
+  "dateModified": "2026-12-26",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -483,6 +555,7 @@
         </a>
         <div class="nav-links">
           <a href="../../#deals" class="nav-link">All Deals</a>
+          <a href="../../how-verification-works/" class="nav-link">How verification works</a>
           <a href="../../#newsletter" class="nav-link">Newsletter</a>
           <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
             <svg class="icon icon-moon" width="18" height="18" style="display:none"><use href="/images/icons.svg#icon-moon"/></svg>
@@ -509,7 +582,7 @@
               <span class="detail-cat">AI &amp; LLM</span>
             </div>
             <div class="detail-badges-row">
-              <span class="deal-card-badge-recommended" style="margin-bottom:0;margin-right:12px"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><span class="deal-card-tag-gate deal-card-tag-gate-warn">Card required</span>
+              <span class="deal-card-badge-recommended" style="margin-bottom:0;margin-right:12px"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.0 out of 10. How we rate deals">★ 7.0/10</a><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-12-17">Verified 2026-12-17</span><span class="deal-card-tag-gate deal-card-tag-gate-warn">Card required</span>
             </div>
             <div class="detail-offer-badge">$5 Free Credit (Expires in 30 Days)</div>
           </div>
@@ -533,10 +606,20 @@
           <div class="sidebar-box">
             <h2 class="sidebar-action-title">Get this Deal</h2>
             
-            <a href="https://www.cerebras.ai/pricing?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=cerebras" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" aria-label="Claim Cerebras Inference deal - opens in new tab">Claim Deal</a>
-            <button class="sidebar-btn sidebar-btn-secondary" style="opacity:0.5;cursor:default" disabled aria-label="Cerebras Inference discount is automatic, no code needed"><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic Discount</button>
+            <a href="https://www.cerebras.ai/pricing?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=cerebras" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" id="claim-offer-btn" aria-label="Go to the Cerebras Inference offer (external site, opens in a new tab)">Go to offer ↗</a>
+            <span class="sidebar-btn sidebar-btn-secondary sidebar-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Cerebras Inference — the discount applies automatically">No code needed — applies via the offer link</span>
+            <p id="claim-feedback" class="claim-feedback" role="status" aria-live="polite" hidden></p>
+            <p class="claim-safety">&ldquo;Go to offer&rdquo; opens the provider&rsquo;s site in a new tab. You&rsquo;ll finish signup there &mdash; DevCheap never asks for card or payment details.</p>
 
             <div class="meta-list">
+              <div class="meta-item">
+                <span class="meta-label">Rating</span>
+                <span class="meta-val"><a href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.0 out of 10. How we rate deals">7.0/10 ★</a></span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Last verified</span>
+                <span class="meta-val"><a href="https://www.cerebras.ai/pricing" target="_blank" rel="noopener noreferrer nofollow" title="Source of truth for this offer">2026-12-17</a></span>
+              </div>
               <div class="meta-item">
                 <span class="meta-label">Status</span>
                 <span class="meta-val" style="color:var(--green)">✓ Verified Deal</span>
@@ -552,6 +635,29 @@
                 </div>
               </div>
             </div>
+            <div class="report-box">
+              <button type="button" id="report-deal-toggle" class="report-toggle" aria-expanded="false" aria-controls="report-deal-panel">Report an issue with this deal</button>
+              <div id="report-deal-panel" class="report-panel" hidden>
+                <form id="report-deal-form" data-deal-id="cerebras">
+                  <label class="report-field">What looks wrong?
+                    <select name="field">
+                      <option value="expiry">Offer expired or ended</option>
+                      <option value="offer">Eligibility or card requirement changed</option>
+                      <option value="price">Price or credit amount changed</option>
+                      <option value="code">Coupon code no longer works</option>
+                      <option value="url">Link is broken</option>
+                      <option value="description">Description is wrong</option>
+                      <option value="other">Something else</option>
+                    </select></label>
+                  <label class="report-field">Details
+                    <textarea name="detail" rows="3" minlength="4" required placeholder="What changed, and where did you see it?"></textarea></label>
+                  <label class="report-field">Correct value (optional)
+                    <input type="text" name="reported_value" placeholder="e.g. $50 credit, or no card needed"></label>
+                  <button type="submit" class="report-submit">Send report</button>
+                  <p id="report-deal-status" class="report-status" role="status" aria-live="polite" hidden></p>
+                </form>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -559,9 +665,9 @@
             <section class="deal-eligibility">
         <h2>Eligibility &amp; access</h2>
         <p class="deal-eligibility-note">What this offer actually asks of you, in fields rather than prose.</p>
-        <div class="eligibility-grid"><div class="eligibility-row"><span class="eligibility-label">Offer type</span><span class="eligibility-val">Credits</span></div><div class="eligibility-row"><span class="eligibility-label">Who can claim</span><span class="eligibility-val">anyone</span></div></div>
+        <div class="eligibility-grid"><div class="eligibility-row"><span class="eligibility-label">Offer type</span><span class="eligibility-val">Credits</span></div><div class="eligibility-row"><span class="eligibility-label">Who can claim</span><span class="eligibility-val">Anyone</span></div></div>
         <div class="eligibility-chips"><span class="eligibility-chip eligibility-chip-warn">Card required</span></div>
-        <p class="eligibility-source">Terms checked against <a href="https://www.cerebras.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">https://www.cerebras.ai/pricing</a> on 2026-12-17. Eligibility is the provider's, not ours — confirm before you apply.</p>
+        <p class="eligibility-source">Terms checked against <a href="https://www.cerebras.ai/pricing" target="_blank" rel="noopener noreferrer nofollow">cerebras.ai (source of truth)</a> on 2026-12-17. Eligibility is the provider's, not ours — confirm before you apply.</p>
       </section>
 
       <section class="deal-faq">
@@ -611,13 +717,14 @@
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">$10 Free Credits (7-Day Trial)</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.1 out of 10. How we rate deals">★ 7.1/10</a>
         <p class="deal-card-why">$10 of Jamba credits for a week, no card needed — enough to test a 256K-context model against your own prompts.</p>
         <p class="deal-card-desc">AI21 Studio gives new accounts $10 in credits for 7 days with no credit card required. The Jamba family is covered: Jamba Large 398B, Jamba Mini 52B and Jamba 3B, all with a 256K context window. After the week ends, usage bills at list price — $0.20 per 1M input and $0.40 per 1M output on Jamba Mini, $2 and $8 on Jamba Large.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">api</span><span class="deal-card-tag">jamba</span><span class="deal-card-tag">ai21</span><span class="deal-card-tag">limited-audience</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-12-17">Verified 2026-12-17</span><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">api</span><span class="deal-card-tag">jamba</span><span class="deal-card-tag">ai21</span><span class="deal-card-tag">limited-audience</span></div>
         <div class="deal-card-footer">
-            <a href="https://studio.ai21.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=ai21" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="ai21">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://studio.ai21.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=ai21" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="ai21" aria-label="Go to the AI21 Studio offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for AI21 Studio — the discount applies automatically">No code needed</span>
+          <a href="../ai21/" class="deal-card-btn deal-card-btn-details" aria-label="View details for AI21 Studio">View details</a>
         </div>
       </div>
 
@@ -627,13 +734,14 @@
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">1 Million Free Tokens Per Model</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.0 out of 10. How we rate deals">★ 7.0/10</a>
         <p class="deal-card-why">1M free tokens per model on Qwen — test Alibaba&#039;s latest LLMs including Qwen 3.5/3.6</p>
         <p class="deal-card-desc">Alibaba Cloud&#039;s Model Studio offering 1 million free tokens per model. Access to Qwen family models including Qwen 3.5 and Qwen 3.6. International account and credit card required.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-warn">Card required</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">api</span><span class="deal-card-tag">qwen</span><span class="deal-card-tag">alibaba</span></div>
         <div class="deal-card-footer">
-            <a href="https://bailian.console.alibabacloud.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=alibabamodelstudio" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="alibaba-model-studio">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://bailian.console.alibabacloud.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=alibabamodelstudio" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="alibaba-model-studio" aria-label="Go to the Alibaba Cloud Model Studio offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Alibaba Cloud Model Studio — the discount applies automatically">No code needed</span>
+          <a href="../alibaba-model-studio/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Alibaba Cloud Model Studio">View details</a>
         </div>
       </div>
 
@@ -643,13 +751,14 @@
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">Up to $25,000 API Credits</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.2 out of 10. How we rate deals">★ 8.2/10</a>
         <p class="deal-card-why">$25K Claude API credits — open to all early-stage startups, priority rate limits included</p>
         <p class="deal-card-desc">Anthropic Startup Program offers up to $25,000 in Claude API credits for early-stage startups. Open to any startup with or without VC backing. Provides priority rate limits, community access, and resources. VC-backed companies or accelerator alumni may qualify for additional benefits.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-program deal-card-tag-program-startup">Requires startup status</span><span class="deal-card-tag">anthropic</span><span class="deal-card-tag">claude</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">api</span><span class="deal-card-tag">startup</span><span class="deal-card-tag">credits</span><span class="deal-card-tag">startup-only</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://claude.com/programs/startups?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=anthropicstartups" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="anthropic-claude-startups">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://claude.com/programs/startups?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=anthropicstartups" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="anthropic-claude-startups" aria-label="Go to the Anthropic Claude for Startups offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Anthropic Claude for Startups — the discount applies automatically">No code needed</span>
+          <a href="../anthropic-claude-startups/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Anthropic Claude for Startups">View details</a>
         </div>
       </div>
       <p style="margin-top:18px;font-size:13.5px;color:var(--text-secondary)">This provider is also in our <a href="/llm-providers/">LLM Providers directory</a> — 181 APIs ranked by how fast you get a key, with free-tier rate limits and gate analysis.</p>
@@ -665,6 +774,9 @@
         </div>
         <div class="footer-links">
           <a href="https://github.com/hasitpbhatt/devcheap" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="../../how-verification-works/" class="footer-link">How verification works</a>
+          <a href="../../disclosure/" class="footer-link">Disclosure</a>
+          <a href="mailto:hi@devcheap.page" class="footer-link">Contact</a>
           <a href="../../#newsletter" class="footer-link">Newsletter</a>
         </div>
       </div>
@@ -673,6 +785,7 @@
   </div>
 
 <script type="module" src="../../js/detail-page.js"></script>
+<script src="../../js/report-deal.js"></script>
 <script>
   document.querySelectorAll('.faq-question').forEach(btn => {
     btn.addEventListener('click', () => {

@@ -4,7 +4,7 @@
 [![GitHub last commit](https://img.shields.io/github/last-commit/hasitpbhatt/devcheap)](https://github.com/hasitpbhatt/devcheap/commits/main)
 [![Deployed](https://img.shields.io/badge/Cloudflare%20Pages-Deployed-brightgreen)](https://devcheap.click)
 
-Curated developer deals, promos, and free tiers for cloud, databases, APIs, AI & LLM, and dev tools — **383 cataloged entries**, including **367 active deals**, across **26 categories**. Six **Top Picks** (hand-curated, affiliate-supported) sit above the full grid.
+Curated developer deals, promos, and free tiers for cloud, databases, APIs, AI & LLM, and dev tools — **383 cataloged entries**, including **367 active deals**, across **24 categories**. Six **Top Picks** (hand-curated, affiliate-supported) sit above the full grid. Catalog math: active = **46 featured** (homepage shortlist) + **321 archived** (still active, not shortlisted); the other **16** entries are retired, paused, or unverified and keep their detail pages for history. See [How verification works](https://devcheap.click/how-verification-works/) for the full definitions.
 
 The site is built and operated under a documented 6-month strategy with a 5-person committee model (Mitchell / Dharmesh / Lenny / Bret / Sahil). For the strategic frame, decision criteria, and the editorial voice rules, see:
 
@@ -53,31 +53,29 @@ devcheap/
 
 | Category | Active deals |
 |---|---|
-| AI & LLM | 57 |
+| AI & LLM | 59 |
 | Developer Tools | 55 |
 | Database | 43 |
-| Hosting & Cloud | 35 |
+| Hosting & Cloud | 37 |
 | Monitoring | 19 |
-| Auth | 14 |
-| GPU Compute | 15 |
 | Open Source Programs | 16 |
-| Students & Education | 12 |
+| GPU Compute | 15 |
+| Auth | 14 |
+| APIs & Search | 13 |
 | APIs & Email | 13 |
+| Students & Education | 12 |
+| Web Analytics | 9 |
 | APIs & Payments | 9 |
 | Self-Hosted Tools | 9 |
-| Web Analytics | 9 |
-| Design & Collaboration | 7 |
 | Security | 8 |
+| Design & Collaboration | 7 |
 | Productivity | 6 |
-| APIs & Search | 13 |
 | CI/CD | 5 |
-| Customer Support | 3 |
-| Startup Perks | 4 |
 | Storage & Cloud | 4 |
+| Startup Perks | 4 |
 | Testing & QA | 3 |
-| AI | 2 |
-| Domains & Hosting | 2 |
 | Media & Images | 3 |
+| Customer Support | 3 |
 | Sales & Marketing | 1 |
 
 ---
@@ -88,15 +86,20 @@ The site offers filter chips below the category buttons:
 
 | Chip | Behaviour | Group |
 |---|---|---|
-| **Recommended** | Shows only deals tagged `recommended`. Independent toggle — combinable with any other filter. | None (standalone) |
-| **Spotlight** | Shows only deals tagged `spotlight`. Independent toggle — combinable with any other filter. | None (standalone) |
-| **Expiring Soon** | Deals with an `expires` date within the next 30 days. Mutually exclusive with No Expiry. | Expiry |
-| **No Expiry** | Deals with no `expires` field. Mutually exclusive with Expiring Soon. | Expiry |
-| **Coupons** | Shows only deals with a copyable coupon code (excludes automatic/link codes). Independent toggle — combinable with any other filter. | None (standalone) |
-| **Free** | Shows only deals with `pricing: free`. Mutually exclusive with Trial, Paid, and Lifetime. | Pricing |
-| **Trial** | Shows only deals with `pricing: trial`. Mutually exclusive with Free, Paid, and Lifetime. | Pricing |
-| **Paid** | Shows only deals with `pricing: paid`. Mutually exclusive with Free, Trial, and Lifetime. | Pricing |
-| **Lifetime** | Shows only deals with `pricing: lifetime`. Mutually exclusive with Free, Trial, and Paid. | Pricing |
+Chips are grouped by what kind of filter they are: **Editorial** (Recommended, Spotlight), **Time** (Expiring Soon, No Expiry), **Offer mechanics** (Coupons, No code needed), and **Price model** (Free, Trial, Paid, Lifetime).
+
+| Chip | Behaviour | Group |
+|---|---|---|
+| **Recommended** | Shows only deals tagged `recommended`. Independent toggle — combinable with any other filter. | Editorial |
+| **Spotlight** | Shows only deals tagged `spotlight`. Independent toggle — combinable with any other filter. | Editorial |
+| **Expiring Soon** | Deals with an `expires` date within the next 30 days. Mutually exclusive with No Expiry. | Time |
+| **No Expiry** | Deals with no `expires` field. Mutually exclusive with Expiring Soon. | Time |
+| **Coupons** | Shows only deals with a copyable coupon code (excludes automatic/link codes). Independent toggle — combinable with any other filter. | Offer mechanics |
+| **No code needed** | Shows only deals whose discount applies automatically via the offer link (the `Automatic (Link)` code value). Independent toggle. | Offer mechanics |
+| **Free** | Shows only deals with `pricing: free`. Mutually exclusive with Trial, Paid, and Lifetime. | Price model |
+| **Trial** | Shows only deals with `pricing: trial`. Mutually exclusive with Free, Paid, and Lifetime. | Price model |
+| **Paid** | Shows only deals with `pricing: paid`. Mutually exclusive with Free, Trial, and Lifetime. | Price model |
+| **Lifetime** | Shows only deals with `pricing: lifetime`. Mutually exclusive with Free, Trial, and Paid. | Price model |
 
 Category buttons for categories present in `data/deals.jsonl` but not hardcoded in `index.html` are generated dynamically on page load. Deals tagged `recommended` show a star badge and deals tagged `spotlight` show a sparkle badge on their card. Every deal also shows a pricing badge (`Free`, `Trial`, `Paid`, or `Lifetime`).
 
@@ -140,7 +143,20 @@ Two rules matter more than the rest:
 1. **A gate you have not established stays `null`, never `false`.** Card, phone, and KYC badges render only for a known value, so the absence of a "No credit card" chip is never read as a promise.
 2. **A gate you know is `true` is published anyway.** Rows with a verified card requirement get a "Card required" badge instead of being quietly omitted. Conditional requirements belong in `eligibility.requirements` or `terms.payment`, not in a blanket gate.
 
-`status: "retired"` is how a dead offer is handled. The deal keeps its detail page, its `/r/` redirect, its `/alternatives/` page, and its sitemap entries — that URL has SEO value and inbound links — but it drops out of the homepage grid, Top Picks and related-deals lists. It stays in the archive list carrying a **Retired** badge, and its claim button is replaced with a non-clickable "No longer available". Retiring a deal is therefore *not* the same as deleting it, and the build does not prune its directories.
+`status: "retired"` is how a dead offer is handled. The deal keeps its detail page, its `/r/` redirect, its `/alternatives/` page, and its sitemap entries — that URL has SEO value and inbound links — but it drops out of every browse list (homepage grid, archive page, Top Picks, related deals), and its claim button is replaced with a non-clickable "No longer available". Retiring a deal is therefore *not* the same as deleting it, and the build does not prune its directories.
+
+### Catalog definitions (the counts must always reconcile)
+
+Every count on the site — hero stats, `llms.txt`, the archive page, this README — comes from one partition of the catalog, implemented as `catalogCounts()` in `scripts/build.js` and mirrored in `js/search.js` and `scripts/generate-llmstxt.js`:
+
+- **Active** — `status: "active"` (or unset) and not past `expires`. Claimable now.
+- **Featured** — the homepage shortlist: active, not program-only (`requiresProgram`), and rated ≥ 8.0 or affiliate. This is the default grid.
+- **Archived** — active but not featured (rated below 8.0, or program-gated). Still claimable; listed on `/archive.html` and via "Show all active deals (featured + archived)".
+- **Not-live** — retired, paused, unverified, or expired. Detail pages stay for history; not listed as live.
+
+`Active = Featured + Archived` and `Cataloged = Active + Not-live`. If you change one implementation, change all three and re-run the build.
+
+Cards and detail pages separate the three actions that used to blur together: **Go to offer ↗** (external, new tab; you finish signup on the provider's site), **Copy code** (only when a coupon code exists — automatic deals show a plain "No code needed" note instead of a disabled button), and **View details**. Every card also shows the deal's **1–10 rating** (see `/rating-rubric/`) and an **Affiliate** badge when the outbound link is an affiliate link; detail pages show a "Last verified" row (dated where recorded, never invented) and a **Report an issue** form wired to `/api/report-deal`.
 
 ---
 

@@ -26,23 +26,43 @@ sunIcon.style.display = 'block';
 }
 }
 
+function showClaimFeedback(message) {
+const el = document.getElementById('claim-feedback');
+if (!el) return;
+el.textContent = message;
+el.hidden = false;
+}
+
 const copyBtn = document.getElementById('copy-coupon-btn');
 if (copyBtn) {
 copyBtn.addEventListener('click', () => {
 const code = copyBtn.dataset.code;
 navigator.clipboard.writeText(code).then(() => {
 const originalHTML = copyBtn.innerHTML;
+const originalLabel = copyBtn.getAttribute('aria-label');
 copyBtn.classList.add('copied');
-copyBtn.innerHTML = `<svg class="icon icon-check" width="14" height="14"><use href="/images/icons.svg#icon-check"/></svg> Copied!`;
+copyBtn.innerHTML = `<svg class="icon icon-check" width="14" height="14"><use href="/images/icons.svg#icon-check"/></svg> Copied: ${code}`;
+copyBtn.setAttribute('aria-label', `Copied code ${code}`);
 copyBtn.style.color = 'var(--green)';
 copyBtn.style.borderColor = 'var(--green)';
-
+showClaimFeedback(`Copied ${code} — paste it at signup or checkout on the provider's site.`);
 setTimeout(() => {
 copyBtn.innerHTML = originalHTML;
+if (originalLabel) copyBtn.setAttribute('aria-label', originalLabel);
 copyBtn.style.color = '';
 copyBtn.style.borderColor = '';
 copyBtn.classList.remove('copied');
-}, 1500);
-}).catch(err => console.error('Could not copy code:', err));
+}, 2000);
+}).catch(err => {
+console.error('Could not copy code:', err);
+showClaimFeedback(`Copy didn't work — the code is ${code}. Select it manually or just use the offer link.`);
+});
+});
+}
+
+const claimBtn = document.getElementById('claim-offer-btn');
+if (claimBtn) {
+claimBtn.addEventListener('click', () => {
+showClaimFeedback("Opening the provider's site in a new tab — you'll finish signup there. DevCheap never asks for card or payment details.");
 });
 }

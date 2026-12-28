@@ -12,10 +12,10 @@ const { setupTheme } = window;
 const PAGE_SIZE = 24;
 const SAMPLE_DEALS_FULL = rawDeals.map(l => JSON.parse(l));
 const SAMPLE_EXPIRING = [
-  { id: 'a', name: 'AAA', category: 'AI', pricing: 'paid', deal: 'd', code: '', url: 'https://example.com', desc: 'd', tags: '', expires: '2026-12-01' },
-  { id: 'b', name: 'BBB', category: 'AI', pricing: 'trial', deal: 'd', code: '', url: 'https://example.com', desc: 'd', tags: '', expires: '2026-07-15' },
+  { id: 'a', name: 'AAA', category: 'AI', pricing: 'paid', deal: 'd', code: '', url: 'https://example.com', desc: 'd', tags: '', expires: '2028-12-01' },
+  { id: 'b', name: 'BBB', category: 'AI', pricing: 'trial', deal: 'd', code: '', url: 'https://example.com', desc: 'd', tags: '', expires: '2028-07-15' },
   { id: 'c', name: 'CCC', category: 'AI', pricing: 'free', deal: 'd', code: '', url: 'https://example.com', desc: 'd', tags: '', expires: null },
-  { id: 'd', name: 'DDD', category: 'AI', pricing: 'lifetime', deal: 'd', code: '', url: 'https://example.com', desc: 'd', tags: 'recommended', expires: '2026-01-01' },
+  { id: 'd', name: 'DDD', category: 'AI', pricing: 'lifetime', deal: 'd', code: '', url: 'https://example.com', desc: 'd', tags: 'recommended', expires: '2028-01-01' },
 ];
 
 describe('setupTheme', () => {
@@ -355,7 +355,7 @@ beforeEach(() => {
     window.__setPage(2);
     window.renderDeals();
     const countEl = document.getElementById('deals-count');
-    expect(/Showing 25–48 of \d+ (featured |all )?deals/.test(countEl.textContent)).toBe(true);
+    expect(/Showing 25–48 of \d+ (featured|active) deals/.test(countEl.textContent)).toBe(true);
   });
 });
 

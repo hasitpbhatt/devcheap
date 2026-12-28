@@ -24,6 +24,48 @@ function renderAffiliateDisclosure() {
   return `<p class="footer-disclosure">Some links on this page are affiliate links. DevCheap may earn a commission if you sign up through them, at no extra cost to you. <a href="${AFFILIATE_DISCLOSURE_URL}">Read our full disclosure</a>.</p>`;
 }
 
+// --- Catalog definitions: the single source of truth for every count on the
+// site. Mirror these in js/search.js (isFeatured / animateCounters) and
+// scripts/generate-llmstxt.js. The three buckets must partition the catalog:
+//   Active (live) = Featured (homepage shortlist) + Archived (active, not shortlisted)
+//   Cataloged total = Active + Not-live (retired / paused / unverified / expired)
+function catalogCounts(deals) {
+  const active = deals.filter(d => isLiveDeal(d));
+  const featured = active.filter(d => isFeaturedDeal(d));
+  const notLive = deals.length - active.length;
+  return {
+    total: deals.length,
+    active: active.length,
+    featured: featured.length,
+    archived: active.length - featured.length,
+    notLive,
+    categories: [...new Set(active.map(d => d.category))].length,
+  };
+}
+
+function isFeaturedDeal(deal) {
+  if (!isLiveDeal(deal)) return false;
+  if (deal.requiresProgram) return false;
+  if (deal.has_affiliate) return true;
+  const r = typeof deal.rating === 'number' ? deal.rating : 0;
+  return r >= FEATURED_RATING_MIN;
+}
+
+function ratingBadgeHTML(deal) {
+  if (typeof deal.rating !== 'number') return '';
+  const label = deal.rating.toFixed(1);
+  return `<a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated ${label} out of 10. How we rate deals">★ ${label}/10</a>`;
+}
+
+function affiliateBadgeHTML(deal) {
+  if (!deal.has_affiliate) return '';
+  return `<span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>`;
+}
+
+function isAutomaticCode(deal) {
+  return Boolean(deal.code && (deal.code.toLowerCase().includes('automatic') || deal.code.toLowerCase().includes('link')));
+}
+
 let dealFaqCache = null;
 async function loadDealFaqs() {
   if (dealFaqCache) return dealFaqCache;
@@ -246,6 +288,22 @@ const REQUIREMENT_LABELS = {
   organization_limits: 'Limits vary by organization and model',
 };
 
+const AUDIENCE_LABELS = {
+  anyone: 'Anyone',
+  oss: 'Open-source projects',
+  startup: 'Startups',
+  student: 'Students',
+  researcher: 'Researchers',
+  accelerator: 'Accelerator members / alumni',
+  developer: 'Developers',
+  sme: 'SMEs',
+  scaleup: 'Scale-ups',
+};
+
+function audienceLabel(audience) {
+  return AUDIENCE_LABELS[audience] || String(audience).replaceAll('_', ' ').replace(/^\w/, c => c.toUpperCase());
+}
+
 function requirementLabel(requirement) {
   return REQUIREMENT_LABELS[requirement] || requirement.replaceAll('_', ' ');
 }
@@ -279,7 +337,9 @@ function renderCardBadges(deal) {
   const gates = gateBadges(deal)
     .map(b => `<span class="deal-card-tag-gate ${b.cls}">${escapeHtml(b.label)}</span>`)
     .join('');
-  return statusBadge + gates;
+  const verifiedAt = deal.verification && deal.verification.verified_at;
+  const verifiedChip = verifiedAt ? `<span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on ${escapeHtml(verifiedAt)}">Verified ${escapeHtml(verifiedAt)}</span>` : '';
+  return verifiedChip + statusBadge + gates;
 }
 
 const OFFER_TYPE_LABEL = {
@@ -305,7 +365,7 @@ function eligibilityRows(deal) {
     rows.push(['Headline value', deal.value.headline]);
   }
   if (el.audience && el.audience.length) {
-    rows.push(['Who can claim', el.audience.join(', ')]);
+    rows.push(['Who can claim', el.audience.map(audienceLabel).join(', ')]);
   }
   if (el.geo_allow && el.geo_allow.length) {
     rows.push(['Region', el.geo_allow.join(', ')]);
@@ -361,9 +421,11 @@ function renderEligibilityPanel(deal) {
 
   const v = deal.verification || {};
   const sourceUrls = [v.source_url, v.additional_source_url].filter(Boolean);
-  const sourceLinks = sourceUrls.map(url =>
-    `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer nofollow">${escapeHtml(url)}</a>`
-  ).join(' and ');
+  const sourceLinks = sourceUrls.map(url => {
+    let label = url;
+    try { label = new URL(url).hostname.replace(/^www\./, ''); } catch { /* keep raw url */ }
+    return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer nofollow">${escapeHtml(label)} (source of truth)</a>`;
+  }).join(' and ');
   const sourceHtml = sourceUrls.length
     ? `<p class="eligibility-source">Terms checked against ${sourceLinks}${v.verified_at ? ` on ${escapeHtml(v.verified_at)}` : ''}. Eligibility is the provider's, not ours — confirm before you apply.</p>`
     : '<p class="eligibility-source">Eligibility is the provider\'s, not ours — confirm the terms before you apply.</p>';
@@ -393,11 +455,13 @@ function renderDealCard(deal, isNested = false) {
 
   // Deals claimed by form/application carry no code at all — an empty
   // "Copy Code" button is a dead control, so render nothing instead.
+  // "Automatic (Link)" deals need no code: say so in words, not as a
+  // disabled button that looks clickable and isn't.
   const couponBtn = !hasCode
     ? ''
     : isPromoAutomatic
-      ? `<button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> ${escapeHtml(deal.code)}</button>`
-      : `<button class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Code</button>`;
+      ? `<span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for ${escapeHtml(deal.name)} — the discount applies automatically">No code needed</span>`
+      : `<button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}" data-code="${escapeHtml(deal.code)}" aria-label="Copy code ${escapeHtml(deal.code)} for ${escapeHtml(deal.name)}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy code</button>`;
 
   const expiresHTML = deal.expires ? `<span class="deal-card-expires">Expires ${escapeHtml(deal.expires)}</span>` : '';
   const whyHTML = deal.why ? `<p class="deal-card-why">${escapeHtml(deal.why)}</p>` : '';
@@ -419,7 +483,8 @@ function renderDealCard(deal, isNested = false) {
     // Mirror the detail-page sidebar: disabled "No longer available" badge.
     const claimBtn = isRetiredDeal(deal)
       ? `<span class="deal-card-btn deal-card-btn-primary" aria-disabled="true" title="${escapeHtml(deal.name)} is retired and no longer accepting signups">No longer available</span>`
-      : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}">Claim Deal</a>`;
+      : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>`;
+    const detailsBtn = `<a href="${folderPrefix}${deal.id}/" class="deal-card-btn deal-card-btn-details" aria-label="View details for ${escapeHtml(deal.name)}">View details</a>`;
 
   return `
       <div class="deal-card">
@@ -428,13 +493,14 @@ function renderDealCard(deal, isNested = false) {
           <span class="deal-card-cat">${escapeHtml(deal.category)}</span>
         </div>
         <div class="deal-card-deal">${escapeHtml(sanitizeDealValue(deal.deal))}</div>
-        ${recommendedBadge}${spotlightBadge}
+        ${recommendedBadge}${spotlightBadge}${ratingBadgeHTML(deal)}${affiliateBadgeHTML(deal)}
         ${whyAndAccessHTML}
         <p class="deal-card-desc">${escapeHtml(deal.desc)}</p>
         <div class="deal-card-tags">${programHTML}${cardBadgesHTML}${tagsHTML}${expiresHTML}</div>
         <div class="deal-card-footer">
             ${claimBtn}
           ${couponBtn}
+          ${detailsBtn}
         </div>
       </div>`;
 }
@@ -447,8 +513,8 @@ function renderTopPickCard(deal) {
   const couponBtn = !hasCode
     ? ''
     : isPromoAutomatic
-      ? `<button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled>${escapeHtml(deal.code)}</button>`
-      : `<button class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}">Copy Code</button>`;
+      ? `<span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for ${escapeHtml(deal.name)} — the discount applies automatically">No code needed</span>`
+      : `<button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="${deal.id}" data-code="${escapeHtml(deal.code)}" aria-label="Copy code ${escapeHtml(deal.code)} for ${escapeHtml(deal.name)}">Copy code</button>`;
   const expiresHTML = deal.expires ? `<span class="top-picks-card-expires">Ends ${escapeHtml(deal.expires)}</span>` : '';
   const whyHTML = deal.why ? `<p class="top-picks-card-why">${escapeHtml(deal.why)}</p>` : '';
   const accessSummaryHTML = deal.eligibility?.summary ? `<p class="top-picks-card-access">${escapeHtml(deal.eligibility.summary)}</p>` : '';
@@ -460,13 +526,13 @@ function renderTopPickCard(deal) {
           <span>Editor's Pick</span>
         </div>
         <div class="top-picks-card-body">
-          <span class="top-picks-card-cat">${escapeHtml(deal.category)}</span>
+          <span class="top-picks-card-cat">${escapeHtml(deal.category)}</span> ${ratingBadgeHTML(deal)}${affiliateBadgeHTML(deal)}
           <h3 class="top-picks-card-title"><a href="deals/${deal.id}/">${escapeHtml(deal.name)}</a></h3>
           <div class="top-picks-card-deal">${escapeHtml(sanitizeDealValue(deal.deal))}</div>
           ${whyAndAccessHTML}
         </div>
         <div class="top-picks-card-footer">
-          <a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}">Claim Deal</a>
+          <a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           ${couponBtn}
           ${expiresHTML}
         </div>
@@ -563,7 +629,7 @@ async function generateAggregatePages(ROOT_DIR, deals) {
       'how-to-pick-free-llm-api': ['google-ai-studio','groq','openrouter','megaseek','zhipu-bigmodel','cerebras','huggingface-free','together-ai'],
       'free-developer-tools-2026': ['github-copilot','codeium','bruno','hoppscotch','posthog','grafana-cloud','better-stack','neon','supabase','appwrite','launchdarkly','retool'],
       'startup-credit-programs': ['aws-activate','google-cloud-startups','microsoft-for-startups','cloudflare-for-startups','digitalocean-startups','openai-startup-credits','anthropic-claude-startups','neon-startup-credits','circleci-startup','credit-for-startups','saasoffers','fin-ai-startup-pack','kong-for-startups'],
-      'best-lifetime-deals-developers': ['polypane','n8nitiator','screpy','fastestvpn','stickypassword','adguard','sendfox','emailit','tidycal','rocketscrape','senderstack','teable'],
+      'best-lifetime-deals-developers': ['bruno','hoppscotch'],
       'saas-zero-budget': ['aws-activate','google-cloud-startups','microsoft-for-startups','cloudflare-for-startups','digitalocean-startups','neon','neon-startup-credits','supabase','cockroachdb-cloud','planetscale','turso','auth0','clerk','posthog','sentry','netlify','vercel'],
       'auth-database-setup': ['neon','supabase','planetscale','upstash','redis-cloud','cockroachdb-cloud','appwrite','pocketbase','auth0','clerk','turso'],
       'ai-feature-cheap': ['openrouter','groq','megaseek','zhipu-bigmodel','cerebras','together-ai','anthropic-claude-startups','openai-startup-credits','cloudflare-workers-ai','deepgram','elevenlabs']
@@ -891,16 +957,14 @@ async function generateArchive(ROOT_DIR, deals, getFileLastMod) {
   const archivePath = path.join(ROOT_DIR, 'archive.html');
   const lastMod = getFileLastMod('data/deals.jsonl');
 
+// Archive = still active, but not in the homepage featured shortlist.
+// This makes the catalog math partition exactly:
+//   Active = Featured + Archived;  Cataloged = Active + Not-live.
+// Retired/paused/unverified deals are NOT here — their detail pages stay
+// live for history, but they do not sit in a list readers browse as live.
+const counts = catalogCounts(deals);
 const archived = deals
-  .filter(d => {
-    if (d.has_affiliate) return false;
-    // Retired deals deliberately stay in the archive: it is the shelf for
-    // "real but not worth pushing", and there they render with a Retired badge
-    // and a non-clickable CTA instead of vanishing unmarked.
-    if (d.expires && new Date(d.expires).getTime() < Date.now()) return false;
-    const r = typeof d.rating === 'number' ? d.rating : 0;
-    return r < FEATURED_RATING_MIN;
-  })
+  .filter(d => isLiveDeal(d) && !isFeaturedDeal(d))
     .sort((a, b) => (b.rating || 0) - (a.rating || 0));
 
   const cards = archived.map(d => renderDealCard(d)).join('\n');
@@ -913,10 +977,10 @@ const archived = deals
   <link rel="canonical" href="https://devcheap.click/archive.html">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <title>Deal Archive — DevCheap</title>
-  <meta name="description" content="All DevCheap developer deals, including community and lower-rated picks. Every deal stays directly linkable.">
+  <meta name="description" content="DevCheap deals that are still active but below the homepage featured shortlist — lower-rated or program-gated, still claimable. Every archived deal stays directly linkable.">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Deal Archive — DevCheap">
-  <meta property="og:description" content="Every DevCheap deal, including lower-rated picks kept directly linkable.">
+  <meta property="og:description" content="Still-active DevCheap deals below the homepage featured shortlist.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://devcheap.click/archive.html">
   <meta property="og:site_name" content="DevCheap">
@@ -940,6 +1004,7 @@ const archived = deals
       <a href="/" class="nav-logo"><span class="nav-logo-badge">devcheap</span></a>
       <div class="nav-links">
         <a href="/#deals" class="nav-link">Deals</a>
+        <a href="/how-verification-works/" class="nav-link">How verification works</a>
         <a href="/#newsletter" class="nav-link">Newsletter</a>
       </div>
     </div>
@@ -947,9 +1012,11 @@ const archived = deals
   <main class="container" style="padding-top:calc(var(--nav-height) + 32px); padding-bottom:64px;">
     <a href="/" class="breadcrumb" style="display:inline-block;margin-bottom:24px;color:var(--text-secondary);text-decoration:none;">&larr; Back to DevCheap</a>
     <h1 class="section-title">Deal Archive</h1>
-    <p class="results-info" style="margin-bottom:24px;">
-      ${archived.length} additional deal${archived.length === 1 ? '' : 's'} not shown on the homepage.
-      These are still verified and directly linkable — share any <code>/deals/&lt;id&gt;/</code> page.
+    <p class="results-info" style="margin-bottom:12px;">
+      ${archived.length} archived deal${archived.length === 1 ? '' : 's'}: still active and claimable, just not in the homepage featured shortlist (rating below ${FEATURED_RATING_MIN} or gated to a startup, student, or accelerator program). May still work — check the eligibility and expiry notes on each deal before you rely on it.
+    </p>
+    <p class="results-info catalog-definitions" style="margin-bottom:24px;">
+      How the counts fit together: <strong>${counts.active} active</strong> deals = <strong>${counts.featured} featured</strong> (homepage shortlist) + <strong>${counts.archived} archived</strong> (this page). The other <strong>${counts.notLive}</strong> cataloged entries are retired, paused, or unverified — they keep their detail pages for history but are not listed as live. Total cataloged: <strong>${counts.total}</strong>. <a href="/how-verification-works/">How verification works</a>
     </p>
     <div class="deals-grid">
 ${cards}
@@ -964,6 +1031,9 @@ ${cards}
       <div class="footer-links">
         <a href="https://github.com/hasitpbhatt/devcheap" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
         <a href="/#newsletter" class="footer-link">Newsletter</a>
+        <a href="/how-verification-works/" class="footer-link">How verification works</a>
+        <a href="/disclosure/" class="footer-link">Disclosure</a>
+        <a href="mailto:hi@devcheap.page" class="footer-link">Contact</a>
       </div>
     </div>
   </footer>
@@ -971,7 +1041,7 @@ ${cards}
 </html>
 `;
   await fs.writeFile(archivePath, html, 'utf-8');
-  console.log(`✅ Generated archive.html with ${archived.length} archived deals (rating < ${FEATURED_RATING_MIN}).`);
+  console.log(`✅ Generated archive.html with ${archived.length} archived deals (active but not featured).`);
 }
 
 async function generateRedirectPages(ROOT_DIR, deals) {
@@ -1136,7 +1206,7 @@ async function generateLlmProviderPages(ROOT_DIR) {
     .replace('{{HUB_OG_URL}}', meta.canonical)
     .replaceAll('{{HUB_OG_IMAGE}}', 'https://devcheap.click/images/og-llm-providers.svg')
     .replace('{{HUB_TOP5}}', buildTop5(list))
-    .replace('{{HUB_LAST_VERIFIED}}', lastVerified)
+    .replaceAll('{{HUB_LAST_VERIFIED}}', lastVerified)
     .replace('{{HUB_BREADCRUMB_TAIL}}', meta.breadcrumbTail || '')
     .replace('{{HUB_TABLE_HEADING}}', meta.tableHeading)
     .replace('{{HUB_CLICK_CATEGORY}}', meta.clickCategory || 'LLM Providers')
@@ -1402,6 +1472,30 @@ async function generateVoicePage(ROOT_DIR) {
   console.log(`✅ Generated /voice/ page`);
 }
 
+async function generateHowVerificationPage(ROOT_DIR, deals) {
+  const templatePath = path.join(ROOT_DIR, 'templates', 'how-verification-works.html');
+  let template;
+  try {
+    template = await fs.readFile(templatePath, 'utf-8');
+  } catch {
+    console.log('⚠️ How-verification-works template not found, skipping.');
+    return;
+  }
+  const counts = catalogCounts(deals);
+  const today = new Date().toISOString().split('T')[0];
+  const html = template
+    .replace(/{{ACTIVE_COUNT}}/g, String(counts.active))
+    .replace(/{{FEATURED_COUNT}}/g, String(counts.featured))
+    .replace(/{{ARCHIVED_COUNT}}/g, String(counts.archived))
+    .replace(/{{NOT_LIVE_COUNT}}/g, String(counts.notLive))
+    .replace(/{{CATALOG_TOTAL}}/g, String(counts.total))
+    .replace(/{{LAST_UPDATED}}/g, today);
+  const outDir = path.join(ROOT_DIR, 'how-verification-works');
+  await fs.mkdir(outDir, { recursive: true });
+  await fs.writeFile(path.join(outDir, 'index.html'), html, 'utf-8');
+  console.log('✅ Generated /how-verification-works/ page');
+}
+
 async function generateRatingRubricPage(ROOT_DIR) {
   const templatePath = path.join(ROOT_DIR, 'templates', 'rating-rubric.html');
   const template = await fs.readFile(templatePath, 'utf-8');
@@ -1501,7 +1595,8 @@ const totalDeals = deals.length;
 const activeDeals = deals.filter(isLiveDeal).length;
 const partnerCount = deals.filter(d => d.has_affiliate && isLiveDeal(d)).length;
 const categories = [...new Set(deals.map(d => d.category))].sort();
-const totalCategories = categories.length;
+const totalCategories = [...new Set(deals.filter(isLiveDeal).map(d => d.category))].length;
+const counts = catalogCounts(deals);
 
 const dealLastMod = getFileLastMod(DEALS_PATH);
 
@@ -1544,12 +1639,10 @@ const categoryDisplayMap = {
   'auth': 'Auth',
   'developer tools': 'Developer Tools',
   'monitoring': 'Monitoring',
-  'domains & hosting': 'Domains & Hosting',
   'storage & cloud': 'Storage & Cloud',
   'security': 'Security',
   'productivity': 'Productivity',
   'seo': 'SEO',
-  'ai': 'AI',
   'social media': 'Social Media',
   'customer support': 'Customer Support',
   'sales & marketing': 'Sales & Marketing',
@@ -1583,34 +1676,34 @@ const categoryButtons = [
    `<div class="categories" id="categories-container" role="tablist">\n ${categoryButtons.join('\n ')}\n </div>`
  );
 
-  // Render featured deal cards for SEO (rating >= 8.0 or has_affiliate)
-  // Program-only deals (startup/student/accelerator) are excluded from the
-  // default homepage featured set; they live on /startup-programs/.
-  const featuredDeals = deals.filter(deal => {
-    if (deal.requiresProgram) return false;
-    if (!isLiveDeal(deal)) return false;
-    if (deal.has_affiliate) return true;
-    const r = typeof deal.rating === 'number' ? deal.rating : 0;
-    return r >= FEATURED_RATING_MIN;
-  });
+  // Render featured deal cards for SEO. Featured = active, not
+  // program-only, and (rating >= 8.0 or affiliate). Program-only deals
+  // (startup/student/accelerator) live on /startup-programs/ and in the
+  // archive; see isFeaturedDeal() at the top of this file.
+  const featuredDeals = deals.filter(isFeaturedDeal);
   const featuredCards = featuredDeals.map(d => renderDealCard(d)).join('\n');
-  indexHtml = indexHtml.replace('{{DEAL_CARDS}}', featuredCards);
+  // The committed index.html no longer contains the {{DEAL_CARDS}} placeholder
+  // (it was consumed by an early build), so a placeholder-only replace silently
+  // froze the pre-rendered grid. Replace the live grid contents when needed.
+  // Function replacers avoid $-pattern surprises in card HTML ($200 etc.).
+  if (indexHtml.includes('{{DEAL_CARDS}}')) {
+    indexHtml = indexHtml.replace('{{DEAL_CARDS}}', () => featuredCards);
+  } else {
+    indexHtml = indexHtml.replace(
+      /(<div id="deals-grid" class="deals-grid">)[\s\S]*?(?=<\/div>\s*<nav id="pagination")/,
+      (_, p1) => `${p1}\n${featuredCards}\n`
+    );
+  }
 
   // Top Picks: 6 hand-curated deals for the homepage hero strip.
   // Selection rules:
-  //   1. Pin the "minimax-week" deal while it is still active (campaign ends 2026-09-06).
-  //   2. Fill remaining slots with active, high-rated affiliate deals.
-  //   3. If fewer than 6 affiliate deals qualify, top up with highest-rated non-affiliate.
-  //   4. Cap at 6.
+  //   1. Fill slots with active, high-rated affiliate deals.
+  //   2. If fewer than 6 affiliate deals qualify, top up with highest-rated non-affiliate.
+  //   3. Cap at 6.
   const TOP_PICKS_LIMIT = 6;
   const isActive = (deal) => !deal.expires || new Date(deal.expires).getTime() >= Date.now();
   const topPicksPicks = [];
   const topPicksUsed = new Set();
-  const pinned = featuredDeals.find(d => d.id === 'minimax-week' && isActive(d));
-  if (pinned) {
-    topPicksPicks.push(pinned);
-    topPicksUsed.add(pinned.id);
-  }
   const affiliatePool = featuredDeals
     .filter(d => d.has_affiliate && isActive(d) && !topPicksUsed.has(d.id))
     .sort((a, b) => (b.rating || 0) - (a.rating || 0));
@@ -1630,7 +1723,14 @@ const categoryButtons = [
     }
   }
   const topPicksCards = topPicksPicks.map(d => renderTopPickCard(d)).join('\n');
-  indexHtml = indexHtml.replace('{{TOP_PICKS}}', topPicksCards);
+  if (indexHtml.includes('{{TOP_PICKS}}')) {
+    indexHtml = indexHtml.replace('{{TOP_PICKS}}', () => topPicksCards);
+  } else {
+    indexHtml = indexHtml.replace(
+      /(<div id="top-picks-grid" class="top-picks-grid">)[\s\S]*?(?=<\/div>\s*<\/div>\s*<\/section>)/,
+      (_, p1) => `${p1}\n${topPicksCards}\n        `
+    );
+  }
 
   // Update How It Works section counts
   indexHtml = indexHtml.replace(
@@ -1641,6 +1741,19 @@ const categoryButtons = [
     /<span id="how-it-works-cats">.*?<\/span>/,
     `<span id="how-it-works-cats">${totalCategories}</span>`
   );
+  // Catalog definition counts (homepage "what the numbers mean" note).
+  for (const [id, value] of [
+    ['catalog-active', counts.active],
+    ['catalog-featured', counts.featured],
+    ['catalog-archived', counts.archived],
+    ['catalog-notlive', counts.notLive],
+    ['catalog-total', counts.total],
+  ]) {
+    indexHtml = indexHtml.replace(
+      new RegExp(`<span id="${id}">.*?<\/span>`),
+      `<span id="${id}">${value}</span>`
+    );
+  }
   await fs.writeFile(INDEX_PATH, indexHtml, 'utf-8');
 console.log('✅ Main index.html updated.');
 
@@ -1677,7 +1790,7 @@ console.log('✅ Main index.html updated.');
     const isSpotlight = deal.tags && deal.tags.toLowerCase().includes('spotlight');
     const spotlightBadge = isSpotlight ? `<span class="deal-card-badge-spotlight" style="margin-bottom:0"><svg class="icon icon-spotlight" width="12" height="12"><use href="/images/icons.svg#icon-spotlight"/></svg> Spotlight</span>` : '';
     
-    const badgesRow = `${recommendedBadge}${spotlightBadge}${renderCardBadges(deal)}`;
+    const badgesRow = `${recommendedBadge}${spotlightBadge}${ratingBadgeHTML(deal)}${affiliateBadgeHTML(deal)}${renderCardBadges(deal)}`;
     const accessNote = deal.eligibility?.summary
       ? `\n            <p class="detail-access-note">${escapeHtml(deal.eligibility.summary)} See the full terms below.</p>`
       : (deal.eligibility?.requirements?.length
@@ -1687,15 +1800,15 @@ console.log('✅ Main index.html updated.');
     const trackedUrl = buildTrackedUrl(deal);
     const claimButton = isRetiredDeal(deal)
       ? `<span class="sidebar-btn sidebar-btn-disabled" aria-label="${escapeHtml(deal.name)} is retired and no longer accepting signups">No longer available</span>`
-      : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" aria-label="Claim ${escapeHtml(deal.name)} deal - opens in new tab">Claim Deal</a>`;
+      : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" id="claim-offer-btn" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)">Go to offer ↗</a>`;
 
     const isPromoAutomatic = deal.code ? (deal.code.toLowerCase().includes('automatic') || deal.code.toLowerCase().includes('link')) : false;
     const hasCode = typeof deal.code === 'string' && deal.code.trim() !== '';
     const couponButton = !hasCode
       ? ''
       : isPromoAutomatic
-        ? `<button class="sidebar-btn sidebar-btn-secondary" style="opacity:0.5;cursor:default" disabled aria-label="${escapeHtml(deal.name)} discount is automatic, no code needed"><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic Discount</button>`
-        : `<button id="copy-coupon-btn" class="sidebar-btn sidebar-btn-secondary" data-code="${escapeHtml(deal.code)}" aria-label="Copy coupon code ${escapeHtml(deal.code)} for ${escapeHtml(deal.name)}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Coupon (${escapeHtml(deal.code)})</button>`;
+        ? `<span class="sidebar-btn sidebar-btn-secondary sidebar-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for ${escapeHtml(deal.name)} — the discount applies automatically">No code needed — applies via the offer link</span>`
+        : `<button type="button" id="copy-coupon-btn" class="sidebar-btn sidebar-btn-secondary" data-code="${escapeHtml(deal.code)}" aria-label="Copy coupon code ${escapeHtml(deal.code)} for ${escapeHtml(deal.name)}"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy coupon (${escapeHtml(deal.code)})</button>`;
 
     let related = deals.filter(d => d.category === deal.category && d.id !== deal.id && isLiveDeal(d));
     if (related.length < 3) {
@@ -1759,6 +1872,8 @@ const productJson = {
       .replace(/{{DEAL_CATEGORY_SLUG}}/g, escapeHtml(deal.category.toLowerCase()))
       .replace(/{{DEAL_CATEGORY_ENCODED}}/g, encodeURIComponent(deal.category.toLowerCase()))
       .replace(/{{DEAL_BADGES}}/g, badgesRow)
+      .replace(/{{DEAL_RATING}}/g, typeof deal.rating === 'number' ? `<a href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated ${deal.rating.toFixed(1)} out of 10. How we rate deals">${deal.rating.toFixed(1)}/10 ★</a>` : 'Not rated')
+      .replace(/{{DEAL_VERIFIED}}/g, (() => { const v = deal.verification || {}; if (!v.verified_at) return 'Not recorded — confirm terms on the provider site'; const dateHtml = escapeHtml(v.verified_at); return v.source_url ? `<a href="${escapeHtml(v.source_url)}" target="_blank" rel="noopener noreferrer nofollow" title="Source of truth for this offer">${dateHtml}</a>` : dateHtml; })())
       .replace(/{{DEAL_STATUS}}/g, escapeHtml((statusMeta(deal) || { label: 'Unrated' }).label))
       .replace(/{{DEAL_STATUS_COLOR}}/g, (statusMeta(deal) || { color: 'var(--text-secondary)' }).color)
       .replace(/{{DEAL_ACCESS_NOTE}}/g, accessNote)
@@ -1831,6 +1946,7 @@ const productJson = {
 
   // Add legal/affiliate disclosure page
   sitemapXml += `<url>\n  <loc>https://devcheap.click/disclosure/</loc>\n  <lastmod>${today}</lastmod>\n  <changefreq>monthly</changefreq>\n  <priority>0.3</priority>\n</url>\n`;
+  sitemapXml += `<url>\n  <loc>https://devcheap.click/how-verification-works/</loc>\n  <lastmod>${today}</lastmod>\n  <changefreq>monthly</changefreq>\n  <priority>0.4</priority>\n</url>\n`;
 
   // Add LLM Providers directory hub
   sitemapXml += `<url>\n  <loc>https://devcheap.click/llm-providers/</loc>\n  <lastmod>${today}</lastmod>\n  <changefreq>weekly</changefreq>\n  <priority>0.7</priority>\n</url>\n`;
@@ -1881,6 +1997,7 @@ const productJson = {
 
   // 8d. Generate trust & utility pages
   await generateTransparencyPage(ROOT_DIR, deals);
+  await generateHowVerificationPage(ROOT_DIR, deals);
   await generateVoicePage(ROOT_DIR);
   await generateRatingRubricPage(ROOT_DIR);
   await generateStackPage(ROOT_DIR);

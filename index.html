@@ -134,6 +134,7 @@
           <a href="#top-picks" class="nav-link">Top Picks</a>
           <a href="#deals" class="nav-link">Deals</a>
           <a href="/llm-providers/" class="nav-link">LLM Providers</a>
+          <a href="/how-verification-works/" class="nav-link">How verification works</a>
           <a href="#newsletter" class="nav-link">Newsletter</a>
         <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
           <svg class="icon icon-moon" width="18" height="18" style="display:none"><use href="/images/icons.svg#icon-moon"/></svg>
@@ -160,16 +161,16 @@
 </div>
         <div class="hero-stats">
           <div class="hero-stat">
-            <span class="hero-stat-num" id="stat-deals" data-prefix="">367</span>
+            <span class="hero-stat-num" id="stat-deals" data-prefix="">366</span>
             <span class="hero-stat-label">Active deals</span>
           </div>
           <div class="hero-stat">
-            <span class="hero-stat-num" id="stat-categories" data-prefix="">26</span>
+            <span class="hero-stat-num" id="stat-categories" data-prefix="">24</span>
             <span class="hero-stat-label">Categories</span>
           </div>
           <div class="hero-stat">
             <span class="hero-stat-num" id="stat-partners" data-prefix="">10</span>
-            <span class="hero-stat-label">Partners</span>
+            <span class="hero-stat-label" title="Deals with an affiliate link (optional, always badged and disclosed). Partners never pay for placement or ratings.">Affiliate partners</span>
           </div>
         </div>
       </div>
@@ -208,7 +209,9 @@
               <input id="newsletter-email" type="email" class="newsletter-input" placeholder="you@example.com" required autocomplete="email">
               <button type="submit" class="newsletter-submit">Subscribe</button>
             </div>
-            <p class="newsletter-note">Free. Unsubscribe anytime.</p>
+            <p class="newsletter-note">Free. One short email a week. Unsubscribe anytime.</p>
+            <p id="newsletter-status" class="newsletter-status" role="status" aria-live="polite" hidden></p>
+            <p class="newsletter-note">New here? <a href="/articles/free-developer-tools-2026/">See what we cover</a> before you subscribe.</p>
           </form>
         </div>
         <div class="newsletter-visual">
@@ -252,7 +255,8 @@
             <p>Click any deal to go straight to the offer page. No DevCheap account, no paywall, no affiliate gating. Coupon codes are listed openly for direct use.</p>
           </div>
         </div>
-        <p class="how-it-works-summary">Currently tracking <span id="how-it-works-count">367</span> active deals across <span id="how-it-works-cats">26</span> categories &mdash; ranging from $200 free cloud credits to $250,000 startup packages.</p>
+        <p class="how-it-works-summary">Currently tracking <span id="how-it-works-count">366</span> active deals across <span id="how-it-works-cats">24</span> categories &mdash; ranging from $200 free cloud credits to $250,000 startup packages.</p>
+        <p class="catalog-definitions-note">What the numbers mean: <strong><span id="catalog-active">366</span> active</strong> deals = <strong><span id="catalog-featured">46</span> featured</strong> (this shortlist) + <strong><span id="catalog-archived">320</span> archived</strong> (still active, not shortlisted &mdash; use &ldquo;Show all active deals&rdquo;). The other <strong><span id="catalog-notlive">17</span></strong> cataloged entries are retired, paused, or unverified and keep their detail pages for history. <a href="/how-verification-works/">How verification works</a>.</p>
       </div>
     </section>
 
@@ -263,21 +267,21 @@
           <p class="top-picks-subtitle">Hand-selected by our editors. Affiliate-supported.</p>
         </div>
         <div id="top-picks-grid" class="top-picks-grid">
-          
+
       <article class="top-picks-card top-picks-card--affiliate">
         <div class="top-picks-card-rank">
           <svg class="icon icon-star" width="14" height="14" aria-hidden="true"><use href="/images/icons.svg#icon-star"/></svg>
           <span>Editor's Pick</span>
         </div>
         <div class="top-picks-card-body">
-          <span class="top-picks-card-cat">AI</span>
+          <span class="top-picks-card-cat">AI &amp; LLM</span> <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.5 out of 10. How we rate deals">★ 8.5/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
           <h3 class="top-picks-card-title"><a href="deals/gamma/">Gamma</a></h3>
           <div class="top-picks-card-deal">Free Tier — 10 Cards/Prompt</div>
           <p class="top-picks-card-why">Free AI presentation and doc creation — no credit card needed, 10 cards per prompt</p>
         </div>
         <div class="top-picks-card-footer">
-          <a href="https://try.gamma.app/vwi953t7x0ir?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=gamma" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="gamma">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled>Automatic (Link)</button>
+          <a href="https://try.gamma.app/vwi953t7x0ir?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=gamma" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="gamma" aria-label="Go to the Gamma offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Gamma — the discount applies automatically">No code needed</span>
           
         </div>
       </article>
@@ -288,14 +292,14 @@
           <span>Editor's Pick</span>
         </div>
         <div class="top-picks-card-body">
-          <span class="top-picks-card-cat">Hosting &amp; Cloud</span>
+          <span class="top-picks-card-cat">Hosting &amp; Cloud</span> <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.7 out of 10. How we rate deals">★ 7.7/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
           <h3 class="top-picks-card-title"><a href="deals/digitalocean/">DigitalOcean</a></h3>
           <div class="top-picks-card-deal">$200 Free Credits (60 days)</div>
           <p class="top-picks-card-why">$200 free credits — deploy VMs and K8s clusters to test before paying</p>
         </div>
         <div class="top-picks-card-footer">
-          <a href="https://www.digitalocean.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=digitalocean" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="digitalocean">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled>Automatic (Link)</button>
+          <a href="https://www.digitalocean.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=digitalocean" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="digitalocean" aria-label="Go to the DigitalOcean offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for DigitalOcean — the discount applies automatically">No code needed</span>
           
         </div>
       </article>
@@ -306,14 +310,14 @@
           <span>Editor's Pick</span>
         </div>
         <div class="top-picks-card-body">
-          <span class="top-picks-card-cat">Hosting &amp; Cloud</span>
+          <span class="top-picks-card-cat">Hosting &amp; Cloud</span> <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.4 out of 10. How we rate deals">★ 7.4/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
           <h3 class="top-picks-card-title"><a href="deals/linode/">Linode (Akamai)</a></h3>
           <div class="top-picks-card-deal">$100 Free Credit for New Accounts</div>
           <p class="top-picks-card-why">$100 free credit — high-performance VMs at competitive pricing</p>
         </div>
         <div class="top-picks-card-footer">
-          <a href="https://www.linode.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=linode" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="linode">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" data-deal-id="linode">Copy Code</button>
+          <a href="https://www.linode.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=linode" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="linode" aria-label="Go to the Linode (Akamai) offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="linode" data-code="LINODE100" aria-label="Copy code LINODE100 for Linode (Akamai)">Copy code</button>
           
         </div>
       </article>
@@ -324,14 +328,14 @@
           <span>Editor's Pick</span>
         </div>
         <div class="top-picks-card-body">
-          <span class="top-picks-card-cat">APIs &amp; Payments</span>
+          <span class="top-picks-card-cat">APIs &amp; Payments</span> <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.4 out of 10. How we rate deals">★ 7.4/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
           <h3 class="top-picks-card-title"><a href="deals/stripe/">Stripe</a></h3>
           <div class="top-picks-card-deal">$100 Free Processing Credits</div>
           <p class="top-picks-card-why">$100 free processing — test payment infrastructure at scale for free</p>
         </div>
         <div class="top-picks-card-footer">
-          <a href="https://stripe.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=stripe" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="stripe">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled>Automatic (Link)</button>
+          <a href="https://stripe.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=stripe" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="stripe" aria-label="Go to the Stripe offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Stripe — the discount applies automatically">No code needed</span>
           
         </div>
       </article>
@@ -342,14 +346,14 @@
           <span>Editor's Pick</span>
         </div>
         <div class="top-picks-card-body">
-          <span class="top-picks-card-cat">Hosting &amp; Cloud</span>
+          <span class="top-picks-card-cat">Hosting &amp; Cloud</span> <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.4 out of 10. How we rate deals">★ 7.4/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
           <h3 class="top-picks-card-title"><a href="deals/vultr/">Vultr</a></h3>
-          <div class="top-picks-card-deal">$100 Free Credit (New Customers)</div>
-          <p class="top-picks-card-why">$100 free credit — deploy bare metal or GPU instances to evaluate performance</p>
+          <div class="top-picks-card-deal">$300 Free Credit (New Customers)</div>
+          <p class="top-picks-card-why">$300 new-customer credit with code FLY300VULTR — expires 30 days after activation; select products only</p>
         </div>
         <div class="top-picks-card-footer">
-          <a href="https://www.vultr.com/?ref=9910327&utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=vultr" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vultr">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" data-deal-id="vultr">Copy Code</button>
+          <a href="https://www.vultr.com/?ref=9910327&utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=vultr" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vultr" aria-label="Go to the Vultr offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="vultr" data-code="FLY300VULTR" aria-label="Copy code FLY300VULTR for Vultr">Copy code</button>
           
         </div>
       </article>
@@ -360,14 +364,14 @@
           <span>Editor's Pick</span>
         </div>
         <div class="top-picks-card-body">
-          <span class="top-picks-card-cat">Monitoring</span>
+          <span class="top-picks-card-cat">Monitoring</span> <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 6.6 out of 10. How we rate deals">★ 6.6/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
           <h3 class="top-picks-card-title"><a href="deals/datadog/">Datadog</a></h3>
           <div class="top-picks-card-deal">14-day Free Trial + $100 Credits</div>
           <p class="top-picks-card-why">$100 credits + 14-day trial — test full APM suite for free</p>
         </div>
         <div class="top-picks-card-footer">
-          <a href="https://www.datadoghq.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=datadog" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="datadog">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled>Automatic (Link)</button>
+          <a href="https://www.datadoghq.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=datadog" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="datadog" aria-label="Go to the Datadog offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Datadog — the discount applies automatically">No code needed</span>
           
         </div>
       </article>
@@ -399,11 +403,9 @@
  <button type="button" class="cat-btn" data-cat="auth" role="tab" aria-selected="false">Auth</button>
  <button type="button" class="cat-btn" data-cat="developer tools" role="tab" aria-selected="false">Developer Tools</button>
  <button type="button" class="cat-btn" data-cat="monitoring" role="tab" aria-selected="false">Monitoring</button>
- <button type="button" class="cat-btn" data-cat="domains &amp; hosting" role="tab" aria-selected="false">Domains &amp; Hosting</button>
  <button type="button" class="cat-btn" data-cat="storage &amp; cloud" role="tab" aria-selected="false">Storage &amp; Cloud</button>
  <button type="button" class="cat-btn" data-cat="security" role="tab" aria-selected="false">Security</button>
  <button type="button" class="cat-btn" data-cat="productivity" role="tab" aria-selected="false">Productivity</button>
- <button type="button" class="cat-btn" data-cat="ai" role="tab" aria-selected="false">AI</button>
  <button type="button" class="cat-btn" data-cat="customer support" role="tab" aria-selected="false">Customer Support</button>
  <button type="button" class="cat-btn" data-cat="sales &amp; marketing" role="tab" aria-selected="false">Sales &amp; Marketing</button>
  <button type="button" class="cat-btn" data-cat="design &amp; collaboration" role="tab" aria-selected="false">Design &amp; Collaboration</button>
@@ -418,10 +420,22 @@
  <button type="button" class="cat-btn" data-cat="students &amp; education" role="tab" aria-selected="false">Students &amp; Education</button>
  </div>
           <div class="filter-chips" id="filter-chips" role="group" aria-label="Additional filters">
+            <div class="filter-group" role="group" aria-labelledby="filter-group-editorial">
+              <span class="filter-group-label" id="filter-group-editorial">Editorial</span>
+              <div class="filter-group-chips">
             <button type="button" class="filter-chip" data-filter="recommended" aria-pressed="false">
               <svg class="icon icon-star" width="14" height="14"><use href="/images/icons.svg#icon-star"/></svg>
               Recommended
             </button>
+            <button type="button" class="filter-chip" data-filter="spotlight" aria-pressed="false">
+              <svg class="icon icon-spotlight" width="14" height="14"><use href="/images/icons.svg#icon-spotlight"/></svg>
+              Spotlight
+            </button>
+              </div>
+            </div>
+            <div class="filter-group" role="group" aria-labelledby="filter-group-time">
+              <span class="filter-group-label" id="filter-group-time">Time</span>
+              <div class="filter-group-chips">
             <button type="button" class="filter-chip" data-filter="expiringSoon" aria-pressed="false">
               <svg class="icon icon-clock" width="14" height="14"><use href="/images/icons.svg#icon-clock"/></svg>
               Expiring Soon
@@ -430,10 +444,23 @@
               <svg class="icon icon-infinity" width="14" height="14"><use href="/images/icons.svg#icon-infinity"/></svg>
               No Expiry
             </button>
+              </div>
+            </div>
+            <div class="filter-group" role="group" aria-labelledby="filter-group-mechanics">
+              <span class="filter-group-label" id="filter-group-mechanics">Offer mechanics</span>
+              <div class="filter-group-chips">
 <button type="button" class="filter-chip" data-filter="hasCoupon" aria-pressed="false">
 <svg class="icon icon-coupon" width="14" height="14"><use href="/images/icons.svg#icon-coupon"/></svg>
 Coupons
 </button>
+<button type="button" class="filter-chip" data-filter="automatic" aria-pressed="false">
+No code needed
+</button>
+              </div>
+            </div>
+            <div class="filter-group" role="group" aria-labelledby="filter-group-pricing">
+              <span class="filter-group-label" id="filter-group-pricing">Price model</span>
+              <div class="filter-group-chips">
 <button type="button" class="filter-chip" data-filter="free" aria-pressed="false">
 <svg class="icon icon-free" width="14" height="14"><use href="/images/icons.svg#icon-free"/></svg>
 Free
@@ -450,13 +477,15 @@ Paid
 <svg class="icon icon-lifetime" width="14" height="14"><use href="/images/icons.svg#icon-lifetime"/></svg>
 Lifetime
 </button>
+              </div>
+            </div>
 </div>
 <div id="active-filter-badges" class="active-filter-badges" aria-label="Active filters" role="list"></div>
 </div>
 <div class="deals-toolbar">
-  <p id="deals-count" class="results-info" aria-live="polite">367 active deals</p>
+  <p id="deals-count" class="results-info" aria-live="polite">366 active deals</p>
   <button type="button" id="toggle-archive-btn" class="archive-toggle" aria-pressed="false">
-    Show all deals (incl. archive)
+    Show all active deals (featured + archived)
   </button>
   <div class="sort-wrap">
     <label for="sort-select" class="sort-label">Sort by</label>
@@ -468,21 +497,24 @@ Lifetime
     </select>
   </div>
 </div>
+<p class="cta-safety-note">&ldquo;Go to offer&rdquo; opens the provider&rsquo;s site in a new tab &mdash; you&rsquo;ll finish signup there. DevCheap never asks for card or payment details. <a href="/how-verification-works/">How verification works</a></p>
+<p id="cta-feedback" class="cta-feedback" role="status" aria-live="polite" hidden></p>
 <div id="deals-grid" class="deals-grid">
-      
+
       <div class="deal-card">
         <div class="deal-card-header">
           <h3 class="deal-card-title"><a href="deals/amd-ai-developer-program/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">AMD AI Developer Program</a></h3>
           <span class="deal-card-cat">GPU Compute</span>
         </div>
         <div class="deal-card-deal">Free Membership + Complimentary Compute Credits</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.2 out of 10. How we rate deals">★ 8.2/10</a>
         <p class="deal-card-why">The only route to free AMD Instinct GPU credits anywhere, and joining takes minutes with no hardware and no card</p>
         <p class="deal-card-desc">Free membership for developers, students and startups, with complimentary compute credits from AMD Developer Cloud or Fireworks AI, or instant API access through Token Lab. Joining also includes a one-month complimentary DeepLearning.AI membership, a ten-level points scheme as you complete developer activities, and ROCm certification paths. No AMD hardware required.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">gpu</span><span class="deal-card-tag">amd</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">credits</span><span class="deal-card-tag">membership</span><span class="deal-card-tag">recommended</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-11-24">Verified 2026-11-24</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">amd</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">credits</span><span class="deal-card-tag">membership</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://developer.amd.com/ai-developer-program/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=amd-ai-developer-program" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="amd-ai-developer-program">Claim Deal</a>
+            <a href="https://developer.amd.com/ai-developer-program/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=amd-ai-developer-program" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="amd-ai-developer-program" aria-label="Go to the AMD AI Developer Program offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           
+          <a href="deals/amd-ai-developer-program/" class="deal-card-btn deal-card-btn-details" aria-label="View details for AMD AI Developer Program">View details</a>
         </div>
       </div>
 
@@ -492,13 +524,14 @@ Lifetime
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">Free &amp; Open Source, No Card</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">Local-first LLM tracing you can run yourself, free and no card</p>
         <p class="deal-card-desc">Open-source LLM tracing and evaluation you can run locally with a single command or use on the free Arize AX cloud. No credit card required to start tracing in a notebook.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">observability</span><span class="deal-card-tag">evaluation</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">no-credit-card</span></div>
         <div class="deal-card-footer">
-            <a href="https://arize.com/phoenix/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=arizephoenix" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="arize-phoenix">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://arize.com/phoenix/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=arizephoenix" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="arize-phoenix" aria-label="Go to the Arize Phoenix offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Arize Phoenix — the discount applies automatically">No code needed</span>
+          <a href="deals/arize-phoenix/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Arize Phoenix">View details</a>
         </div>
       </div>
 
@@ -508,13 +541,14 @@ Lifetime
           <span class="deal-card-cat">Hosting &amp; Cloud</span>
         </div>
         <div class="deal-card-deal">Free Tier (CDN, Workers, Pages, D1, R2)</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.1 out of 10. How we rate deals">★ 8.1/10</a>
         <p class="deal-card-why">Free CDN + Workers + Pages + D1 + R2 — saves $200+/mo vs. AWS</p>
         <p class="deal-card-desc">Free CDN, DDoS protection, serverless Workers, Pages hosting, D1 database, and R2 storage — unlimited bandwidth on the free plan and 100,000 Workers requests per day.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">cdn</span><span class="deal-card-tag">serverless</span><span class="deal-card-tag">workers</span><span class="deal-card-tag">pages</span><span class="deal-card-tag">d1</span><span class="deal-card-tag">r2</span><span class="deal-card-tag">database</span><span class="deal-card-tag">hosting</span><span class="deal-card-tag">edge</span></div>
         <div class="deal-card-footer">
-            <a href="https://cloudflare.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=cloudflare" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="cloudflare">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://cloudflare.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=cloudflare" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="cloudflare" aria-label="Go to the Cloudflare offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Cloudflare — the discount applies automatically">No code needed</span>
+          <a href="deals/cloudflare/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Cloudflare">View details</a>
         </div>
       </div>
 
@@ -524,13 +558,14 @@ Lifetime
           <span class="deal-card-cat">Storage &amp; Cloud</span>
         </div>
         <div class="deal-card-deal">Free Tier</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">10GB free zero egress.</p>
         <p class="deal-card-desc">S3-compatible object storage zero egress.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">s3</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.cloudflare.com/products/r2?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=r2" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="cloudflare-r2">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.cloudflare.com/products/r2?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=r2" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="cloudflare-r2" aria-label="Go to the Cloudflare R2 offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Cloudflare R2 — the discount applies automatically">No code needed</span>
+          <a href="deals/cloudflare-r2/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Cloudflare R2">View details</a>
         </div>
       </div>
 
@@ -540,13 +575,14 @@ Lifetime
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">10,000 Neurons/Day Free</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">10K free neurons/day on Cloudflare&#039;s global edge — ~200 LLM requests daily with no credit card</p>
         <p class="deal-card-desc">Global edge inference platform with 10,000 free neurons per day (resets daily — ~200 LLM requests). 50+ open-source models including Llama 3.3, Mistral Small, Qwen, Stable Diffusion XL, Whisper. No credit card needed. Runs on 300+ global data centers.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">llm</span><span class="deal-card-tag">api</span><span class="deal-card-tag">inference</span><span class="deal-card-tag">cloudflare</span><span class="deal-card-tag">workers</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://developers.cloudflare.com/workers-ai?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=cloudflareworkersai" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="cloudflare-workers-ai">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://developers.cloudflare.com/workers-ai?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=cloudflareworkersai" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="cloudflare-workers-ai" aria-label="Go to the Cloudflare Workers AI offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Cloudflare Workers AI — the discount applies automatically">No code needed</span>
+          <a href="deals/cloudflare-workers-ai/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Cloudflare Workers AI">View details</a>
         </div>
       </div>
 
@@ -556,13 +592,14 @@ Lifetime
           <span class="deal-card-cat">Open Source Programs</span>
         </div>
         <div class="deal-card-deal">6 Months ChatGPT Pro (Includes Codex)</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">Six months of ChatGPT Pro and Codex for selected open-source maintainers, with Codex Security API credits when the project needs them.</p>
         <p class="deal-card-desc">OpenAI gives selected open-source maintainers six months of ChatGPT Pro, which includes Codex, plus Codex Security API credits subject to project needs. Maintainers of active open-source projects apply through the form; selection is not automatic.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">open-source</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">coding</span><span class="deal-card-tag">codex</span><span class="deal-card-tag">credits</span><span class="deal-card-tag">recommended</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-12-22">Verified 2026-12-22</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">coding</span><span class="deal-card-tag">codex</span><span class="deal-card-tag">credits</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://openai.com/form/codex-for-oss/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=openaicodexoss" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="openai-codex-oss">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://openai.com/form/codex-for-oss/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=openaicodexoss" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="openai-codex-oss" aria-label="Go to the Codex for Open Source offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Codex for Open Source — the discount applies automatically">No code needed</span>
+          <a href="deals/openai-codex-oss/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Codex for Open Source">View details</a>
         </div>
       </div>
 
@@ -572,29 +609,14 @@ Lifetime
           <span class="deal-card-cat">Database</span>
         </div>
         <div class="deal-card-deal">Free Forever Tier (8GB, No Card)</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">A genuinely usable 8GB cluster free forever, no credit card</p>
         <p class="deal-card-desc">A real operational Capella cluster on the free tier rather than a sandbox: one node with 8GB, plus SQL, key-value, vector, and full-text search. No credit card required.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">database</span><span class="deal-card-tag">nosql</span><span class="deal-card-tag">vector</span><span class="deal-card-tag">documents</span><span class="deal-card-tag">no-credit-card</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.couchbase.com/products/capella/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=couchbasecapella" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="couchbase-capella">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
-        </div>
-      </div>
-
-      <div class="deal-card">
-        <div class="deal-card-header">
-          <h3 class="deal-card-title"><a href="deals/credit-for-startups/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">Credit for Startups</a></h3>
-          <span class="deal-card-cat">Developer Tools</span>
-        </div>
-        <div class="deal-card-deal">$1M+ Startup Credits Directory</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
-        <p class="deal-card-why">Directory of 43+ credit programs worth $1M+ — find and compare all available startup credits</p>
-        <p class="deal-card-desc">Credit for Startups is a comprehensive directory of 43+ credit programs worth over $1M total. Browse AI/ML credits (21 programs), Cloud credits (8 programs), and Developer Tool credits (18 programs). Includes programs from Google Cloud, Microsoft, AWS, Anthropic, Mixpanel, Sentry, and more.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">directory</span><span class="deal-card-tag">startup</span><span class="deal-card-tag">credits</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">cloud</span><span class="deal-card-tag">developer-tools</span><span class="deal-card-tag">recommended</span></div>
-        <div class="deal-card-footer">
-            <a href="https://creditforstartups.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=creditforstartups" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="credit-for-startups">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.couchbase.com/products/capella/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=couchbasecapella" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="couchbase-capella" aria-label="Go to the Couchbase Capella offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Couchbase Capella — the discount applies automatically">No code needed</span>
+          <a href="deals/couchbase-capella/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Couchbase Capella">View details</a>
         </div>
       </div>
 
@@ -604,13 +626,14 @@ Lifetime
           <span class="deal-card-cat">Monitoring</span>
         </div>
         <div class="deal-card-deal">14-day Free Trial + $100 Credits</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 6.6 out of 10. How we rate deals">★ 6.6/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
         <p class="deal-card-why">$100 credits + 14-day trial — test full APM suite for free</p>
         <p class="deal-card-desc">Monitor infrastructure, logs, and applications with 14-day free trial.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">monitoring</span><span class="deal-card-tag">logs</span><span class="deal-card-tag">infrastructure</span><span class="deal-card-tag">apm</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-11-24">Verified 2026-11-24</span><span class="deal-card-tag">monitoring</span><span class="deal-card-tag">logs</span><span class="deal-card-tag">infrastructure</span><span class="deal-card-tag">apm</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.datadoghq.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=datadog" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="datadog">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.datadoghq.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=datadog" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="datadog" aria-label="Go to the Datadog offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Datadog — the discount applies automatically">No code needed</span>
+          <a href="deals/datadog/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Datadog">View details</a>
         </div>
       </div>
 
@@ -620,13 +643,14 @@ Lifetime
           <span class="deal-card-cat">Hosting &amp; Cloud</span>
         </div>
         <div class="deal-card-deal">$200 Free Credits (60 days)</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.7 out of 10. How we rate deals">★ 7.7/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
         <p class="deal-card-why">$200 free credits — deploy VMs and K8s clusters to test before paying</p>
         <p class="deal-card-desc">Deploy VMs, databases, Kubernetes, and serverless functions. $200 credits for 60 days.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">vps</span><span class="deal-card-tag">cloud</span><span class="deal-card-tag">kubernetes</span><span class="deal-card-tag">droplet</span><span class="deal-card-tag">hosting</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.digitalocean.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=digitalocean" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="digitalocean">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.digitalocean.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=digitalocean" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="digitalocean" aria-label="Go to the DigitalOcean offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for DigitalOcean — the discount applies automatically">No code needed</span>
+          <a href="deals/digitalocean/" class="deal-card-btn deal-card-btn-details" aria-label="View details for DigitalOcean">View details</a>
         </div>
       </div>
 
@@ -636,13 +660,14 @@ Lifetime
           <span class="deal-card-cat">GPU Compute</span>
         </div>
         <div class="deal-card-deal">Free Supercomputer GPU Access for EU Startups</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.6 out of 10. How we rate deals">★ 8.6/10</a>
         <p class="deal-card-why">The largest publicly funded GPU access open to a European startup, and it runs on supercomputers rather than a cloud console</p>
         <p class="deal-card-desc">Free, customised support and compute access for European startups and SMEs through the EU network of 19 AI Factories and 13 Antennas. Each AI Factory operates its own access route to the supercomputer it is attached to, and the capacity is aimed at AI model work rather than general hosting. Publicly funded, so there is no invoice to manage.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">europe</span><span class="deal-card-tag">research</span><span class="deal-card-tag">allocation</span><span class="deal-card-tag">recommended</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-11-24">Verified 2026-11-24</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">europe</span><span class="deal-card-tag">research</span><span class="deal-card-tag">allocation</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.eurohpc-ju.europa.eu/ai-factories_en?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=eurohpc-ju-ai-factories" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="eurohpc-ai-factories">Claim Deal</a>
+            <a href="https://www.eurohpc-ju.europa.eu/ai-factories_en?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=eurohpc-ju-ai-factories" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="eurohpc-ai-factories" aria-label="Go to the EuroHPC AI Factories offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           
+          <a href="deals/eurohpc-ai-factories/" class="deal-card-btn deal-card-btn-details" aria-label="View details for EuroHPC AI Factories">View details</a>
         </div>
       </div>
 
@@ -652,13 +677,14 @@ Lifetime
           <span class="deal-card-cat">Design &amp; Collaboration</span>
         </div>
         <div class="deal-card-deal">Free Starter Plan</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.4 out of 10. How we rate deals">★ 8.4/10</a>
         <p class="deal-card-why">Industry-standard design tool with a generous free Starter plan — 150 AI credits/day, unlimited viewers, no CC</p>
         <p class="deal-card-desc">Figma&#039;s forever-free Starter plan includes unlimited drafts and personal files, UI kits and templates, 150 AI credits/day (up to 500/month), unlimited viewers and commenters, and mobile app access. Pro ($12/mo) adds unlimited AI credits and version history. No credit card required.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">design</span><span class="deal-card-tag">prototyping</span><span class="deal-card-tag">ui-ux</span><span class="deal-card-tag">collaboration</span><span class="deal-card-tag">wireframing</span><span class="deal-card-tag">recommended</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-11-24">Verified 2026-11-24</span><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">design</span><span class="deal-card-tag">prototyping</span><span class="deal-card-tag">ui-ux</span><span class="deal-card-tag">collaboration</span><span class="deal-card-tag">wireframing</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.figma.com/pricing/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=figma" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="figma">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.figma.com/pricing/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=figma" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="figma" aria-label="Go to the Figma offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Figma — the discount applies automatically">No code needed</span>
+          <a href="deals/figma/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Figma">View details</a>
         </div>
       </div>
 
@@ -668,29 +694,31 @@ Lifetime
           <span class="deal-card-cat">APIs &amp; Search</span>
         </div>
         <div class="deal-card-deal">500 Searches or 1,000 Pages/Month Free</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">500 searches or 1,000 scraped pages every month, no credit card required — clean markdown for RAG without managing a headless browser.</p>
         <p class="deal-card-desc">Crawl, scrape and search the web for AI agents, returning clean markdown or structured data. The free plan covers 500 searches or 1,000 scraped pages per month with 2 concurrent requests and no credit card required; rate limits are low.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">scraping</span><span class="deal-card-tag">web</span><span class="deal-card-tag">api</span><span class="deal-card-tag">agent</span><span class="deal-card-tag">crawl</span><span class="deal-card-tag">search</span><span class="deal-card-tag">recommended</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-12-18">Verified 2026-12-18</span><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">scraping</span><span class="deal-card-tag">web</span><span class="deal-card-tag">api</span><span class="deal-card-tag">agent</span><span class="deal-card-tag">crawl</span><span class="deal-card-tag">search</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.firecrawl.dev/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=firecrawl" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="firecrawl">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.firecrawl.dev/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=firecrawl" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="firecrawl" aria-label="Go to the Firecrawl offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Firecrawl — the discount applies automatically">No code needed</span>
+          <a href="deals/firecrawl/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Firecrawl">View details</a>
         </div>
       </div>
 
       <div class="deal-card">
         <div class="deal-card-header">
           <h3 class="deal-card-title"><a href="deals/gamma/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">Gamma</a></h3>
-          <span class="deal-card-cat">AI</span>
+          <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">Free Tier — 10 Cards/Prompt</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.5 out of 10. How we rate deals">★ 8.5/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
         <p class="deal-card-why">Free AI presentation and doc creation — no credit card needed, 10 cards per prompt</p>
         <p class="deal-card-desc">AI-powered presentation, document, and webpage creator with free tier. No credit card needed.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">presentation</span><span class="deal-card-tag">document</span><span class="deal-card-tag">webpage</span><span class="deal-card-tag">design</span></div>
         <div class="deal-card-footer">
-            <a href="https://try.gamma.app/vwi953t7x0ir?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=gamma" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="gamma">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://try.gamma.app/vwi953t7x0ir?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=gamma" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="gamma" aria-label="Go to the Gamma offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Gamma — the discount applies automatically">No code needed</span>
+          <a href="deals/gamma/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Gamma">View details</a>
         </div>
       </div>
 
@@ -700,29 +728,14 @@ Lifetime
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">Free Tier (2K completions + 50 chat/mo)</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.1 out of 10. How we rate deals">★ 8.1/10</a>
         <p class="deal-card-why">2,000 free completions + 50 chat messages/month — industry-standard AI coding assistant, no credit card needed</p>
         <p class="deal-card-desc">AI code completion and chat assistant. Free tier includes 2,000 code completions per month and 50 chat messages per month. Supports VS Code, JetBrains, Neovim, and other IDEs. No credit card required.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">coding</span><span class="deal-card-tag">completion</span><span class="deal-card-tag">chat</span><span class="deal-card-tag">ide</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://github.com/features/copilot?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=githubcopilot" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="github-copilot">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
-        </div>
-      </div>
-
-      <div class="deal-card">
-        <div class="deal-card-header">
-          <h3 class="deal-card-title"><a href="deals/gitlab-open-source/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">GitLab for Open Source</a></h3>
-          <span class="deal-card-cat">Open Source Programs</span>
-        </div>
-        <div class="deal-card-deal">Free Ultimate (50,000 Compute Minutes)</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
-        <p class="deal-card-why">Ultimate tier with 50,000 CI minutes free for qualifying open-source projects</p>
-        <p class="deal-card-desc">Qualifying open-source projects get GitLab Ultimate free, including 50,000 compute minutes, security scanning, and the full CI/CD feature set, for as long as the project stays open.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">open-source</span><span class="deal-card-tag">git</span><span class="deal-card-tag">ci-cd</span><span class="deal-card-tag">devops</span><span class="deal-card-tag">security</span><span class="deal-card-tag">recommended</span></div>
-        <div class="deal-card-footer">
-            <a href="https://about.gitlab.com/solutions/open-source/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=gitlabopensource" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="gitlab-open-source">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://github.com/features/copilot?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=githubcopilot" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="github-copilot" aria-label="Go to the GitHub Copilot Free offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for GitHub Copilot Free — the discount applies automatically">No code needed</span>
+          <a href="deals/github-copilot/" class="deal-card-btn deal-card-btn-details" aria-label="View details for GitHub Copilot Free">View details</a>
         </div>
       </div>
 
@@ -732,13 +745,14 @@ Lifetime
           <span class="deal-card-cat">GPU Compute</span>
         </div>
         <div class="deal-card-deal">Free GPU/TPU Notebooks</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.1 out of 10. How we rate deals">★ 8.1/10</a>
         <p class="deal-card-why">Free hosted notebooks with GPU runtimes — zero setup for experimentation</p>
         <p class="deal-card-desc">Hosted Jupyter notebooks with a free tier offering shared GPU and TPU runtimes. Paid tiers remove idle timeouts and give access to better accelerators and more memory.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">free</span><span class="deal-card-tag">notebooks</span><span class="deal-card-tag">colab</span></div>
         <div class="deal-card-footer">
-            <a href="https://colab.research.google.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=googlecolab" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="google-colab">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://colab.research.google.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=googlecolab" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="google-colab" aria-label="Go to the Google Colab offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Google Colab — the discount applies automatically">No code needed</span>
+          <a href="deals/google-colab/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Google Colab">View details</a>
         </div>
       </div>
 
@@ -748,13 +762,14 @@ Lifetime
           <span class="deal-card-cat">GPU Compute</span>
         </div>
         <div class="deal-card-deal">1,000+ Free Cloud TPUs</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.8 out of 10. How we rate deals">★ 8.8/10</a>
         <p class="deal-card-why">No dollar cap and no funding test — the largest research compute grant on the open web, and the results have to be published anyway</p>
         <p class="deal-card-desc">Free access to a cluster of more than 1,000 Cloud TPU devices for machine learning research, at no charge, with support for TensorFlow, PyTorch, JAX and Julia. There is no dollar cap. In exchange, participants are expected to share what they find — peer-reviewed publications, open source code, or blog posts — and to give Google feedback on the platform.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">tpu</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">research</span><span class="deal-card-tag">allocation</span><span class="deal-card-tag">recommended</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-11-24">Verified 2026-11-24</span><span class="deal-card-tag">tpu</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">research</span><span class="deal-card-tag">allocation</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://sites.research.google/trc/about/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=google-tpu-research-cloud" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="google-tpu-research-cloud">Claim Deal</a>
+            <a href="https://sites.research.google/trc/about/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=google-tpu-research-cloud" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="google-tpu-research-cloud" aria-label="Go to the Google TPU Research Cloud offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           
+          <a href="deals/google-tpu-research-cloud/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Google TPU Research Cloud">View details</a>
         </div>
       </div>
 
@@ -764,29 +779,31 @@ Lifetime
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">Free Tier</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.1 out of 10. How we rate deals">★ 8.1/10</a>
         <p class="deal-card-why">Drop-in LLM logging and caching that answers what you spend per user</p>
         <p class="deal-card-desc">A one-line-integration proxy for LLM calls that logs requests, tracks cost and latency per user, and adds caching, rate limiting, and fallbacks. Free at low volume and self-hostable.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">llm</span><span class="deal-card-tag">observability</span><span class="deal-card-tag">gateway</span><span class="deal-card-tag">caching</span><span class="deal-card-tag">open-source</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.helicone.ai/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=helicone" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="helicone">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.helicone.ai/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=helicone" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="helicone" aria-label="Go to the Helicone offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Helicone — the discount applies automatically">No code needed</span>
+          <a href="deals/helicone/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Helicone">View details</a>
         </div>
       </div>
 
       <div class="deal-card">
         <div class="deal-card-header">
           <h3 class="deal-card-title"><a href="deals/ionos/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">IONOS</a></h3>
-          <span class="deal-card-cat">Domains &amp; Hosting</span>
+          <span class="deal-card-cat">Hosting &amp; Cloud</span>
         </div>
         <div class="deal-card-deal">93% OFF All Hosting Plans + Free Domain</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 6.5 out of 10. How we rate deals">★ 6.5/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
         <p class="deal-card-why">93% off hosting + free domain — cheapest entry point for new projects</p>
         <p class="deal-card-desc">Web hosting, domains, VPS, and cloud solutions from a global provider. Deep discounts on hosting plans.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">hosting</span><span class="deal-card-tag">domains</span><span class="deal-card-tag">vps</span><span class="deal-card-tag">ssl</span><span class="deal-card-tag">cloud</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.ionos.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=ionos" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="ionos">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" data-deal-id="ionos"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Code</button>
+            <a href="https://www.ionos.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=ionos" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="ionos" aria-label="Go to the IONOS offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="ionos" data-code="IONOS93" aria-label="Copy code IONOS93 for IONOS"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy code</button>
+          <a href="deals/ionos/" class="deal-card-btn deal-card-btn-details" aria-label="View details for IONOS">View details</a>
         </div>
       </div>
 
@@ -796,13 +813,14 @@ Lifetime
           <span class="deal-card-cat">GPU Compute</span>
         </div>
         <div class="deal-card-deal">30 GPU Hours/Week Free</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.4 out of 10. How we rate deals">★ 8.4/10</a>
         <p class="deal-card-why">A recurring free GPU quota every week — no card, no cloud account, no setup</p>
         <p class="deal-card-desc">Kaggle notebooks include a recurring weekly free GPU allowance plus a separate TPU quota, with free datasets, competitions, and persisted notebooks. The easiest no-cost route to training a model in a browser.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">free</span><span class="deal-card-tag">notebooks</span><span class="deal-card-tag">ml</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.kaggle.com/docs/efficient-gpu-usage?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=kagglegpu" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="kaggle-gpu">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.kaggle.com/docs/efficient-gpu-usage?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=kagglegpu" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="kaggle-gpu" aria-label="Go to the Kaggle GPU Quota offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Kaggle GPU Quota — the discount applies automatically">No code needed</span>
+          <a href="deals/kaggle-gpu/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Kaggle GPU Quota">View details</a>
         </div>
       </div>
 
@@ -812,13 +830,14 @@ Lifetime
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">Free Tier (50k Observations/Month)</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.5 out of 10. How we rate deals">★ 8.5/10</a>
         <p class="deal-card-why">50k observations a month free and self-hostable — the default choice for LLM tracing</p>
         <p class="deal-card-desc">Open-source LLM observability and evaluation: hierarchical traces capture every LLM call, tool invocation, and retrieval step. The cloud free tier covers 50,000 observations per month and it is fully self-hostable.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">llm</span><span class="deal-card-tag">observability</span><span class="deal-card-tag">tracing</span><span class="deal-card-tag">evaluation</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://langfuse.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=langfuse" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="langfuse">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://langfuse.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=langfuse" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="langfuse" aria-label="Go to the Langfuse offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Langfuse — the discount applies automatically">No code needed</span>
+          <a href="deals/langfuse/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Langfuse">View details</a>
         </div>
       </div>
 
@@ -828,13 +847,14 @@ Lifetime
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">Free Developer Tier</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">The default tracing layer if you already build on LangChain</p>
         <p class="deal-card-desc">LangChain&#039;s tracing, evaluation, and prompt-engineering tooling for LLM applications, with a free tier intended for development and small-scale production.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">llm</span><span class="deal-card-tag">observability</span><span class="deal-card-tag">tracing</span><span class="deal-card-tag">evaluation</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.langchain.com/langsmith/observability?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=langsmith" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="langsmith">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.langchain.com/langsmith/observability?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=langsmith" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="langsmith" aria-label="Go to the LangSmith offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for LangSmith — the discount applies automatically">No code needed</span>
+          <a href="deals/langsmith/" class="deal-card-btn deal-card-btn-details" aria-label="View details for LangSmith">View details</a>
         </div>
       </div>
 
@@ -844,13 +864,14 @@ Lifetime
           <span class="deal-card-cat">Developer Tools</span>
         </div>
         <div class="deal-card-deal">Free Developer Tier</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.4 out of 10. How we rate deals">★ 8.4/10</a>
         <p class="deal-card-why">Enterprise-grade feature flags free — unlimited flags, unlimited seats, 10M logs, no CC — industry standard</p>
         <p class="deal-card-desc">LaunchDarkly&#039;s free Developer tier includes unlimited seats, unlimited feature flags, 10M logs and traces, 5K session replays and errors, 5K AI assistant runs/month, 100 code references, and 14-day data retention. Enterprise-grade feature management platform. No credit card required.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">feature-flags</span><span class="deal-card-tag">experimentation</span><span class="deal-card-tag">a-b-testing</span><span class="deal-card-tag">release-management</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://launchdarkly.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=launchdarkly" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="launchdarkly">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://launchdarkly.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=launchdarkly" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="launchdarkly" aria-label="Go to the LaunchDarkly offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for LaunchDarkly — the discount applies automatically">No code needed</span>
+          <a href="deals/launchdarkly/" class="deal-card-btn deal-card-btn-details" aria-label="View details for LaunchDarkly">View details</a>
         </div>
       </div>
 
@@ -860,13 +881,14 @@ Lifetime
           <span class="deal-card-cat">GPU Compute</span>
         </div>
         <div class="deal-card-deal">Free Monthly GPU Credits</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">Free monthly GPU credits to start, then per-hour H200s without a cluster to manage</p>
         <p class="deal-card-desc">Managed AI studio with free monthly GPU credits on the free tier and on-demand H200, H100, and L40S instances billed hourly from around $4.50/hour. Includes persistent studios and multi-node training.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">notebooks</span><span class="deal-card-tag">training</span></div>
         <div class="deal-card-footer">
-            <a href="https://lightning.ai/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=lightningai" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="lightning-ai">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://lightning.ai/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=lightningai" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="lightning-ai" aria-label="Go to the Lightning AI offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Lightning AI — the discount applies automatically">No code needed</span>
+          <a href="deals/lightning-ai/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Lightning AI">View details</a>
         </div>
       </div>
 
@@ -876,13 +898,14 @@ Lifetime
           <span class="deal-card-cat">Hosting &amp; Cloud</span>
         </div>
         <div class="deal-card-deal">$100 Free Credit for New Accounts</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.4 out of 10. How we rate deals">★ 7.4/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
         <p class="deal-card-why">$100 free credit — high-performance VMs at competitive pricing</p>
         <p class="deal-card-desc">Developer-friendly cloud hosting with high-performance compute instances, GPU, and global data centers.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">vps</span><span class="deal-card-tag">cloud</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">hosting</span><span class="deal-card-tag">linux</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.linode.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=linode" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="linode">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" data-deal-id="linode"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Code</button>
+            <a href="https://www.linode.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=linode" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="linode" aria-label="Go to the Linode (Akamai) offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="linode" data-code="LINODE100" aria-label="Copy code LINODE100 for Linode (Akamai)"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy code</button>
+          <a href="deals/linode/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Linode (Akamai)">View details</a>
         </div>
       </div>
 
@@ -892,13 +915,14 @@ Lifetime
           <span class="deal-card-cat">Self-Hosted Tools</span>
         </div>
         <div class="deal-card-deal">Free Self-Hosted (Open Source)</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">Unlimited BI seats free self-hosted instead of per-user dashboard pricing</p>
         <p class="deal-card-desc">Open-source business intelligence and dashboards. The self-hosted open-source edition is free with unlimited users and can be running from a container in minutes.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">self-hosted</span><span class="deal-card-tag">bi</span><span class="deal-card-tag">analytics</span><span class="deal-card-tag">dashboards</span><span class="deal-card-tag">open-source</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.metabase.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=metabase" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="metabase">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.metabase.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=metabase" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="metabase" aria-label="Go to the Metabase offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Metabase — the discount applies automatically">No code needed</span>
+          <a href="deals/metabase/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Metabase">View details</a>
         </div>
       </div>
 
@@ -908,13 +932,14 @@ Lifetime
           <span class="deal-card-cat">Self-Hosted Tools</span>
         </div>
         <div class="deal-card-deal">Free Self-Hosted (Community Edition)</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.3 out of 10. How we rate deals">★ 8.3/10</a>
         <p class="deal-card-why">Unlimited workflow executions free when self-hosted, where Zapier charges per task</p>
         <p class="deal-card-desc">Workflow automation with 400+ integrations, self-hostable under a fair-code licence with unlimited executions when you run the community edition yourself.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">self-hosted</span><span class="deal-card-tag">automation</span><span class="deal-card-tag">workflows</span><span class="deal-card-tag">open-source</span></div>
         <div class="deal-card-footer">
-            <a href="https://n8n.io/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=n8n" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="n8n">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://n8n.io/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=n8n" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="n8n" aria-label="Go to the n8n offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for n8n — the discount applies automatically">No code needed</span>
+          <a href="deals/n8n/" class="deal-card-btn deal-card-btn-details" aria-label="View details for n8n">View details</a>
         </div>
       </div>
 
@@ -924,13 +949,14 @@ Lifetime
           <span class="deal-card-cat">Hosting &amp; Cloud</span>
         </div>
         <div class="deal-card-deal">300 Credits/Month Free</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.4 out of 10. How we rate deals">★ 8.4/10</a>
         <p class="deal-card-why">300 free credits/month on Netlify — deploy unlimited previews, static sites, and serverless functions with no CC</p>
         <p class="deal-card-desc">Netlify&#039;s free tier includes 300 credits/month (~$2 value), unlimited deploy previews, custom domains with automated SSL, serverless Functions (125K requests/mo), edge functions, and form handling. No credit card required. Credits cover build minutes, function executions, and edge invocations.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">hosting</span><span class="deal-card-tag">static-site</span><span class="deal-card-tag">serverless</span><span class="deal-card-tag">deploy-preview</span><span class="deal-card-tag">functions</span><span class="deal-card-tag">cdn</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://netlify.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=netlify" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="netlify">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://netlify.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=netlify" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="netlify" aria-label="Go to the Netlify offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Netlify — the discount applies automatically">No code needed</span>
+          <a href="deals/netlify/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Netlify">View details</a>
         </div>
       </div>
 
@@ -940,13 +966,14 @@ Lifetime
           <span class="deal-card-cat">Open Source Programs</span>
         </div>
         <div class="deal-card-deal">Full Platform Free for OSS</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">The full Netlify platform, not the hobby tier, free for qualifying projects</p>
         <p class="deal-card-desc">Qualifying open-source projects get the full Netlify platform free — team seats, deploy previews, and much higher build and bandwidth allowances than the hobby tier.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">open-source</span><span class="deal-card-tag">hosting</span><span class="deal-card-tag">deploy</span><span class="deal-card-tag">jamstack</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.netlify.com/open-source/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=netlifyopensource" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="netlify-open-source">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.netlify.com/open-source/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=netlifyopensource" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="netlify-open-source" aria-label="Go to the Netlify Open Source Plan offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Netlify Open Source Plan — the discount applies automatically">No code needed</span>
+          <a href="deals/netlify-open-source/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Netlify Open Source Plan">View details</a>
         </div>
       </div>
 
@@ -956,13 +983,14 @@ Lifetime
           <span class="deal-card-cat">Developer Tools</span>
         </div>
         <div class="deal-card-deal">Free Tunnel (4 endpoints)</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 6.3 out of 10. How we rate deals">★ 6.3/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
         <p class="deal-card-why">Free secure tunnels — expose localhost for testing webhooks without deploying</p>
         <p class="deal-card-desc">Expose local servers to the internet securely with free tunnels.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">tunneling</span><span class="deal-card-tag">webhooks</span><span class="deal-card-tag">debugging</span><span class="deal-card-tag">https</span></div>
         <div class="deal-card-footer">
-            <a href="https://ngrok.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=ngrok" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="ngrok">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://ngrok.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=ngrok" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="ngrok" aria-label="Go to the ngrok offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for ngrok — the discount applies automatically">No code needed</span>
+          <a href="deals/ngrok/" class="deal-card-btn deal-card-btn-details" aria-label="View details for ngrok">View details</a>
         </div>
       </div>
 
@@ -972,13 +1000,14 @@ Lifetime
           <span class="deal-card-cat">Productivity</span>
         </div>
         <div class="deal-card-deal">Free Plan + Team Trial Credits</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.5 out of 10. How we rate deals">★ 8.5/10</a>
         <p class="deal-card-why">Free team plan trial — all-in-one docs and project management</p>
         <p class="deal-card-desc">All-in-one workspace for docs, wikis, databases, and project management, free for individual use with limited block and file history. Notion AI is available as an add-on.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">docs</span><span class="deal-card-tag">wiki</span><span class="deal-card-tag">database</span><span class="deal-card-tag">productivity</span><span class="deal-card-tag">notes</span><span class="deal-card-tag">wikis</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.notion.so/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=notion" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="notion">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" data-deal-id="notion"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Code</button>
+            <a href="https://www.notion.so/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=notion" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="notion" aria-label="Go to the Notion offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="notion" data-code="NOTIONTEAM" aria-label="Copy code NOTIONTEAM for Notion"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy code</button>
+          <a href="deals/notion/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Notion">View details</a>
         </div>
       </div>
 
@@ -988,13 +1017,14 @@ Lifetime
           <span class="deal-card-cat">APIs &amp; Email</span>
         </div>
         <div class="deal-card-deal">1,000 Emails/Month + Unlimited Contacts</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.1 out of 10. How we rate deals">★ 8.1/10</a>
         <p class="deal-card-why">Unlimited contacts on the free plan and $0.001 per email after that</p>
         <p class="deal-card-desc">Open-source email platform for transactional and marketing sends. The free plan includes 1,000 emails a month with unlimited contacts, then $0.001 per email — you are never charged per stored contact.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">email</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">transactional</span><span class="deal-card-tag">self-hosted</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.useplunk.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=plunk" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="plunk">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.useplunk.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=plunk" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="plunk" aria-label="Go to the Plunk offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Plunk — the discount applies automatically">No code needed</span>
+          <a href="deals/plunk/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Plunk">View details</a>
         </div>
       </div>
 
@@ -1004,13 +1034,14 @@ Lifetime
           <span class="deal-card-cat">AI &amp; LLM</span>
         </div>
         <div class="deal-card-deal">Free Tier</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">One gateway for many models with fallbacks and guardrails, free to start</p>
         <p class="deal-card-desc">An LLM gateway and observability layer putting 1,600+ models behind one API, with routing, fallbacks, guardrails, and cost tracking. A free tier covers development use.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">llm</span><span class="deal-card-tag">gateway</span><span class="deal-card-tag">observability</span><span class="deal-card-tag">routing</span><span class="deal-card-tag">guardrails</span></div>
         <div class="deal-card-footer">
-            <a href="https://portkey.ai/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=portkey" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="portkey">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://portkey.ai/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=portkey" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="portkey" aria-label="Go to the Portkey offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Portkey — the discount applies automatically">No code needed</span>
+          <a href="deals/portkey/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Portkey">View details</a>
         </div>
       </div>
 
@@ -1020,13 +1051,14 @@ Lifetime
           <span class="deal-card-cat">Web Analytics</span>
         </div>
         <div class="deal-card-deal">1M Events/Month Free</div>
-        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span>
+        <span class="deal-card-badge-recommended"><svg class="icon icon-star" width="12" height="12"><use href="/images/icons.svg#icon-star"/></svg> Recommended</span><a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.2 out of 10. How we rate deals">★ 8.2/10</a>
         <p class="deal-card-why">Best free product analytics platform — 1M events/mo, session recordings, feature flags, surveys, all open-source, no CC</p>
         <p class="deal-card-desc">PostHog&#039;s generous free tier includes 1 million events/month, 5,000 session recordings, 1 million feature flag requests, 100K error tracking exceptions, 1,500 survey responses, and 50GB of logs. Open-source product analytics platform. No credit card required.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">analytics</span><span class="deal-card-tag">session-recording</span><span class="deal-card-tag">feature-flags</span><span class="deal-card-tag">a-b-testing</span><span class="deal-card-tag">surveys</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">recommended</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-11-24">Verified 2026-11-24</span><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">analytics</span><span class="deal-card-tag">session-recording</span><span class="deal-card-tag">feature-flags</span><span class="deal-card-tag">a-b-testing</span><span class="deal-card-tag">surveys</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">recommended</span></div>
         <div class="deal-card-footer">
-            <a href="https://posthog.com/pricing?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=posthog" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="posthog">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://posthog.com/pricing?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=posthog" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="posthog" aria-label="Go to the PostHog offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for PostHog — the discount applies automatically">No code needed</span>
+          <a href="deals/posthog/" class="deal-card-btn deal-card-btn-details" aria-label="View details for PostHog">View details</a>
         </div>
       </div>
 
@@ -1036,13 +1068,14 @@ Lifetime
           <span class="deal-card-cat">Developer Tools</span>
         </div>
         <div class="deal-card-deal">Free Forever Plan</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.5 out of 10. How we rate deals">★ 8.5/10</a>
         <p class="deal-card-why">Free API client.</p>
         <p class="deal-card-desc">API platform for building testing APIs.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">api</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.postman.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=postman" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="postman-free">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.postman.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=postman" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="postman-free" aria-label="Go to the Postman offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Postman — the discount applies automatically">No code needed</span>
+          <a href="deals/postman-free/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Postman">View details</a>
         </div>
       </div>
 
@@ -1052,13 +1085,14 @@ Lifetime
           <span class="deal-card-cat">Open Source Programs</span>
         </div>
         <div class="deal-card-deal">Free Documentation Hosting for Open Source</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.3 out of 10. How we rate deals">★ 8.3/10</a>
         <p class="deal-card-why">The default documentation host for open source, and it stays free for exactly the projects that need it</p>
         <p class="deal-card-desc">Always-free documentation hosting for open source and community projects, funded by advertising on the hosted pages. Paid Business plans start at $50/mo, Advanced at $150, Pro at $250, and Enterprise from $10,000/yr once a project outgrows the community tier — so the upgrade path is published rather than discovered at renewal.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">docs</span><span class="deal-card-tag">documentation</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">free</span><span class="deal-card-tag">static-site</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-11-24">Verified 2026-11-24</span><span class="deal-card-tag">docs</span><span class="deal-card-tag">documentation</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">free</span><span class="deal-card-tag">static-site</span></div>
         <div class="deal-card-footer">
-            <a href="https://about.readthedocs.com/pricing/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=read-the-docs-community" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="read-the-docs-community">Claim Deal</a>
+            <a href="https://about.readthedocs.com/pricing/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=read-the-docs-community" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="read-the-docs-community" aria-label="Go to the Read the Docs Community offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           
+          <a href="deals/read-the-docs-community/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Read the Docs Community">View details</a>
         </div>
       </div>
 
@@ -1068,13 +1102,14 @@ Lifetime
           <span class="deal-card-cat">APIs &amp; Payments</span>
         </div>
         <div class="deal-card-deal">Free Until $2,500 Monthly Revenue</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.4 out of 10. How we rate deals">★ 8.4/10</a>
         <p class="deal-card-why">Full subscription infrastructure free until you are already earning</p>
         <p class="deal-card-desc">In-app purchase and subscription infrastructure for mobile apps. The full feature set — entitlements, paywall experiments, analytics, and webhooks — is free until you reach $2,500 in monthly tracked revenue.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">mobile</span><span class="deal-card-tag">subscriptions</span><span class="deal-card-tag">iap</span><span class="deal-card-tag">payments</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.revenuecat.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=revenuecat" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="revenuecat">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.revenuecat.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=revenuecat" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="revenuecat" aria-label="Go to the RevenueCat offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for RevenueCat — the discount applies automatically">No code needed</span>
+          <a href="deals/revenuecat/" class="deal-card-btn deal-card-btn-details" aria-label="View details for RevenueCat">View details</a>
         </div>
       </div>
 
@@ -1084,13 +1119,14 @@ Lifetime
           <span class="deal-card-cat">GPU Compute</span>
         </div>
         <div class="deal-card-deal">Per-Second H100/A100 Rental</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.2 out of 10. How we rate deals">★ 8.2/10</a>
         <p class="deal-card-why">Per-second H100 and A100 rental with no commitment — cheaper than reserved cloud for bursty work</p>
         <p class="deal-card-desc">On-demand and serverless GPU cloud with an H100 80GB, H100 NVL, A100, and L40S catalog, billed by the second with no contracts or minimum commitments. Suitable for ComfyUI, fine-tuning, and inference jobs.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">h100</span><span class="deal-card-tag">serverless</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.runpod.io/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=runpod" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="runpod">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://www.runpod.io/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=runpod" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="runpod" aria-label="Go to the RunPod offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for RunPod — the discount applies automatically">No code needed</span>
+          <a href="deals/runpod/" class="deal-card-btn deal-card-btn-details" aria-label="View details for RunPod">View details</a>
         </div>
       </div>
 
@@ -1100,13 +1136,14 @@ Lifetime
           <span class="deal-card-cat">Monitoring</span>
         </div>
         <div class="deal-card-deal">Free Forever</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.2 out of 10. How we rate deals">★ 8.2/10</a>
         <p class="deal-card-why">Generous free tier.</p>
         <p class="deal-card-desc">Error tracking and performance monitoring.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">error</span></div>
         <div class="deal-card-footer">
-            <a href="https://sentry.io/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=sentryfree" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="sentry-free">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://sentry.io/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=sentryfree" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="sentry-free" aria-label="Go to the Sentry offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Sentry — the discount applies automatically">No code needed</span>
+          <a href="deals/sentry-free/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Sentry">View details</a>
         </div>
       </div>
 
@@ -1116,13 +1153,14 @@ Lifetime
           <span class="deal-card-cat">Open Source Programs</span>
         </div>
         <div class="deal-card-deal">Free Code Signing for Open Source</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.4 out of 10. How we rate deals">★ 8.4/10</a>
         <p class="deal-card-why">Code signing normally costs $200-$500 a year, and almost no project knows the open source route exists</p>
         <p class="deal-card-desc">Free code-signing certificates and signing service for qualifying open source projects. SignPath verifies that a binary was built from your repository and vouches for it under their own name, which removes the &quot;unknown publisher&quot; warning from Windows builds. Projects are required to display attribution on their site.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">open-source</span><span class="deal-card-tag">security</span><span class="deal-card-tag">code-signing</span><span class="deal-card-tag">free</span><span class="deal-card-tag">signing</span></div>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-11-24">Verified 2026-11-24</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">security</span><span class="deal-card-tag">code-signing</span><span class="deal-card-tag">free</span><span class="deal-card-tag">signing</span></div>
         <div class="deal-card-footer">
-            <a href="https://signpath.org/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=signpath-foundation" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="signpath-foundation">Claim Deal</a>
+            <a href="https://signpath.org/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=signpath-foundation" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="signpath-foundation" aria-label="Go to the SignPath Foundation offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           
+          <a href="deals/signpath-foundation/" class="deal-card-btn deal-card-btn-details" aria-label="View details for SignPath Foundation">View details</a>
         </div>
       </div>
 
@@ -1132,13 +1170,14 @@ Lifetime
           <span class="deal-card-cat">Developer Tools</span>
         </div>
         <div class="deal-card-deal">Free Personal Plan</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.2 out of 10. How we rate deals">★ 8.2/10</a>
         <p class="deal-card-why">Zero-setup browser IDE.</p>
         <p class="deal-card-desc">Instant dev environments in browser.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">ide</span></div>
         <div class="deal-card-footer">
-            <a href="https://stackblitz.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=stackblitz" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="stackblitz-free">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://stackblitz.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=stackblitz" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="stackblitz-free" aria-label="Go to the StackBlitz offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for StackBlitz — the discount applies automatically">No code needed</span>
+          <a href="deals/stackblitz-free/" class="deal-card-btn deal-card-btn-details" aria-label="View details for StackBlitz">View details</a>
         </div>
       </div>
 
@@ -1148,13 +1187,14 @@ Lifetime
           <span class="deal-card-cat">APIs &amp; Payments</span>
         </div>
         <div class="deal-card-deal">$100 Free Processing Credits</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.4 out of 10. How we rate deals">★ 7.4/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
         <p class="deal-card-why">$100 free processing — test payment infrastructure at scale for free</p>
         <p class="deal-card-desc">Accept payments, send payouts, and manage subscriptions globally.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">payments</span><span class="deal-card-tag">api</span><span class="deal-card-tag">checkout</span><span class="deal-card-tag">subscriptions</span></div>
         <div class="deal-card-footer">
-            <a href="https://stripe.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=stripe" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="stripe">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://stripe.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=stripe" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="stripe" aria-label="Go to the Stripe offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Stripe — the discount applies automatically">No code needed</span>
+          <a href="deals/stripe/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Stripe">View details</a>
         </div>
       </div>
 
@@ -1164,13 +1204,14 @@ Lifetime
           <span class="deal-card-cat">Database</span>
         </div>
         <div class="deal-card-deal">Free Tier (2 Projects, 500MB DB)</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.2 out of 10. How we rate deals">★ 8.2/10</a>
         <p class="deal-card-why">Free Postgres with auth, realtime, and edge functions — Firebase alternative</p>
         <p class="deal-card-desc">Hosted Postgres with authentication, instant REST and GraphQL APIs, edge functions, realtime subscriptions, and file storage. The free tier covers 2 active projects with 500MB of database space.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">postgres</span><span class="deal-card-tag">database</span><span class="deal-card-tag">auth</span><span class="deal-card-tag">serverless</span><span class="deal-card-tag">realtime</span><span class="deal-card-tag">storage</span></div>
         <div class="deal-card-footer">
-            <a href="https://supabase.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=supabase" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="supabase">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://supabase.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=supabase" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="supabase" aria-label="Go to the Supabase offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Supabase — the discount applies automatically">No code needed</span>
+          <a href="deals/supabase/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Supabase">View details</a>
         </div>
       </div>
 
@@ -1180,13 +1221,14 @@ Lifetime
           <span class="deal-card-cat">GPU Compute</span>
         </div>
         <div class="deal-card-deal">Starts at a $5 Balance</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">The cheapest GPU market — marketplace pricing, start with $5</p>
         <p class="deal-card-desc">A GPU marketplace where independent hosts rent out H100s, A100s, and consumer cards well below hyperscaler list price. You can start with a $5 balance and pick hosts by price or reliability.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">gpu</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">ai</span><span class="deal-card-tag">marketplace</span></div>
         <div class="deal-card-footer">
-            <a href="https://vast.ai/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=vastai" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vast-ai">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://vast.ai/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=vastai" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vast-ai" aria-label="Go to the Vast.ai offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Vast.ai — the discount applies automatically">No code needed</span>
+          <a href="deals/vast-ai/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Vast.ai">View details</a>
         </div>
       </div>
 
@@ -1196,13 +1238,14 @@ Lifetime
           <span class="deal-card-cat">Hosting &amp; Cloud</span>
         </div>
         <div class="deal-card-deal">Hobby Plan Free</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.0 out of 10. How we rate deals">★ 8.0/10</a>
         <p class="deal-card-why">$10/mo free for 3 months — deploy Next.js apps with instant CI/CD</p>
         <p class="deal-card-desc">Deploy frontend apps with automatic CI/CD, edge functions, preview deployments, and analytics. The Hobby plan is free indefinitely for personal projects.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">nextjs</span><span class="deal-card-tag">react</span><span class="deal-card-tag">hosting</span><span class="deal-card-tag">serverless</span><span class="deal-card-tag">ci-cd</span><span class="deal-card-tag">edge</span></div>
         <div class="deal-card-footer">
-            <a href="https://vercel.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=vercel" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vercel">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://vercel.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=vercel" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vercel" aria-label="Go to the Vercel offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Vercel — the discount applies automatically">No code needed</span>
+          <a href="deals/vercel/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Vercel">View details</a>
         </div>
       </div>
 
@@ -1212,13 +1255,14 @@ Lifetime
           <span class="deal-card-cat">Open Source Programs</span>
         </div>
         <div class="deal-card-deal">Free Pro Plan for OSS</div>
-        
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 8.1 out of 10. How we rate deals">★ 8.1/10</a>
         <p class="deal-card-why">Pro-tier hosting free for open-source projects — removes the hobby bandwidth ceiling</p>
         <p class="deal-card-desc">Open-source projects can apply for Vercel&#039;s Pro plan at no cost, lifting the hobby bandwidth and team ceilings for the project and its maintainers.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">open-source</span><span class="deal-card-tag">hosting</span><span class="deal-card-tag">deploy</span><span class="deal-card-tag">frontend</span></div>
         <div class="deal-card-footer">
-            <a href="https://vercel.com/oss?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=verceloss" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vercel-oss">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" style="opacity:0.5;cursor:default" disabled><svg class="icon icon-chat" width="14" height="14"><use href="/images/icons.svg#icon-chat"/></svg> Automatic (Link)</button>
+            <a href="https://vercel.com/oss?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=verceloss" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vercel-oss" aria-label="Go to the Vercel for Open Source offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Vercel for Open Source — the discount applies automatically">No code needed</span>
+          <a href="deals/vercel-oss/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Vercel for Open Source">View details</a>
         </div>
       </div>
 
@@ -1227,14 +1271,15 @@ Lifetime
           <h3 class="deal-card-title"><a href="deals/vultr/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">Vultr</a></h3>
           <span class="deal-card-cat">Hosting &amp; Cloud</span>
         </div>
-        <div class="deal-card-deal">$100 Free Credit (New Customers)</div>
-        
-        <p class="deal-card-why">$100 free credit — deploy bare metal or GPU instances to evaluate performance</p>
-        <p class="deal-card-desc">Global cloud infrastructure with bare metal, GPU instances, object storage, and 33 data center regions.</p>
-        <div class="deal-card-tags"><span class="deal-card-tag">vps</span><span class="deal-card-tag">cloud</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">bare-metal</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">hosting</span></div>
+        <div class="deal-card-deal">$300 Free Credit (New Customers)</div>
+        <a class="deal-card-badge-rating" href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated 7.4 out of 10. How we rate deals">★ 7.4/10</a><span class="deal-card-badge-affiliate" title="Affiliate link: if you sign up through it we may earn a commission, at no extra cost to you. See our disclosure.">Affiliate</span>
+        <p class="deal-card-why">$300 new-customer credit with code FLY300VULTR — expires 30 days after activation; select products only</p>
+        <p class="deal-card-desc">Global cloud infrastructure with bare metal, GPU instances, object storage, and 33 data center regions. Vultr lists several new-customer promo codes on its coupons page (currently $200–$300); the credit expires 30 days after activation, applies to select products only, and requires a linked card or PayPal to redeem.</p>
+        <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-verified" title="Terms last checked against the provider source on 2026-12-28">Verified 2026-12-28</span><span class="deal-card-tag-gate deal-card-tag-gate-warn">Card required</span><span class="deal-card-tag">vps</span><span class="deal-card-tag">cloud</span><span class="deal-card-tag">gpu</span><span class="deal-card-tag">bare-metal</span><span class="deal-card-tag">compute</span><span class="deal-card-tag">hosting</span><span class="deal-card-tag">cc-required</span></div>
         <div class="deal-card-footer">
-            <a href="https://www.vultr.com/?ref=9910327&utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=vultr" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vultr">Claim Deal</a>
-          <button class="deal-card-btn deal-card-btn-code" data-deal-id="vultr"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy Code</button>
+            <a href="https://www.vultr.com/?ref=9910327&utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=vultr" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="vultr" aria-label="Go to the Vultr offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <button type="button" class="deal-card-btn deal-card-btn-code" data-deal-id="vultr" data-code="FLY300VULTR" aria-label="Copy code FLY300VULTR for Vultr"><svg class="icon icon-copy" width="14" height="14"><use href="/images/icons.svg#icon-copy"/></svg> Copy code</button>
+          <a href="deals/vultr/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Vultr">View details</a>
         </div>
       </div>
 </div>
@@ -1252,7 +1297,10 @@ Lifetime
 <a href="https://github.com/hasitpbhatt/devcheap" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
 <a href="#newsletter" class="footer-link">Newsletter</a>
 <a href="/archive" class="footer-link">Archive</a>
+<a href="/how-verification-works/" class="footer-link">How verification works</a>
 <a href="/disclosure/" class="footer-link">Disclosure</a>
+<a href="/transparency/" class="footer-link">Transparency</a>
+<a href="mailto:hi@devcheap.page" class="footer-link">Contact</a>
 </div>
 </div>
 <p class="footer-disclosure">Some links on this page are affiliate links. DevCheap may earn a commission if you sign up through them, at no extra cost to you. <a href="/disclosure/">Read our full disclosure</a>.</p>

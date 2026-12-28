@@ -81,11 +81,11 @@
   "security": {
     "title": "Best Security Deals 2026 — Free VPN, Privacy & Security Tools",
     "h1": "Security Deals for Developers",
-    "intro": "Protect your projects with free security tools — VPNs, password managers, GDPR compliance, and ad-blockers. Lifetime deals save you hundreds vs. monthly subscriptions.",
+    "intro": "Protect your projects with free security tools — VPNs, password managers, GDPR compliance, and ad-blockers. Free tiers cover most personal and small-team needs without another subscription.",
     "faqs": [
       {
         "q": "What is the best free VPN for developers?",
-        "a": "Tailscale offers a generous free tier for personal use with unlimited devices. FastestVPN has a lifetime deal option. For privacy, AdGuard has a lifetime ad-blocking subscription."
+        "a": "Tailscale offers a generous free tier for personal use with unlimited devices. For privacy beyond that, most developers run WireGuard-based tooling they control themselves rather than buying consumer VPN subscriptions."
       }
     ]
   },
@@ -149,17 +149,6 @@
       {
         "q": "What is the best free CI/CD platform?",
         "a": "CircleCI offers 6,000 free credits/week (Linux builds) and $20,000 in startup credits. Buildkite gives 5,000 free job minutes/month for 3 users. Both are excellent choices."
-      }
-    ]
-  },
-  "domains & hosting": {
-    "title": "Best Domains & Hosting Deals 2026 — Cheap Domains & Web Hosting",
-    "h1": "Domains & Hosting Deals for Developers",
-    "intro": "Find the cheapest domain registration and web hosting deals. Cloudflare Registrar offers domains at cost, while IONOS and Namecheap provide deep discounts on hosting plans.",
-    "faqs": [
-      {
-        "q": "Where is the cheapest place to buy domains?",
-        "a": "Cloudflare Registrar sells domains at cost — typically $9.15/year for .com with no markup. Namecheap offers up to 50% off domains with free WHOIS privacy."
       }
     ]
   },
@@ -238,17 +227,6 @@
     "title": "Best Developer Services Deals 2026 — Free Consulting & Support",
     "h1": "Developer Services Deals",
     "intro": "Access free consulting, support, and professional services for your startup. Many cloud providers include technical guidance with their credit programs."
-  },
-  "ai": {
-    "title": "Best AI Tools Deals 2026 — Free AI Apps & Lifetime Licenses",
-    "h1": "AI Tools Deals for Developers",
-    "intro": "Discover the best deals on AI-powered tools — from presentations and content creation to multi-model chat interfaces. Lifetime licenses save you from monthly fees.",
-    "faqs": [
-      {
-        "q": "What are the best lifetime AI tool deals?",
-        "a": "1minAI offers a lifetime license with GPT-4, Claude, Gemini, and Midjourney access. ChatPlayGround AI provides multi-model chat for a one-time fee. Gamma has a generous free tier for AI presentations."
-      }
-    ]
   },
   "social media": {
     "title": "Best Social Media Deals 2026 — Free Social Media Management",

@@ -75,8 +75,8 @@ describe('deals.json schema', () => {
     const validCategories = [
       'Hosting & Cloud', 'Database', 'APIs & Email', 'APIs & Payments',
       'APIs & Search', 'AI & LLM', 'Auth', 'Developer Tools',
-      'Monitoring', 'Domains & Hosting', 'Storage & Cloud', 'Security',
-      'Productivity', 'SEO', 'AI', 'Social Media', 'Customer Support',
+      'Monitoring', 'Storage & Cloud', 'Security',
+      'Productivity', 'SEO', 'Social Media', 'Customer Support',
       'Sales & Marketing', 'Services', 'Design & Collaboration',
       'Web Analytics', 'Media & Images', 'CI/CD', 'Testing & QA',
       'Students & Education', 'Open Source Programs', 'GPU Compute',
