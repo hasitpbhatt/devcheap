@@ -18,14 +18,13 @@ const FEATURED_RATING_MIN = 8.0;
 let showArchive = false;
 
 function isFeatured(deal) {
-  // Featured = homepage shortlist: live, not program-only, and affiliate or
+  // Featured = homepage shortlist: live, not program-only, and
   // rating >= FEATURED_RATING_MIN. Keep in sync with isFeaturedDeal() in
   // scripts/build.js. Program-only deals live on /startup-programs/ and in
   // the archive view, never in the default grid.
   if (deal.status && deal.status !== 'active') return false;
   if (deal.expires && new Date(deal.expires).getTime() < Date.now()) return false;
   if (deal.requiresProgram) return false;
-  if (deal.has_affiliate) return true;
   const r = typeof deal.rating === 'number' ? deal.rating : 0;
   return r >= FEATURED_RATING_MIN;
 }
@@ -328,12 +327,13 @@ function renderDeals() {
     const start = (currentPage - 1) * PAGE_SIZE;
     const end = Math.min(start + PAGE_SIZE, filtered.length);
     const totalActive = dealsData.filter(isActiveDeal).length;
+    const totalFeatured = dealsData.filter(isFeatured).length;
     if (filtered.length === 0) {
-      countEl.textContent = `0 deals match — ${totalActive} active deals in the catalog`;
+      countEl.textContent = `0 deals match — ${totalFeatured} featured · ${totalActive} active total`;
     } else if (start >= filtered.length) {
       countEl.textContent = `${filtered.length} deals`;
     } else if (showArchive) {
-      countEl.textContent = `Showing ${start + 1}–${end} of ${filtered.length} active deals (featured + archived)`;
+      countEl.textContent = `Showing ${start + 1}–${end} of ${filtered.length} active deals (featured + archived) · ${totalActive} active total`;
     } else {
       countEl.textContent = `Showing ${start + 1}–${end} of ${filtered.length} featured deals · ${totalActive} active total`;
     }
@@ -369,7 +369,22 @@ function renderDeals() {
   }
 
   const resultsHint = document.querySelector('.results-hint');
-  if (resultsHint) resultsHint.style.display = 'none';
+  if (resultsHint) {
+    const hasFilters = activeCategories.length > 0 || 
+      Object.values(activeFilters).some(v => v) || 
+      document.getElementById('search-input').value.trim() !== '';
+    resultsHint.style.display = hasFilters ? 'block' : 'none';
+    if (hasFilters) {
+      const activeFiltersList = [];
+      activeCategories.forEach(cat => activeFiltersList.push(cat.charAt(0).toUpperCase() + cat.slice(1)));
+      Object.entries(activeFilters).forEach(([key, value]) => {
+        if (value) activeFiltersList.push(key.charAt(0).toUpperCase() + key.slice(1));
+      });
+      const query = document.getElementById('search-input').value.trim();
+      if (query) activeFiltersList.push(`Search: "${query}"`);
+      resultsHint.textContent = `Filters active: ${activeFiltersList.join(', ')}`;
+    }
+  }
 
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
   if (currentPage > totalPages) currentPage = totalPages;
@@ -483,27 +498,73 @@ function copyCoupon(button, code) {
 function setupTheme() {
   const themeBtn = document.getElementById('theme-toggle');
   if (!themeBtn) return;
-  const currentTheme = localStorage.getItem('theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', currentTheme);
-  updateThemeIcons(currentTheme);
+
+  // Theme states: 'dark', 'light', 'system'
+  const savedTheme = localStorage.getItem('theme') || 'system';
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const resolvedTheme = savedTheme === 'system' ? (prefersDark ? 'dark' : 'light') : savedTheme;
+
+  document.documentElement.setAttribute('data-theme', resolvedTheme);
+  updateThemeIcons(resolvedTheme, savedTheme);
+  updateMetaThemeColor(resolvedTheme);
+
+  // Listen for system preference changes
+  const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+  mediaQuery.addEventListener('change', (e) => {
+    if (localStorage.getItem('theme') === 'system') {
+      const newResolved = e.matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', newResolved);
+      updateThemeIcons(newResolved, 'system');
+      updateMetaThemeColor(newResolved);
+    }
+  });
+
+  // Cycle through: system -> dark -> light -> system
   themeBtn.addEventListener('click', () => {
-    const newTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    document.documentElement.setAttribute('data-theme', newTheme);
+    const current = localStorage.getItem('theme') || 'system';
+    let newTheme;
+    if (current === 'system') newTheme = 'dark';
+    else if (current === 'dark') newTheme = 'light';
+    else newTheme = 'system';
+
     localStorage.setItem('theme', newTheme);
-    updateThemeIcons(newTheme);
+    const prefersDarkNow = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const resolved = newTheme === 'system' ? (prefersDarkNow ? 'dark' : 'light') : newTheme;
+    document.documentElement.setAttribute('data-theme', resolved);
+    updateThemeIcons(resolved, newTheme);
+    updateMetaThemeColor(resolved);
   });
 }
 
-function updateThemeIcons(theme) {
+function updateThemeIcons(resolvedTheme, savedTheme) {
   const moonIcon = document.querySelector('.icon-moon');
   const sunIcon = document.querySelector('.icon-sun');
+  const systemIcon = document.querySelector('.icon-monitor');
   if (!moonIcon || !sunIcon) return;
-  if (theme === 'light') {
+
+  if (savedTheme === 'system') {
+    // Show system indicator
+    if (systemIcon) systemIcon.style.display = 'block';
+    moonIcon.style.display = 'none';
+    sunIcon.style.display = 'none';
+  } else if (resolvedTheme === 'light') {
+    if (systemIcon) systemIcon.style.display = 'none';
     moonIcon.style.display = 'block';
     sunIcon.style.display = 'none';
   } else {
+    if (systemIcon) systemIcon.style.display = 'none';
     moonIcon.style.display = 'none';
     sunIcon.style.display = 'block';
+  }
+}
+
+function updateMetaThemeColor(theme) {
+  const metaThemeColor = document.querySelector('meta[name="theme-color"]');
+  if (!metaThemeColor) return;
+  if (theme === 'light') {
+    metaThemeColor.setAttribute('content', '#ffffff');
+  } else {
+    metaThemeColor.setAttribute('content', '#0f172a');
   }
 }
 
@@ -549,7 +610,6 @@ function showInlineSuccess(form, input, button, result) {
   input.disabled = true;
   button.textContent = '✓ Subscribed!';
   button.disabled = true;
-  button.style.opacity = '0.7';
   const status = document.getElementById('newsletter-status');
   if (status) {
     status.textContent = result && result.duplicate
@@ -561,7 +621,7 @@ function showInlineSuccess(form, input, button, result) {
   }
 }
 
-function showInlineError(button, msg = 'Something went wrong') {
+function showInlineError(button, msg = 'Something went wrong', isPermanent = false) {
   button.textContent = msg;
   button.style.color = 'var(--red)';
   const status = document.getElementById('newsletter-status');
@@ -569,12 +629,13 @@ function showInlineError(button, msg = 'Something went wrong') {
     status.textContent = `That didn't go through (${msg}). Check the email address and try again.`;
     status.hidden = false;
   }
-  setTimeout(() => {
-    button.textContent = 'Subscribe';
-    button.disabled = false;
-    button.style.opacity = '1';
-    button.style.color = '';
-  }, 3000);
+  if (!isPermanent) {
+    setTimeout(() => {
+      button.textContent = 'Subscribe';
+      button.disabled = false;
+      button.style.color = '';
+    }, 3000);
+  }
 }
 
 function setupNewsletterForm() {
@@ -585,12 +646,20 @@ function setupNewsletterForm() {
     const input = document.getElementById('newsletter-email');
     const btn = form.querySelector('.newsletter-submit');
     if (!input.value) return;
+    const originalLabel = btn.textContent;
     btn.disabled = true;
+    btn.textContent = 'Verifying…';
     const result = await subscribeToNewsletter(input.value, 'devcheap.hero');
     if (result.ok) {
       showInlineSuccess(form, input, btn, result);
     } else {
-      showInlineError(btn, result.reason === 'Forbidden' ? 'Blocked by security' : (result.reason || 'Try again'));
+      btn.textContent = originalLabel;
+      // Distinguish between different 403 causes
+      const isForbidden = result.reason === 'Forbidden' || (result.status === 403);
+      const errorMsg = isForbidden 
+        ? 'Verification failed — please disable ad blocker for this site and try again'
+        : (result.reason || 'Try again');
+      showInlineError(btn, errorMsg, isForbidden); // Permanent for 403 errors
     }
   });
 }
@@ -845,6 +914,13 @@ function updateSortURL(sort) {
   window.history.replaceState(null, '', url.pathname + url.search + url.hash);
 }
 
+function updateSearchURL(query) {
+  const url = new URL(window.location.href);
+  if (!query) url.searchParams.delete('q');
+  else url.searchParams.set('q', query);
+  window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+}
+
 function setupArchiveToggle() {
   const btn = document.getElementById('toggle-archive-btn');
   if (!btn) return;
@@ -979,6 +1055,14 @@ function renderActiveFilterBadges() {
   if (activeFilters.trial) badges.push({ label: 'Trial', filter: 'trial' });
   if (activeFilters.paid) badges.push({ label: 'Paid', filter: 'paid' });
   if (activeFilters.lifetime) badges.push({ label: 'Lifetime', filter: 'lifetime' });
+  
+  // Add search query badge
+  const searchInput = document.getElementById('search-input');
+  const searchQuery = searchInput ? searchInput.value.trim() : '';
+  if (searchQuery) {
+    badges.push({ label: `Search: "${searchQuery}"`, filter: 'search' });
+  }
+  
   if (badges.length === 0) { container.innerHTML = ''; return; }
   container.innerHTML = badges.map(b => `
     <button type="button" class="active-filter-badge" data-filter="${b.filter}">
@@ -1021,7 +1105,10 @@ async function boot() {
     searchInput.addEventListener('input', () => {
       clearBtn.style.display = searchInput.value ? 'flex' : 'none';
       clearTimeout(searchTimeout);
-      searchTimeout = setTimeout(renderDeals, 150);
+      searchTimeout = setTimeout(() => {
+        updateSearchURL(searchInput.value.trim());
+        renderDeals();
+      }, 150);
     });
     clearBtn.addEventListener('click', () => {
       searchInput.value = '';
@@ -1029,8 +1116,18 @@ async function boot() {
       currentPage = 1;
       debug('[search] cleared, reset to page 1');
       updatePageURL(currentPage);
+      updateSearchURL('');
       renderDeals();
     });
+
+    // Restore search query from URL parameter
+    const params = new URLSearchParams(window.location.search);
+    const qFromURL = params.get('q');
+    if (qFromURL) {
+      searchInput.value = qFromURL;
+      clearBtn.style.display = 'flex';
+      debug(`[boot] Search query restored from URL: ${qFromURL}`);
+    }
   }
 
   setupSortSelect();
@@ -1042,87 +1139,11 @@ async function boot() {
   setupFilterChips();
 
   const params = new URLSearchParams(window.location.search);
-  const sortFromURL = params.get('sort');
-  if (sortFromURL && ['default', 'expiring', 'alphabetical', 'recommended'].includes(sortFromURL)) {
-    currentSort = sortFromURL;
-    const select = document.getElementById('sort-select');
-    if (select) select.value = currentSort;
-  }
-  const pageFromURL = parseInt(params.get('page') || '1', 10);
-  if (Number.isFinite(pageFromURL) && pageFromURL > 1) currentPage = pageFromURL;
-  debug(`[boot] URL params restored → page=${currentPage}, sort=${currentSort}`);
-
-  const catsFromURL = params.get('category');
-  if (catsFromURL) {
-    const cats = catsFromURL.split(',').map(c => c.trim()).filter(Boolean);
-    const valid = cats.filter(c => document.querySelector(`.cat-btn[data-cat="${c}"]`));
-    if (valid.length > 0) {
-      activeCategories = valid;
-    }
-  }
-  activeCategories.forEach(cat => {
-    const btn = document.querySelector(`.cat-btn[data-cat="${cat}"]`);
-    if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
-  });
-  if (activeCategories.length === 0) {
-    const allBtn = document.querySelector('.cat-btn[data-cat="all"]');
-    if (allBtn) { allBtn.classList.add('active'); allBtn.setAttribute('aria-selected', 'true'); }
-  }
-
-  if (params.get('recommended') === '1') {
-    activeFilters.recommended = true;
-    const chip = document.querySelector('.filter-chip[data-filter="recommended"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('spotlight') === '1') {
-    activeFilters.spotlight = true;
-    const chip = document.querySelector('.filter-chip[data-filter="spotlight"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('expiringSoon') === '1') {
-    activeFilters.expiringSoon = true;
-    const chip = document.querySelector('.filter-chip[data-filter="expiringSoon"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('noExpiry') === '1') {
-    activeFilters.noExpiry = true;
-    const chip = document.querySelector('.filter-chip[data-filter="noExpiry"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('hasCoupon') === '1') {
-    activeFilters.hasCoupon = true;
-    const chip = document.querySelector('.filter-chip[data-filter="hasCoupon"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('automatic') === '1') {
-    activeFilters.automatic = true;
-    const chip = document.querySelector('.filter-chip[data-filter="automatic"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('free') === '1') {
-    activeFilters.free = true;
-    const chip = document.querySelector('.filter-chip[data-filter="free"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('trial') === '1') {
-    activeFilters.trial = true;
-    const chip = document.querySelector('.filter-chip[data-filter="trial"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('paid') === '1') {
-    activeFilters.paid = true;
-    const chip = document.querySelector('.filter-chip[data-filter="paid"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
-  if (params.get('lifetime') === '1') {
-    activeFilters.lifetime = true;
-    const chip = document.querySelector('.filter-chip[data-filter="lifetime"]');
-    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
-  }
+  restoreAllParams(params);
 
   renderDeals();
 
-  const hasDealParams = params.toString() && [...params.keys()].some(k => ['category', 'recommended', 'spotlight', 'expiringSoon', 'noExpiry', 'hasCoupon', 'automatic', 'free', 'trial', 'paid', 'lifetime', 'page', 'sort'].includes(k));
+  const hasDealParams = params.toString() && [...params.keys()].some(k => ['category', 'recommended', 'spotlight', 'expiringSoon', 'noExpiry', 'hasCoupon', 'automatic', 'free', 'trial', 'paid', 'lifetime', 'page', 'sort', 'q'].includes(k));
   if (hasDealParams) {
     const dealsSection = document.getElementById('deals');
     if (dealsSection) { try { dealsSection.scrollIntoView({ behavior: 'smooth' }); } catch (_) {} }
@@ -1233,6 +1254,12 @@ const btn = e.target.closest('[data-deal-id]');
         if (activeCategories.length === 0 && allBtn) { allBtn.classList.add('active'); allBtn.setAttribute('aria-selected', 'true'); }
         updateCategoryURL(activeCategories);
         updateBreadcrumbJSONLD(activeCategories);
+      } else if (filter === 'search') {
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('clear-search-btn');
+        if (searchInput) { searchInput.value = ''; }
+        if (clearBtn) { clearBtn.style.display = 'none'; }
+        updateSearchURL('');
       } else {
         activeFilters[filter] = false;
         const chip = document.querySelector(`.filter-chip[data-filter="${filter}"]`);
@@ -1266,8 +1293,8 @@ function setupOverflowKeyboard() {
   });
 }
 
-function restoreStateFromURL() {
-  const params = new URLSearchParams(window.location.search);
+function restoreAllParams(params) {
+  // Restore sort
   const sortParam = params.get('sort');
   if (sortParam && ['default', 'expiring', 'alphabetical', 'recommended'].includes(sortParam)) {
     currentSort = sortParam;
@@ -1276,9 +1303,97 @@ function restoreStateFromURL() {
   }
   const select = document.getElementById('sort-select');
   if (select) select.value = currentSort;
+
+  // Restore page
   const pageParam = parseInt(params.get('page') || '1', 10);
   currentPage = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
-  debug(`[restore] page=${currentPage}, sort=${currentSort}`);
+
+  // Restore categories
+  const catsFromURL = params.get('category');
+  if (catsFromURL) {
+    const cats = catsFromURL.split(',').map(c => c.trim()).filter(Boolean);
+    const valid = cats.filter(c => document.querySelector(`.cat-btn[data-cat="${c}"]`));
+    if (valid.length > 0) {
+      activeCategories = valid;
+    }
+  }
+  activeCategories.forEach(cat => {
+    const btn = document.querySelector(`.cat-btn[data-cat="${cat}"]`);
+    if (btn) { btn.classList.add('active'); btn.setAttribute('aria-selected', 'true'); }
+  });
+  if (activeCategories.length === 0) {
+    const allBtn = document.querySelector('.cat-btn[data-cat="all"]');
+    if (allBtn) { allBtn.classList.add('active'); allBtn.setAttribute('aria-selected', 'true'); }
+  }
+
+  // Restore filters
+  if (params.get('recommended') === '1') {
+    activeFilters.recommended = true;
+    const chip = document.querySelector('.filter-chip[data-filter="recommended"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('spotlight') === '1') {
+    activeFilters.spotlight = true;
+    const chip = document.querySelector('.filter-chip[data-filter="spotlight"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('expiringSoon') === '1') {
+    activeFilters.expiringSoon = true;
+    const chip = document.querySelector('.filter-chip[data-filter="expiringSoon"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('noExpiry') === '1') {
+    activeFilters.noExpiry = true;
+    const chip = document.querySelector('.filter-chip[data-filter="noExpiry"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('hasCoupon') === '1') {
+    activeFilters.hasCoupon = true;
+    const chip = document.querySelector('.filter-chip[data-filter="hasCoupon"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('automatic') === '1') {
+    activeFilters.automatic = true;
+    const chip = document.querySelector('.filter-chip[data-filter="automatic"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('free') === '1') {
+    activeFilters.free = true;
+    const chip = document.querySelector('.filter-chip[data-filter="free"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('trial') === '1') {
+    activeFilters.trial = true;
+    const chip = document.querySelector('.filter-chip[data-filter="trial"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('paid') === '1') {
+    activeFilters.paid = true;
+    const chip = document.querySelector('.filter-chip[data-filter="paid"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  if (params.get('lifetime') === '1') {
+    activeFilters.lifetime = true;
+    const chip = document.querySelector('.filter-chip[data-filter="lifetime"]');
+    if (chip) { chip.classList.add('active'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+
+  // Restore search query
+  const qFromURL = params.get('q');
+  const searchInput = document.getElementById('search-input');
+  const clearBtn = document.getElementById('clear-search-btn');
+  if (qFromURL && searchInput) {
+    searchInput.value = qFromURL;
+    if (clearBtn) clearBtn.style.display = 'flex';
+    debug(`[restore] Search query restored from URL: ${qFromURL}`);
+  }
+
+  debug(`[restore] page=${currentPage}, sort=${currentSort}, categories=${activeCategories.join(',')}, q=${qFromURL || ''}`);
+}
+
+function restoreStateFromURL() {
+  const params = new URLSearchParams(window.location.search);
+  restoreAllParams(params);
 }
 
 window.addEventListener('click', (e) => {

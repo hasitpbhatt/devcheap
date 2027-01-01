@@ -66,3 +66,21 @@ claimBtn.addEventListener('click', () => {
 showClaimFeedback("Opening the provider's site in a new tab — you'll finish signup there. DevCheap never asks for card or payment details.");
 });
 }
+
+// Fetch correction count for this deal
+const correctionCountEl = document.getElementById('correction-count');
+const dealIdEl = document.querySelector('[data-deal-id]');
+if (correctionCountEl && dealIdEl) {
+  const dealId = dealIdEl.dataset.dealId;
+  if (dealId) {
+    fetch(`/api/corrections?deal_id=${encodeURIComponent(dealId)}`)
+      .then(res => res.json())
+      .then(data => {
+        if (data.count > 0) {
+          correctionCountEl.textContent = data.count;
+          correctionCountEl.style.display = 'inline';
+        }
+      })
+      .catch(() => {}); // Silently fail
+  }
+}

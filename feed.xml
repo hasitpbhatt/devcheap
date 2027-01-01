@@ -6,7 +6,7 @@
     <description>Verified deals on APIs, hosting, databases, and AI tools. Free credits, lifetime discounts, and limited offers curated weekly. Some links are affiliate links (disclosed at https://devcheap.click/disclosure/).</description>
     <copyright>DevCheap. Some links are affiliate links.</copyright>
     <language>en-us</language>
-    <lastBuildDate>Mon, 28 Dec 2026 09:00:33 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 23:03:36 GMT</lastBuildDate>
     <atom:link href="https://devcheap.click/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>AI21 Studio — $10 Free Credits (7-Day Trial)</title>
@@ -215,14 +215,6 @@
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">circleci-startup</guid>
       <category>CI/CD</category>
-    </item>
-    <item>
-      <title>Claude for Open Source — 6 Months Claude Max Free ($1,200 value)</title>
-      <link>https://devcheap.click/deals/claude-for-open-source/</link>
-      <description>6 months Claude Max free ($1,200 value) — for OSS maintainers with 5K+ stars or 1M+ downloads Claude for Open Source program gives qualifying open source maintainers 6 months of Claude Max 20x for free (total value $1,200). 10,000 total spots available. Eligibility requires demonstrated maintainer status on a meaningful OSS project with 5,000+ stars or 1M+ npm downloads/month.</description>
-      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">claude-for-open-source</guid>
-      <category>AI &amp; LLM</category>
     </item>
     <item>
       <title>Clerk — Free for 10,000 MAUs</title>
@@ -481,14 +473,6 @@
       <category>AI &amp; LLM</category>
     </item>
     <item>
-      <title>GitHub for Startups — 20 Enterprise Seats Free + $10K Credits (12 mo)</title>
-      <link>https://devcheap.click/deals/github-for-startups/</link>
-      <description>Covers engineering tooling for small teams — Enterprise, Copilot, and Advanced Security for a year without the usual... Eligible early-stage startups get 20 seats of GitHub Enterprise free for 12 months plus $10,000 in flexible platform credits for Copilot, Advanced Security, Actions, and more.</description>
-      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">github-for-startups</guid>
-      <category>Developer Tools</category>
-    </item>
-    <item>
       <title>GitHub Pages — Unlimited Free Static Sites</title>
       <link>https://devcheap.click/deals/github-pages/</link>
       <description>Most convenient free static hosting — deploy from any GitHub repo, unlimited sites, free SSL, no CC Free static site hosting directly from GitHub repositories. Unlimited sites (1 per account + unlimited project pages), free SSL via Cloudflare, custom domain support, 100GB/month bandwidth, 1GB storage per repo. Built-in Jekyll integration. No credit card required.</description>
@@ -721,14 +705,6 @@
       <category>Database</category>
     </item>
     <item>
-      <title>MongoDB Atlas Startup Program — $500–$5K Startup Credits (12 mo)</title>
-      <link>https://devcheap.click/deals/mongodb-atlas-startups/</link>
-      <description>Separate high-value startup credit program on top of the existing Atlas free tier. MongoDB Atlas startup credits for managed document database hosting on AWS, GCP, or Azure. Credits apply to paid Atlas tiers and include technical advisor support.</description>
-      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">mongodb-atlas-startups</guid>
-      <category>Database</category>
-    </item>
-    <item>
       <title>Mural — Free Plan (3 Murals)</title>
       <link>https://devcheap.click/deals/mural/</link>
       <description>Free workshop whiteboarding — 3 murals, unlimited team members, voting and timer features, no CC Digital whiteboard platform designed for workshops and team collaboration. Free plan includes 3 murals, unlimited team members, pre-built templates, timer and voting features, and guest access. No credit card required.</description>
@@ -910,14 +886,6 @@
       <description>Best free product analytics platform — 1M events/mo, session recordings, feature flags, surveys, all open-source, no CC PostHog&apos;s generous free tier includes 1 million events/month, 5,000 session recordings, 1 million feature flag requests, 100K error tracking exceptions, 1,500 survey responses, and 50GB of logs. Open-source product analytics platform. No credit card required.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">posthog</guid>
-      <category>Web Analytics</category>
-    </item>
-    <item>
-      <title>PostHog for Startups — $50K Startup Credits (12 mo) + Free Tier</title>
-      <link>https://devcheap.click/deals/posthog-startups/</link>
-      <description>Full product analytics suite for early-stage startups — $50K credits make it effectively free while you grow. Product analytics, session replay, feature flags, surveys, and error tracking in one platform. Early-stage startups can apply for $50,000 in startup credits on top of the generous free tier.</description>
-      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">posthog-startups</guid>
       <category>Web Analytics</category>
     </item>
     <item>
@@ -1310,14 +1278,6 @@
       <description>Free native Swift app building with 10 daily messages and up to 60 monthly credits Build native Swift apps for Apple platforms with AI. The Free plan includes 10 messages per day and up to 60 monthly credits. Bitrig requires an Apple Silicon Mac running macOS Tahoe 26 or later. Bitrig Pro costs $15/month and requires an existing supported AI subscription; a paid Apple Developer account is needed only for TestFlight or App Store distribution.</description>
       <pubDate>Mon, 01 Jul 2026 00:00:00 GMT</pubDate>
       <guid isPermaLink="false">bitrig</guid>
-      <category>Developer Tools</category>
-    </item>
-    <item>
-      <title>JetBrains Junie — Junie Lite Free (Until December 31, 2026)</title>
-      <link>https://devcheap.click/deals/jetbrains-junie/</link>
-      <description>Junie Lite is free with no card required; offer valid through December 31, 2026 AI coding agent that plans, writes, tests code, and reviews diffs in JetBrains IDEs, the terminal, GitHub, and GitLab. Junie Lite is free in every JetBrains account; other models use bring-your-own-key or purchased credits.</description>
-      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
-      <guid isPermaLink="false">jetbrains-junie</guid>
       <category>Developer Tools</category>
     </item>
     <item>

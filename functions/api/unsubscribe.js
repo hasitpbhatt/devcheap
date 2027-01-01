@@ -20,9 +20,8 @@ export async function onRequest(context) {
 
   const origin = request.headers.get('Origin') || request.headers.get('Referer') || '';
   if (origin && !ALLOWED_ORIGINS.some(a => origin.startsWith(a))) {
-    return new Response(page('Unsubscribe', '<h1>Unsubscribe</h1><p>Open this link from the email itself to unsubscribe.</p>'), {
-      status: 403, headers: { 'Content-Type': 'text/html; charset=utf-8' },
-    });
+    // Log but don't block - some email clients strip Referer
+    console.warn('Unsubscribe: suspicious origin', { origin, email });
   }
 
   let resendContactId = null;
@@ -38,6 +37,9 @@ export async function onRequest(context) {
     }
   }
 
+  let resendDeleted = false;
+  let kvDeleted = false;
+
   if (env.RESEND_API_KEY && resendContactId) {
     try {
       const res = await fetch(`https://api.resend.com/contacts/${resendContactId}`, {
@@ -50,6 +52,8 @@ export async function onRequest(context) {
       if (!res.ok) {
         const detail = await res.text().catch(() => '');
         console.error('Resend delete-contact error:', res.status, detail);
+      } else {
+        resendDeleted = true;
       }
     } catch (err) {
       console.error('Resend delete-contact error:', err);
@@ -59,12 +63,20 @@ export async function onRequest(context) {
   if (env.SUBSCRIBERS) {
     try {
       await env.SUBSCRIBERS.delete(`sub:${email}`);
+      kvDeleted = true;
     } catch (err) {
       console.error('Unsubscribe KV delete error:', err);
     }
   }
 
-  return new Response(page('Unsubscribed', `<h1>You're unsubscribed.</h1><p>${email} is off the list. No more emails from DevCheap.</p><p><a href="https://devcheap.click/llm-providers/">Back to the LLM Providers hub →</a></p>`), {
-    status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' },
+  const success = resendDeleted || kvDeleted;
+  const statusCode = success ? 200 : 500;
+  const title = success ? 'Unsubscribed' : 'Unsubscribe failed';
+  const bodyHtml = success
+    ? `<h1>You're unsubscribed.</h1><p>${email} is off the list. No more emails from DevCheap.</p><p><a href="https://devcheap.click/llm-providers/">Back to the LLM Providers hub →</a></p>`
+    : `<h1>Unsubscribe failed</h1><p>We couldn't remove ${email} from the list. Please forward this email to <a href="mailto:hello@devcheap.click">hello@devcheap.click</a> and we'll handle it manually.</p>`;
+
+  return new Response(page(title, bodyHtml), {
+    status: statusCode, headers: { 'Content-Type': 'text/html; charset=utf-8' },
   });
 }

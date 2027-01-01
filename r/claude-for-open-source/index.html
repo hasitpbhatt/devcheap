@@ -2,7 +2,6 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://claude.com/programs/open-source?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=claudeoss">
   <link rel="canonical" href="https://devcheap.click/deals/claude-for-open-source/">
   <title>Redirecting to Claude for Open Source — DevCheap</title>
   <meta name="robots" content="noindex, follow">
@@ -12,13 +11,24 @@
     a { color: #38bdf8; }
   </style>
   <script>
-    window.location.replace("https://claude.com/programs/open-source?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=claudeoss");
+    // Extract target URL from query parameter
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('target');
+    if (target) {
+      window.location.replace(target);
+    } else {
+      // Fallback to deal page
+      window.location.replace('/deals/claude-for-open-source/');
+    }
   </script>
 </head>
 <body>
   <div class="box">
     <p>Redirecting to <strong>Claude for Open Source</strong>…</p>
-    <p><a href="https://claude.com/programs/open-source?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=claudeoss">Click here if you are not redirected automatically.</a></p>
+    <p><a href="#" id="fallback-link">Click here if you are not redirected automatically.</a></p>
   </div>
+  <script>
+    document.getElementById('fallback-link').href = target || '/deals/claude-for-open-source/';
+  </script>
 </body>
 </html>

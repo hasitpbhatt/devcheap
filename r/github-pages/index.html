@@ -2,7 +2,6 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://pages.github.com/?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=githubpages">
   <link rel="canonical" href="https://devcheap.click/deals/github-pages/">
   <title>Redirecting to GitHub Pages — DevCheap</title>
   <meta name="robots" content="noindex, follow">
@@ -12,13 +11,24 @@
     a { color: #38bdf8; }
   </style>
   <script>
-    window.location.replace("https://pages.github.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=githubpages");
+    // Extract target URL from query parameter
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('target');
+    if (target) {
+      window.location.replace(target);
+    } else {
+      // Fallback to deal page
+      window.location.replace('/deals/github-pages/');
+    }
   </script>
 </head>
 <body>
   <div class="box">
     <p>Redirecting to <strong>GitHub Pages</strong>…</p>
-    <p><a href="https://pages.github.com/?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=githubpages">Click here if you are not redirected automatically.</a></p>
+    <p><a href="#" id="fallback-link">Click here if you are not redirected automatically.</a></p>
   </div>
+  <script>
+    document.getElementById('fallback-link').href = target || '/deals/github-pages/';
+  </script>
 </body>
 </html>

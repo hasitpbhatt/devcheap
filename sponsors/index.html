@@ -8,10 +8,10 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme:dark)">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)">
-  <title>Sponsor DevCheap — Reach 5,000+ Developers/Day | DevCheap</title>
-  <meta name="description" content="Sponsorship packages for DevCheap: category takeovers, Top Picks slots, newsletter mentions, LLM directory placement. Audience: developers choosing tools.">
+  <title>Sponsor DevCheap — Reach Developers Choosing Tools | DevCheap</title>
+  <meta name="description" content="Sponsorship packages for DevCheap: category takeovers, newsletter mentions, LLM directory placement. Audience: developers choosing tools.">
   <meta property="og:title" content="Sponsor DevCheap — Reach Developers Choosing Tools">
-  <meta property="og:description" content="Category takeovers, Top Picks slots, newsletter mentions. Audience: developers evaluating tools.">
+  <meta property="og:description" content="Category takeovers, newsletter mentions, LLM directory placement. Audience: developers evaluating tools.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://devcheap.click/sponsors/">
   <meta property="og:site_name" content="DevCheap">
@@ -88,7 +88,7 @@
 
       <section class="sp-section">
         <h2>Packages</h2>
-        <p>Every placement is marked "Sponsored." We never sell ratings, Top Picks rankings, or editorial voice.</p>
+        <p>Every placement is marked "Sponsored." We never sell ratings or editorial voice.</p>
         <div class="sp-grid">
           <article class="sp-card">
             <span class="sp-card-tag">Category</span>
@@ -101,18 +101,6 @@
               <li>UTM-tracked outbound links</li>
             </ul>
             <button class="sp-btn" data-package="category">Request this slot</button>
-          </article>
-          <article class="sp-card sp-card--featured">
-            <span class="sp-card-tag">Homepage</span>
-            <h3>Top Picks Slot</h3>
-            <div class="sp-price">$500<span class="sp-period">/month</span></div>
-            <ul>
-              <li>1 of 6 cards in the Top Picks strip</li>
-              <li>Above the fold on every homepage visit</li>
-              <li>"Sponsored" badge, gradient accent</li>
-              <li>Editorial veto: we say no if the deal isn't good</li>
-            </ul>
-            <button class="sp-btn" data-package="top-picks">Request this slot</button>
           </article>
           <article class="sp-card">
             <span class="sp-card-tag">Newsletter</span>
@@ -156,7 +144,7 @@
         <h2>What we don't sell</h2>
         <ul class="sp-grid" style="grid-template-columns:1fr;max-width:600px;">
           <li>❌ Ratings or ranking position</li>
-          <li>❌ Top Picks editorial selection (we choose the 6 best)</li>
+          <li>❌ Top Picks placement (editorial selection only)</li>
           <li>❌ "Verified" badges — those come from our verification process</li>
           <li>❌ Voice or copy changes — all copy is Sahil Bloom persona</li>
           <li>❌ Data access beyond what's public (/data/deals.jsonl, /llms.txt)</li>
@@ -172,6 +160,7 @@
             <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;color:var(--text);">Top Picks CTR</td><td style="padding:10px 12px;color:var(--text-secondary);">—</td><td style="padding:10px 12px;color:var(--text-secondary);">≥8%</td></tr>
             <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;color:var(--text);">Indexed pages</td><td style="padding:10px 12px;color:var(--text-secondary);">~450</td><td style="padding:10px 12px;color:var(--text-secondary);">≥250</td></tr>
             <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;color:var(--text);">Deal count</td><td style="padding:10px 12px;color:var(--text-secondary);">383</td><td style="padding:10px 12px;color:var(--text-secondary);">300+</td></tr>
+            <tr style="border-bottom:1px solid var(--border);"><td style="padding:10px 12px;color:var(--text);">Newsletter subscribers</td><td style="padding:10px 12px;color:var(--text-secondary);">0</td><td style="padding:10px 12px;color:var(--text-secondary);">1,000+</td></tr>
           </tbody>
         </table>
       </section>
@@ -198,6 +187,29 @@
       </div>
     </footer>
   </div>
+  <script src="/js/theme.js"></script>
+  <script>
+    document.querySelectorAll('.sp-btn[data-package]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pkg = btn.dataset.package;
+        const subjects = {
+          category: 'Sponsorship: Category Takeover',
+          newsletter: 'Sponsorship: Newsletter',
+          'llm-pin': 'Sponsorship: LLM Provider Pin',
+          stack: 'Sponsorship: Stack Builder'
+        };
+        const bodies = {
+          category: `Hi,\n\nI'd like to discuss a Category Takeover on DevCheap. Our tool is [name] in [category]. Budget $200/mo.\n\nThanks!`,
+          newsletter: `Hi,\n\nI'd like to sponsor the DevCheap newsletter. Our tool is [name]. Budget $100/issue.\n\nThanks!`,
+          'llm-pin': `Hi,\n\nI'd like to discuss an LLM Provider Pin on DevCheap. Our tool is [name]. Budget $300/mo.\n\nThanks!`,
+          stack: `Hi,\n\nI'd like to discuss a Stack Builder Default placement on DevCheap. Our tool is [name]. Budget $250/mo.\n\nThanks!`
+        };
+        const subject = encodeURIComponent(subjects[pkg] || 'Sponsorship inquiry');
+        const body = encodeURIComponent(bodies[pkg] || 'Hi, I\'d like to discuss sponsorship opportunities on DevCheap.\n\nThanks!');
+        window.location.href = `mailto:hi@devcheap.page?subject=${subject}&body=${body}`;
+      });
+    });
+  </script>
   <script src="/js/theme.js"></script>
 </body>
 </html>

@@ -47,7 +47,7 @@
   --border-hover: #a1a1a6;
   --text: #1d1d1f;
   --text-secondary: #6e6e73;
-  --text-tertiary: #86868b;
+  --text-tertiary: #5a5a5e;
   --accent: #0071e3;
   --accent-hover: #0066d6;
   --accent-glow: rgba(0, 113, 227, 0.06);
@@ -55,6 +55,12 @@
   --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
   --shadow-lg: 0 8px 30px rgba(0,0,0,0.08);
   --shadow-xl: 0 12px 48px rgba(0,0,0,0.1);
+
+  /* Semantic colors - light theme overrides for proper contrast */
+  --green: #1e8e3e;
+  --orange: #bf641c;
+  --purple: #8e3ab8;
+  --red: #d12610;
 }
 
 *, *::before, *::after {
@@ -670,6 +676,25 @@ body {
   margin-bottom: 8px;
   margin-right: 6px;
 }
+
+.deal-card-partner-indicator {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--purple);
+  background: rgba(191, 90, 242, 0.15);
+  border: 1px solid rgba(191, 90, 242, 0.3);
+  padding: 2px 8px;
+  border-radius: 980px;
+  margin-left: 6px;
+  white-space: nowrap;
+}
+
+.deal-card-btn-primary .deal-card-partner-indicator {
+  vertical-align: middle;
+}
+
 .deal-card-tag-gate-verified {
   color: var(--green);
   border-color: rgba(48, 209, 88, 0.3);
@@ -890,6 +915,15 @@ body {
   font-weight: 700;
   letter-spacing: -0.4px;
   color: var(--text);
+}
+
+.deal-card-title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.deal-card-title-link:hover {
+  text-decoration: underline;
 }
 
 .deal-card-cat {
@@ -1153,6 +1187,21 @@ body {
   font-family: inherit;
   opacity: 0.85;
 }
+
+.deal-card-btn:disabled,
+.deal-card-btn[disabled],
+.deal-card-btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.newsletter-submit:disabled,
+.newsletter-submit[disabled] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
 .deal-card-btn-auto:hover {
   border-color: var(--border);
   background: var(--bg-surface);
@@ -1169,6 +1218,65 @@ body {
   0% { transform: scale(1); }
   40% { transform: scale(1.08); }
   100% { transform: scale(1); }
+}
+
+/* ---- Active/pressed states ---- */
+.deal-card-btn-primary:active,
+.deal-card-btn-code:active,
+.deal-card-btn-details:active,
+.newsletter-submit:active,
+.sp-btn:active,
+.theme-btn:active,
+.cat-btn:active,
+.filter-chip:active,
+.report-toggle:active,
+.report-submit:active,
+.page-btn:active,
+.top-picks-card .deal-card-btn-primary:active,
+.sidebar-btn:active {
+  transform: scale(0.98);
+}
+
+/* ---- Focus-visible states ---- */
+.search-input:focus-visible,
+.newsletter-input:focus-visible,
+.deal-card-overflow:focus-visible,
+.sort-select:focus-visible,
+.cat-btn:focus-visible,
+.filter-chip:focus-visible,
+.report-toggle:focus-visible,
+.report-submit:focus-visible,
+.page-btn:focus-visible,
+.theme-btn:focus-visible,
+.sidebar-btn:focus-visible,
+.deal-card-btn-primary:focus-visible,
+.deal-card-btn-code:focus-visible,
+.deal-card-btn-details:focus-visible,
+.newsletter-submit:focus-visible,
+.sp-btn:focus-visible,
+.lpd-btn:focus-visible,
+.hub-chip:focus-visible,
+.hub-sort:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- Keyboard selected states ---- */
+.keyboard-selected {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* ---- Hit area expansion for small controls ---- */
+.theme-btn::after,
+.search-clear::after,
+.cat-btn::after,
+.filter-chip::after,
+.page-btn::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
 }
 
 /* ---- Empty state ---- */

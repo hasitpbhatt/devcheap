@@ -31,7 +31,7 @@ async function main() {
   // and isFeatured() in js/search.js. Active = Featured + Archived, and
   // Cataloged = Active + Not-live (retired / paused / unverified / expired).
   const isFeaturedDeal = (d) => isLiveDeal(d) && !d.requiresProgram
-    && (d.has_affiliate || (typeof d.rating === 'number' ? d.rating : 0) >= 8.0);
+    && (typeof d.rating === 'number' ? d.rating : 0) >= 8.0;
   const featuredDeals = liveDeals.filter(isFeaturedDeal);
   const archivedDeals = liveDeals.filter(d => !isFeaturedDeal(d));
   const notLiveDeals = deals.length - activeDeals;
@@ -67,7 +67,7 @@ async function main() {
     .join(', ');
   lines.push(`## Quick Stats`);
   lines.push(`- Active deals (status active, not expired): **${activeDeals}**`);
-  lines.push(`- Featured shortlist (homepage default grid; rating ≥ 8.0 or affiliate, excluding program-only deals): **${featuredDeals.length}**`);
+  lines.push(`- Featured shortlist (homepage default grid; rating ≥ 8.0, excluding program-only deals): **${featuredDeals.length}**`);
   lines.push(`- Archived deals (active but not shortlisted — still claimable): **${archivedDeals.length}**`);
   lines.push(`- Not-live cataloged entries (retired: ${retiredCount}, paused: ${pausedCount}, unverified: ${unverifiedCount}): **${notLiveDeals}**`);
   lines.push(`- Cataloged deals total (= featured + archived + not-live): **${totalDeals}**`);

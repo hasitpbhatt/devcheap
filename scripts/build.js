@@ -46,7 +46,6 @@ function catalogCounts(deals) {
 function isFeaturedDeal(deal) {
   if (!isLiveDeal(deal)) return false;
   if (deal.requiresProgram) return false;
-  if (deal.has_affiliate) return true;
   const r = typeof deal.rating === 'number' ? deal.rating : 0;
   return r >= FEATURED_RATING_MIN;
 }
@@ -93,6 +92,16 @@ function getDealOfferPrice(deal) {
 
 function generateFallbackFaqs(deal) {
   const faqs = [];
+
+  // Handle retired deals first
+  if (isRetiredDeal(deal)) {
+    faqs.push({
+      q: `Is ${deal.name} still available?`,
+      a: `No. This offer has been retired and is no longer available for new signups. The deal page remains for historical reference. See <a href="/alternatives/${deal.id}/">alternatives</a> for similar active offers.`
+    });
+    return faqs;
+  }
+
   const pricing = (deal.pricing || '').toLowerCase();
   const dealDesc = (deal.deal || '');
   const isFree = pricing === 'free';
@@ -233,7 +242,9 @@ function buildTrackedUrl(deal) {
     url.searchParams.set('utm_medium', UTM_MEDIUM);
     url.searchParams.set('utm_campaign', UTM_CAMPAIGN);
     url.searchParams.set('utm_content', deal.tracking_id || deal.id);
-    return url.toString();
+    const finalUrl = url.toString();
+    // Route through redirect page for consistent "leaving the site" signifier
+    return `https://devcheap.click/r/${deal.id}/?target=${encodeURIComponent(finalUrl)}`;
   } catch (e) {
     console.warn(`[build] Cannot parse ${targetUrl} as a URL; returning raw targetUrl.`);
     return targetUrl;
@@ -416,7 +427,7 @@ function renderEligibilityPanel(deal) {
   const chips = [];
   gates.forEach(b => chips.push(`<span class="eligibility-chip ${b.cls === 'deal-card-tag-gate-ok' ? 'eligibility-chip-ok' : 'eligibility-chip-warn'}">${escapeHtml(b.label)}</span>`));
   if (g.card === null || g.card === undefined) chips.push('<span class="eligibility-chip">Card requirement not confirmed</span>');
-  if (typeof g.ease_score === 'number') chips.push(`<span class="eligibility-chip">Ease score ${g.ease_score}/100</span>`);
+  if (typeof g.ease_score === 'number') chips.push(`<span class="eligibility-chip"><a href="/llm-providers/#ease-methodology" title="How Ease score works">Ease score ${g.ease_score}/100</a></span>`);
   const chipsHtml = chips.length ? `<div class="eligibility-chips">${chips.join('')}</div>` : '';
 
   const v = deal.verification || {};
@@ -483,13 +494,15 @@ function renderDealCard(deal, isNested = false) {
     // Mirror the detail-page sidebar: disabled "No longer available" badge.
     const claimBtn = isRetiredDeal(deal)
       ? `<span class="deal-card-btn deal-card-btn-primary" aria-disabled="true" title="${escapeHtml(deal.name)} is retired and no longer accepting signups">No longer available</span>`
-      : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>`;
+      : deal.has_affiliate
+        ? `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗ <span class="deal-card-partner-indicator" aria-label="Partner link">Partner link</span></a>`
+        : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>`;
     const detailsBtn = `<a href="${folderPrefix}${deal.id}/" class="deal-card-btn deal-card-btn-details" aria-label="View details for ${escapeHtml(deal.name)}">View details</a>`;
 
   return `
       <div class="deal-card">
         <div class="deal-card-header">
-          <h3 class="deal-card-title"><a href="${folderPrefix}${deal.id}/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">${escapeHtml(deal.name)}</a></h3>
+          <h3 class="deal-card-title"><a href="${folderPrefix}${deal.id}/" class="deal-card-title-link">${escapeHtml(deal.name)}</a></h3>
           <span class="deal-card-cat">${escapeHtml(deal.category)}</span>
         </div>
         <div class="deal-card-deal">${escapeHtml(sanitizeDealValue(deal.deal))}</div>
@@ -532,7 +545,7 @@ function renderTopPickCard(deal) {
           ${whyAndAccessHTML}
         </div>
         <div class="top-picks-card-footer">
-          <a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+          <a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="${deal.id}" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗${deal.has_affiliate ? ' <span class="deal-card-partner-indicator" aria-label="Partner link">Partner link</span>' : ''}</a>
           ${couponBtn}
           ${expiresHTML}
         </div>
@@ -884,7 +897,7 @@ async function generateAlternativePages(ROOT_DIR, deals) {
     const slug = altSlugs.get(deal.id);
     const catSlug = categorySlug(deal.category);
 
-    const intro = `Looking for ${escapeHtml(deal.name)} alternatives? We ranked ${alts.length} verified ${escapeHtml(deal.category)} options developers actually ship with — free tiers, startup credits, and pricing that won't surprise you at renewal.`;
+    const intro = `Looking for alternatives to ${escapeHtml(deal.name)}? We found ${alts.length} verified ${escapeHtml(deal.category)} options developers actually ship with — free tiers, startup credits, and pricing that won't surprise you at renewal.`;
     const metaDesc = `Best ${escapeHtml(deal.name)} alternatives in ${escapeHtml(deal.category)} (2026). ${alts.length} verified developer deals with free tiers, credits, and honest pricing.`;
     const title = `${escapeHtml(deal.name)} Alternatives — ${escapeHtml(deal.category)} Deals (2026) | DevCheap`;
 
@@ -1050,12 +1063,12 @@ async function generateRedirectPages(ROOT_DIR, deals) {
 
   const promises = deals.map(async (deal) => {
     if (!deal.url) return;
-    const trackedUrl = buildTrackedUrl(deal);
+    // The trackedUrl now includes the redirect page URL with target parameter
+    // We need a page that extracts the target and redirects to it
     const pageHtml = `<!DOCTYPE html>
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=${escapeHtml(trackedUrl)}">
   <link rel="canonical" href="https://devcheap.click/deals/${escapeHtml(deal.id)}/">
   <title>Redirecting to ${escapeHtml(deal.name)} — DevCheap</title>
   <meta name="robots" content="noindex, follow">
@@ -1065,14 +1078,25 @@ async function generateRedirectPages(ROOT_DIR, deals) {
     a { color: #38bdf8; }
   </style>
   <script>
-    window.location.replace(${JSON.stringify(trackedUrl)});
+    // Extract target URL from query parameter
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('target');
+    if (target) {
+      window.location.replace(target);
+    } else {
+      // Fallback to deal page
+      window.location.replace('/deals/${escapeHtml(deal.id)}/');
+    }
   </script>
 </head>
 <body>
   <div class="box">
     <p>Redirecting to <strong>${escapeHtml(deal.name)}</strong>…</p>
-    <p><a href="${escapeHtml(trackedUrl)}">Click here if you are not redirected automatically.</a></p>
+    <p><a href="#" id="fallback-link">Click here if you are not redirected automatically.</a></p>
   </div>
+  <script>
+    document.getElementById('fallback-link').href = target || '/deals/${escapeHtml(deal.id)}/';
+  </script>
 </body>
 </html>`;
     const dealDir = path.join(redirectsDir, deal.id);
@@ -1519,11 +1543,23 @@ async function generateSponsorsPage(ROOT_DIR, deals) {
   const template = await fs.readFile(templatePath, 'utf-8');
   const categories = [...new Set(deals.map(d => d.category))].sort();
 
+  // Get newsletter subscriber count
+  let newsletterCount = 0;
+  try {
+    const subscribersPath = path.join(ROOT_DIR, 'data', 'subscribers.json');
+    const subscribersData = await fs.readFile(subscribersPath, 'utf-8');
+    const subscribers = JSON.parse(subscribersData);
+    newsletterCount = Object.keys(subscribers).length;
+  } catch {
+    newsletterCount = 0;
+  }
+
   const html = template
     .replace('{{SESSIONS_DAY}}', '~100')
     .replace(/{{DEAL_COUNT}}/g, String(deals.length))
     .replace('{{CATEGORY_COUNT}}', String(categories.length))
-    .replace('{{LLM_PROVIDER_COUNT}}', String(LLM_PROVIDER_COUNT));
+    .replace('{{LLM_PROVIDER_COUNT}}', String(LLM_PROVIDER_COUNT))
+    .replace('{{NEWSLETTER_COUNT}}', String(newsletterCount));
 
   const outDir = path.join(ROOT_DIR, 'sponsors');
   await fs.mkdir(outDir, { recursive: true });
@@ -1558,6 +1594,30 @@ async function generateLlmProviderDetailPages(ROOT_DIR) {
     const cat = p.category || 'LLM';
     const catSlug = categorySlug(cat);
 
+    // Compute gate chips
+    const gates = p.gates || ['none'];
+    const gateChips = gates.length === 1 && gates[0] === 'none'
+      ? '<span class="lpd-gate gate-none">No gate</span>'
+      : gates.map(g => `<span class="lpd-gate">${escapeHtml(g)}</span>`).join('');
+
+    // Compute ease description
+    const ease = p.ease || 0;
+    let easeDescription;
+    if (ease >= 90) easeDescription = 'Zero-friction signup — email only, no card, no phone, no KYC.';
+    else if (ease >= 70) easeDescription = 'Low friction — minor gate (oauth or similar).';
+    else easeDescription = 'Higher friction — card, phone, or KYC required.';
+
+    // Compute status description
+    const status = p.status || 'active';
+    let statusDescription;
+    switch (status) {
+      case 'active': statusDescription = 'currently available'; break;
+      case 'beta': statusDescription = 'beta — may change'; break;
+      case 'warning': statusDescription = 'caveats apply'; break;
+      case 'retired': statusDescription = 'no longer recommended'; break;
+      default: statusDescription = 'active';
+    }
+
     const html = template
       .replace(/{{PROVIDER_NAME}}/g, escapeHtml(p.name))
       .replace(/{{PROVIDER_SLUG}}/g, escapeHtml(p.id))
@@ -1566,11 +1626,15 @@ async function generateLlmProviderDetailPages(ROOT_DIR) {
       .replace(/{{PROVIDER_FREE_TIER}}/g, escapeHtml(p.freeTier || '—'))
       .replace(/{{PROVIDER_RPM}}/g, escapeHtml(p.rpm || '—'))
       .replace(/{{PROVIDER_CONTEXT}}/g, escapeHtml(p.context || '—'))
-      .replace(/{{PROVIDER_GATES}}/g, escapeHtml((p.gates || ['none']).join(', ')))
+      .replace(/{{PROVIDER_GATES}}/g, escapeHtml(gates.join(', ')))
+      .replace(/{{PROVIDER_GATE_CHIPS}}/g, gateChips)
+      .replace(/{{PROVIDER_EASE_DESCRIPTION}}/g, easeDescription)
+      .replace(/{{PROVIDER_STATUS_DESCRIPTION}}/g, statusDescription)
       .replace(/{{PROVIDER_SIGNUP_URL}}/g, escapeHtml(p.signupUrl))
       .replace(/{{PROVIDER_DEAL_URL}}/g, `/deals/${escapeHtml(p.dealId)}/`)
       .replace(/{{PROVIDER_TYPE}}/g, escapeHtml(p.type || 'LLM'))
-      .replace(/{{PROVIDER_STATUS}}/g, escapeHtml(p.status || 'active'));
+      .replace(/{{PROVIDER_STATUS}}/g, escapeHtml(status))
+      .replace(/{{LLM_PROVIDER_COUNT}}/g, String(providers.length));
 
     const pageDir = path.join(detailDir, p.id);
     await fs.mkdir(pageDir, { recursive: true });
@@ -1697,31 +1761,14 @@ const categoryButtons = [
 
   // Top Picks: 6 hand-curated deals for the homepage hero strip.
   // Selection rules:
-  //   1. Fill slots with active, high-rated affiliate deals.
-  //   2. If fewer than 6 affiliate deals qualify, top up with highest-rated non-affiliate.
-  //   3. Cap at 6.
+  //   1. Pick the highest-rated featured deals (rating >= 8.0, not program-only).
+  //   2. Cap at 6.
   const TOP_PICKS_LIMIT = 6;
   const isActive = (deal) => !deal.expires || new Date(deal.expires).getTime() >= Date.now();
-  const topPicksPicks = [];
-  const topPicksUsed = new Set();
-  const affiliatePool = featuredDeals
-    .filter(d => d.has_affiliate && isActive(d) && !topPicksUsed.has(d.id))
-    .sort((a, b) => (b.rating || 0) - (a.rating || 0));
-  for (const d of affiliatePool) {
-    if (topPicksPicks.length >= TOP_PICKS_LIMIT) break;
-    topPicksPicks.push(d);
-    topPicksUsed.add(d.id);
-  }
-  if (topPicksPicks.length < TOP_PICKS_LIMIT) {
-    const topupPool = featuredDeals
-      .filter(d => isActive(d) && !topPicksUsed.has(d.id))
-      .sort((a, b) => (b.rating || 0) - (a.rating || 0));
-    for (const d of topupPool) {
-      if (topPicksPicks.length >= TOP_PICKS_LIMIT) break;
-      topPicksPicks.push(d);
-      topPicksUsed.add(d.id);
-    }
-  }
+  const topPicksPicks = featuredDeals
+    .filter(d => isActive(d))
+    .sort((a, b) => (b.rating || 0) - (a.rating || 0))
+    .slice(0, TOP_PICKS_LIMIT);
   const topPicksCards = topPicksPicks.map(d => renderTopPickCard(d)).join('\n');
   if (indexHtml.includes('{{TOP_PICKS}}')) {
     indexHtml = indexHtml.replace('{{TOP_PICKS}}', () => topPicksCards);
@@ -1800,7 +1847,9 @@ console.log('✅ Main index.html updated.');
     const trackedUrl = buildTrackedUrl(deal);
     const claimButton = isRetiredDeal(deal)
       ? `<span class="sidebar-btn sidebar-btn-disabled" aria-label="${escapeHtml(deal.name)} is retired and no longer accepting signups">No longer available</span>`
-      : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" id="claim-offer-btn" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)">Go to offer ↗</a>`;
+      : deal.has_affiliate
+        ? `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" id="claim-offer-btn" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)">Go to offer ↗ <span class="deal-card-partner-indicator" aria-label="Partner link">Partner link</span></a>`
+        : `<a href="${trackedUrl}" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" id="claim-offer-btn" aria-label="Go to the ${escapeHtml(deal.name)} offer (external site, opens in a new tab)">Go to offer ↗</a>`;
 
     const isPromoAutomatic = deal.code ? (deal.code.toLowerCase().includes('automatic') || deal.code.toLowerCase().includes('link')) : false;
     const hasCode = typeof deal.code === 'string' && deal.code.trim() !== '';
@@ -1819,12 +1868,13 @@ console.log('✅ Main index.html updated.');
     }
     const relatedHtml = related.map(r => renderDealCard(r, true)).join('\n');
 
+    const categorySlugForUrl = categorySlug(deal.category);
     const breadcrumbJson = {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://devcheap.click/" },
-        { "@type": "ListItem", "position": 2, "name": deal.category, "item": `https://devcheap.click/?category=${encodeURIComponent(deal.category.toLowerCase())}` },
+        { "@type": "ListItem", "position": 2, "name": deal.category, "item": `https://devcheap.click/category/${categorySlugForUrl}/` },
         { "@type": "ListItem", "position": 3, "name": deal.name, "item": `https://devcheap.click/deals/${deal.id}/` }
       ]
     };
@@ -1869,7 +1919,7 @@ const productJson = {
       .replace(/{{DEAL_DESC_ENCODED}}/g, dealDescEncoded)
       .replace(/{{DEAL_WHY}}/g, escapeHtml(deal.why || ''))
       .replace(/{{DEAL_CATEGORY}}/g, escapeHtml(deal.category))
-      .replace(/{{DEAL_CATEGORY_SLUG}}/g, escapeHtml(deal.category.toLowerCase()))
+      .replace(/{{DEAL_CATEGORY_SLUG}}/g, escapeHtml(categorySlug(deal.category)))
       .replace(/{{DEAL_CATEGORY_ENCODED}}/g, encodeURIComponent(deal.category.toLowerCase()))
       .replace(/{{DEAL_BADGES}}/g, badgesRow)
       .replace(/{{DEAL_RATING}}/g, typeof deal.rating === 'number' ? `<a href="/rating-rubric/" title="How we rate deals, 1-10" aria-label="Rated ${deal.rating.toFixed(1)} out of 10. How we rate deals">${deal.rating.toFixed(1)}/10 ★</a>` : 'Not rated')

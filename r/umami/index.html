@@ -2,7 +2,6 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://umami.is/?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=umami">
   <link rel="canonical" href="https://devcheap.click/deals/umami/">
   <title>Redirecting to Umami — DevCheap</title>
   <meta name="robots" content="noindex, follow">
@@ -12,13 +11,24 @@
     a { color: #38bdf8; }
   </style>
   <script>
-    window.location.replace("https://umami.is/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=umami");
+    // Extract target URL from query parameter
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('target');
+    if (target) {
+      window.location.replace(target);
+    } else {
+      // Fallback to deal page
+      window.location.replace('/deals/umami/');
+    }
   </script>
 </head>
 <body>
   <div class="box">
     <p>Redirecting to <strong>Umami</strong>…</p>
-    <p><a href="https://umami.is/?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=umami">Click here if you are not redirected automatically.</a></p>
+    <p><a href="#" id="fallback-link">Click here if you are not redirected automatically.</a></p>
   </div>
+  <script>
+    document.getElementById('fallback-link').href = target || '/deals/umami/';
+  </script>
 </body>
 </html>

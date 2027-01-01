@@ -14,7 +14,7 @@ const deals = read('data/deals.jsonl').split('\n').filter(Boolean).map(l => JSON
 const isLive = (d) => (!d.status || d.status === 'active')
   && (!d.expires || new Date(d.expires).getTime() >= Date.now());
 const isFeatured = (d) => isLive(d) && !d.requiresProgram
-  && (d.has_affiliate || (typeof d.rating === 'number' ? d.rating : 0) >= 8.0);
+  && (typeof d.rating === 'number' ? d.rating : 0) >= 8.0;
 const counts = {
   total: deals.length,
   active: deals.filter(isLive).length,
@@ -61,7 +61,7 @@ describe('catalog math (one definition, everywhere)', () => {
 
   it('llms.txt publishes the same featured/archived/active/total numbers', () => {
     const llms = read('llms.txt');
-    expect(llms).toContain(`Featured shortlist (homepage default grid; rating ≥ 8.0 or affiliate, excluding program-only deals): **${counts.featured}**`);
+    expect(llms).toContain(`Featured shortlist (homepage default grid; rating ≥ 8.0, excluding program-only deals): **${counts.featured}**`);
     expect(llms).toContain(`Archived deals (active but not shortlisted — still claimable): **${counts.archived}**`);
     expect(llms).toContain(`Active deals (status active, not expired): **${counts.active}**`);
     expect(llms).toContain(`Cataloged deals total (= featured + archived + not-live): **${counts.total}**`);

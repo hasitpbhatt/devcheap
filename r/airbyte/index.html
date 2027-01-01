@@ -2,7 +2,6 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://airbyte.com/?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=airbyte">
   <link rel="canonical" href="https://devcheap.click/deals/airbyte/">
   <title>Redirecting to Airbyte — DevCheap</title>
   <meta name="robots" content="noindex, follow">
@@ -12,13 +11,24 @@
     a { color: #38bdf8; }
   </style>
   <script>
-    window.location.replace("https://airbyte.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=airbyte");
+    // Extract target URL from query parameter
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('target');
+    if (target) {
+      window.location.replace(target);
+    } else {
+      // Fallback to deal page
+      window.location.replace('/deals/airbyte/');
+    }
   </script>
 </head>
 <body>
   <div class="box">
     <p>Redirecting to <strong>Airbyte</strong>…</p>
-    <p><a href="https://airbyte.com/?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=airbyte">Click here if you are not redirected automatically.</a></p>
+    <p><a href="#" id="fallback-link">Click here if you are not redirected automatically.</a></p>
   </div>
+  <script>
+    document.getElementById('fallback-link').href = target || '/deals/airbyte/';
+  </script>
 </body>
 </html>

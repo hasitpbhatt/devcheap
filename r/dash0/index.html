@@ -2,7 +2,6 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://www.dash0.com/?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=dash0">
   <link rel="canonical" href="https://devcheap.click/deals/dash0/">
   <title>Redirecting to Dash0 — DevCheap</title>
   <meta name="robots" content="noindex, follow">
@@ -12,13 +11,24 @@
     a { color: #38bdf8; }
   </style>
   <script>
-    window.location.replace("https://www.dash0.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=dash0");
+    // Extract target URL from query parameter
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('target');
+    if (target) {
+      window.location.replace(target);
+    } else {
+      // Fallback to deal page
+      window.location.replace('/deals/dash0/');
+    }
   </script>
 </head>
 <body>
   <div class="box">
     <p>Redirecting to <strong>Dash0</strong>…</p>
-    <p><a href="https://www.dash0.com/?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=dash0">Click here if you are not redirected automatically.</a></p>
+    <p><a href="#" id="fallback-link">Click here if you are not redirected automatically.</a></p>
   </div>
+  <script>
+    document.getElementById('fallback-link').href = target || '/deals/dash0/';
+  </script>
 </body>
 </html>

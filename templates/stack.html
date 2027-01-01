@@ -82,6 +82,12 @@
         <div class="nav-links">
           <a href="/#deals" class="nav-link">All Deals</a>
           <a href="/llm-providers/" class="nav-link">LLM Providers</a>
+          <a href="/rating-rubric/" class="nav-link">Rating Rubric</a>
+          <a href="/transparency/" class="nav-link">Transparency</a>
+          <a href="/archive" class="nav-link">Archive</a>
+          <a href="/how-verification-works/" class="nav-link">How verification works</a>
+          <a href="/sponsors/" class="nav-link">Sponsors</a>
+          <a href="/startup-programs/" class="nav-link">Startup Programs</a>
           <a href="/stack/" class="nav-link" aria-current="page">Stack Builder</a>
           <a href="/#newsletter" class="nav-link">Newsletter</a>
           <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
@@ -132,6 +138,7 @@
           <a href="/#deals" class="stack-btn stack-btn-ghost">Browse all deals instead</a>
         </div>
       </form>
+      <div id="keyboard-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
       <div id="stack-loading" class="stack-loading">Loading catalog…</div>
 
@@ -163,8 +170,10 @@
         </div>
       </div>
     </footer>
+    <p class="footer-hint" aria-hidden="true">Press <kbd>?</kbd> for keyboard shortcuts</p>
   </div>
   <script src="/js/stack.js"></script>
+  <script src="/js/keyboard.js"></script>
   <script src="/js/theme.js"></script>
 </body>
 </html>

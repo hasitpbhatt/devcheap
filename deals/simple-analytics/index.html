@@ -472,7 +472,7 @@
       "@type": "ListItem",
       "position": 2,
       "name": "Web Analytics",
-      "item": "https://devcheap.click/?category=web%20analytics"
+      "item": "https://devcheap.click/category/web-analytics/"
     },
     {
       "@type": "ListItem",
@@ -490,7 +490,7 @@
   "name": "Simple Analytics",
   "description": "Privacy-friendly analytics with a free 30-day proof of concept so you can run it alongside GA4 on real traffic before committing.",
   "image": "https://devcheap.click/images/og-image.svg",
-  "dateModified": "2026-12-26",
+  "dateModified": "2026-12-28",
   "offers": {
     "@type": "Offer",
     "price": "0",
@@ -525,14 +525,6 @@
   ]
 }
 </script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QV2CZSZP4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9QV2CZSZP4');
-</script>
   <script type="module" src="../../js/webmcp.js"></script>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7046934020222763"
@@ -547,7 +539,13 @@
         </a>
         <div class="nav-links">
           <a href="../../#deals" class="nav-link">All Deals</a>
+          <a href="../../rating-rubric/" class="nav-link">Rating Rubric</a>
+          <a href="../../transparency/" class="nav-link">Transparency</a>
+          <a href="../../archive" class="nav-link">Archive</a>
           <a href="../../how-verification-works/" class="nav-link">How verification works</a>
+          <a href="../../sponsors/" class="nav-link">Sponsors</a>
+          <a href="../../startup-programs/" class="nav-link">Startup Programs</a>
+          <a href="../../stack/" class="nav-link">Stack Builder</a>
           <a href="../../#newsletter" class="nav-link">Newsletter</a>
           <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
             <svg class="icon icon-moon" width="18" height="18" style="display:none"><use href="/images/icons.svg#icon-moon"/></svg>
@@ -561,7 +559,7 @@
       <div class="breadcrumb">
         <a href="../../">Home</a>
         <span class="sep">/</span>
-        <a href="../../?category=web analytics">Web Analytics</a>
+        <a href="../../category/web-analytics">Web Analytics</a>
         <span class="sep">/</span>
         <span>Simple Analytics</span>
       </div>
@@ -598,7 +596,7 @@
           <div class="sidebar-box">
             <h2 class="sidebar-action-title">Get this Deal</h2>
             
-            <a href="https://www.simpleanalytics.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=simpleanalytics" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" id="claim-offer-btn" aria-label="Go to the Simple Analytics offer (external site, opens in a new tab)">Go to offer ↗</a>
+            <a href="https://devcheap.click/r/simple-analytics/?target=https%3A%2F%2Fwww.simpleanalytics.com%2F%3Futm_source%3Ddevcheap.click%26utm_medium%3Dwebsite%26utm_campaign%3Ddeal_click%26utm_content%3Dsimpleanalytics" target="_blank" rel="noopener noreferrer" class="sidebar-btn sidebar-btn-primary" id="claim-offer-btn" aria-label="Go to the Simple Analytics offer (external site, opens in a new tab)">Go to offer ↗</a>
             <span class="sidebar-btn sidebar-btn-secondary sidebar-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Simple Analytics — the discount applies automatically">No code needed — applies via the offer link</span>
             <p id="claim-feedback" class="claim-feedback" role="status" aria-live="polite" hidden></p>
             <p class="claim-safety">&ldquo;Go to offer&rdquo; opens the provider&rsquo;s site in a new tab. You&rsquo;ll finish signup there &mdash; DevCheap never asks for card or payment details.</p>
@@ -629,6 +627,7 @@
             </div>
             <div class="report-box">
               <button type="button" id="report-deal-toggle" class="report-toggle" aria-expanded="false" aria-controls="report-deal-panel">Report an issue with this deal</button>
+              <span id="correction-count" class="correction-count" aria-label="Number of corrections reported for this deal">0</span>
               <div id="report-deal-panel" class="report-panel" hidden>
                 <form id="report-deal-form" data-deal-id="simple-analytics">
                   <label class="report-field">What looks wrong?
@@ -695,12 +694,12 @@
       </div>
 
       <section class="related-section">
-        <h2 class="related-title">Other Web Analytics Deals</h2>
+        <h2 class="related-title">More Web Analytics Deals</h2>
         <div class="deals-grid">
           
       <div class="deal-card">
         <div class="deal-card-header">
-          <h3 class="deal-card-title"><a href="../amplitude-startups/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">Amplitude for Startups</a></h3>
+          <h3 class="deal-card-title"><a href="../amplitude-startups/" class="deal-card-title-link">Amplitude for Startups</a></h3>
           <span class="deal-card-cat">Web Analytics</span>
         </div>
         <div class="deal-card-deal">1 Year Free Growth Plan ($36K Value)</div>
@@ -709,7 +708,7 @@
         <p class="deal-card-desc">Amplitude Growth plan free for 1 year for qualifying startups. Includes product analytics, behavioral cohorts, real-time dashboards, user paths, and experimentation tools. Single application gives $36K/year value.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-program deal-card-tag-program-startup">Requires startup status</span><span class="deal-card-tag">analytics</span><span class="deal-card-tag">product</span><span class="deal-card-tag">startup</span><span class="deal-card-tag">behavioral</span><span class="deal-card-tag">cohorts</span><span class="deal-card-tag">startup-only</span><span class="deal-card-tag">recommended</span><span class="deal-card-expires">Expires 2027-07-09</span></div>
         <div class="deal-card-footer">
-            <a href="https://amplitude.com/startups?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=amplitudestartups" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="amplitude-startups" aria-label="Go to the Amplitude for Startups offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+            <a href="https://devcheap.click/r/amplitude-startups/?target=https%3A%2F%2Famplitude.com%2Fstartups%3Futm_source%3Ddevcheap.click%26utm_medium%3Dwebsite%26utm_campaign%3Ddeal_click%26utm_content%3Damplitudestartups" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="amplitude-startups" aria-label="Go to the Amplitude for Startups offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Amplitude for Startups — the discount applies automatically">No code needed</span>
           <a href="../amplitude-startups/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Amplitude for Startups">View details</a>
         </div>
@@ -717,7 +716,7 @@
 
       <div class="deal-card">
         <div class="deal-card-header">
-          <h3 class="deal-card-title"><a href="../fathom/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">Fathom Analytics</a></h3>
+          <h3 class="deal-card-title"><a href="../fathom/" class="deal-card-title-link">Fathom Analytics</a></h3>
           <span class="deal-card-cat">Web Analytics</span>
         </div>
         <div class="deal-card-deal">7-Day Trial, Then From $15/mo</div>
@@ -726,7 +725,7 @@
         <p class="deal-card-desc">Privacy-first, cookie-free analytics with a 7-day free trial and plans from $15/month. No cookie banner needed because nothing personal is collected.</p>
         <div class="deal-card-tags"><span class="deal-card-tag">analytics</span><span class="deal-card-tag">privacy</span><span class="deal-card-tag">gdpr</span></div>
         <div class="deal-card-footer">
-            <a href="https://usefathom.com/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=fathom" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="fathom" aria-label="Go to the Fathom Analytics offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+            <a href="https://devcheap.click/r/fathom/?target=https%3A%2F%2Fusefathom.com%2F%3Futm_source%3Ddevcheap.click%26utm_medium%3Dwebsite%26utm_campaign%3Ddeal_click%26utm_content%3Dfathom" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="fathom" aria-label="Go to the Fathom Analytics offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Fathom Analytics — the discount applies automatically">No code needed</span>
           <a href="../fathom/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Fathom Analytics">View details</a>
         </div>
@@ -734,7 +733,7 @@
 
       <div class="deal-card">
         <div class="deal-card-header">
-          <h3 class="deal-card-title"><a href="../matomo-cloud/" style="color:inherit; text-decoration:none; hover:text-decoration:underline;">Matomo Cloud</a></h3>
+          <h3 class="deal-card-title"><a href="../matomo-cloud/" class="deal-card-title-link">Matomo Cloud</a></h3>
           <span class="deal-card-cat">Web Analytics</span>
         </div>
         <div class="deal-card-deal">21-Day Trial + Free Self-Hosted</div>
@@ -743,7 +742,7 @@
         <p class="deal-card-desc">The leading open-source analytics platform. Take a 21-day cloud trial with no credit card, or self-host it free forever with full data ownership.</p>
         <div class="deal-card-tags"><span class="deal-card-tag-gate deal-card-tag-gate-ok">No credit card</span><span class="deal-card-tag">analytics</span><span class="deal-card-tag">privacy</span><span class="deal-card-tag">open-source</span><span class="deal-card-tag">gdpr</span><span class="deal-card-tag">no-credit-card</span></div>
         <div class="deal-card-footer">
-            <a href="https://matomo.org/?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=matomocloud" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="matomo-cloud" aria-label="Go to the Matomo Cloud offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
+            <a href="https://devcheap.click/r/matomo-cloud/?target=https%3A%2F%2Fmatomo.org%2F%3Futm_source%3Ddevcheap.click%26utm_medium%3Dwebsite%26utm_campaign%3Ddeal_click%26utm_content%3Dmatomocloud" target="_blank" rel="noopener noreferrer" class="deal-card-btn deal-card-btn-primary" data-deal-id="matomo-cloud" aria-label="Go to the Matomo Cloud offer (external site, opens in a new tab)" title="Opens the provider's site in a new tab">Go to offer ↗</a>
           <span class="deal-card-btn deal-card-btn-code deal-card-btn-auto" title="No code needed — the discount applies automatically via the offer link" aria-label="No code needed for Matomo Cloud — the discount applies automatically">No code needed</span>
           <a href="../matomo-cloud/" class="deal-card-btn deal-card-btn-details" aria-label="View details for Matomo Cloud">View details</a>
         </div>

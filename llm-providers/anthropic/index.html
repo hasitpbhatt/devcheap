@@ -101,9 +101,7 @@
           <span class="lpd-stat"><strong>trial</strong>Status</span>
         </div>
         <div class="lpd-gates">
-          {{#each PROVIDER_GATES}}
-          <span class="lpd-gate {{#eq this 'none'}}lp-gate--none{{/eq}}">{{this}}</span>
-          {{/each}}
+          <span class="lpd-gate">cloudflare</span><span class="lpd-gate">captcha</span>
         </div>
       </div>
 
@@ -111,12 +109,12 @@
         <div>
           <div class="lpd-card">
             <h2>Free tier details</h2>
-            <p>~$5 one-time + startup $1K–100K at — requests/min. Context window: 200K. {{#if (gt PROVIDER_EASE 90)}}Zero-friction signup — email only, no card, no phone, no KYC.{{else if (gt PROVIDER_EASE 70)}}Low friction — minor gate (oauth or similar).{{else}}Higher friction — card, phone, or KYC required.{{/if}}</p>
+            <p>~$5 one-time + startup $1K–100K at — requests/min. Context window: 200K. Low friction — minor gate (oauth or similar).</p>
           </div>
 
           <div class="lpd-card" style="margin-top:24px;">
             <h2>Where it fits</h2>
-            <p>Category: LLM. Type: LLM. Status: trial ({{#if (eq PROVIDER_STATUS 'active')}}currently available{{else if (eq PROVIDER_STATUS 'beta')}}beta — may change{{else if (eq PROVIDER_STATUS 'warning')}}caveats apply{{else if (eq PROVIDER_STATUS 'retired')}}no longer recommended{{else}}active{{/if}}). Gates: cloudflare, captcha.</p>
+            <p>Category: LLM. Type: LLM. Status: active. Gates: cloudflare, captcha.</p>
           </div>
         </div>
 
@@ -134,7 +132,7 @@
             <div class="lpd-meta">
               <div class="lpd-meta-item">
                 <span class="lpd-meta-label">Ease score</span>
-                <span class="lpd-meta-value">70/100</span>
+                <span class="lpd-meta-value"><a href="/llm-providers/#ease-methodology" title="How Ease score works">70/100</a></span>
               </div>
               <div class="lpd-meta-item">
                 <span class="lpd-meta-label">Free tier</span>
@@ -161,7 +159,7 @@
 
           <div class="lpd-card" style="margin-top:24px;">
             <h2>Compare</h2>
-            <p>See how Anthropic ranks against 167 other providers.</p>
+            <p>See how Anthropic ranks against 181 other providers.</p>
             <a class="lpd-btn lpd-btn-ghost" href="/llm-providers/" style="width:100%;justify-content:center;">View full directory →</a>
           </div>
         </aside>

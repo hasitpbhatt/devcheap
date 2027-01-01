@@ -14,6 +14,17 @@ global.window = dom.window;
 global.navigator = dom.window.navigator;
 global.localStorage = dom.window.localStorage;
 
+dom.window.matchMedia = (query) => ({
+  matches: false,
+  media: query,
+  onchange: null,
+  addListener: () => {},
+  removeListener: () => {},
+  addEventListener: () => {},
+  removeEventListener: () => {},
+  dispatchEvent: () => {},
+});
+
 dom.window.requestAnimationFrame = (cb) => setTimeout(cb, 16);
 global.requestAnimationFrame = dom.window.requestAnimationFrame;
 

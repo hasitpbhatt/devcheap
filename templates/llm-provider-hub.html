@@ -152,6 +152,13 @@
         <div class="nav-links">
           <a href="/#deals" class="nav-link">All Deals</a>
           <a href="/llm-providers/" class="nav-link">LLM Providers</a>
+          <a href="/rating-rubric/" class="nav-link">Rating Rubric</a>
+          <a href="/transparency/" class="nav-link">Transparency</a>
+          <a href="/archive" class="nav-link">Archive</a>
+          <a href="/how-verification-works/" class="nav-link">How verification works</a>
+          <a href="/sponsors/" class="nav-link">Sponsors</a>
+          <a href="/startup-programs/" class="nav-link">Startup Programs</a>
+          <a href="/stack/" class="nav-link">Stack Builder</a>
           <a href="/#newsletter" class="nav-link">Newsletter</a>
           <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
             <svg class="icon icon-moon" width="18" height="18" style="display:none"><use href="/images/icons.svg#icon-moon"/></svg>
@@ -190,7 +197,7 @@
           {{HUB_SKIP_GATE_CTA}}
       </div>
 
-      <div class="hub-legend">
+      <div class="hub-legend" id="ease-methodology">
         <strong>How to read this table.</strong> Every provider gets an <strong>Ease score (0–100)</strong> — how much signup friction stands between you and your first API call. 100 means email signup and an instant key in our catalog; check account and verification gates. Lower scores mean a gate stands between you and a working key:
         <strong>Card</strong> (billing required), <strong>Phone</strong> (SMS verify), <strong>KYC</strong> (real-name auth), <strong>Captcha</strong> / <strong>Cloudflare</strong> (bot challenge), <strong>OAuth</strong> (provider account sign-in).
         Free-tier notes and rate-limit guidance (RPM = requests/min, RPD = requests/day) come from provider docs; check current limits before shipping.
@@ -204,6 +211,7 @@
           <svg class="icon icon-search" width="16" height="16"><use href="/images/icons.svg#icon-search"/></svg>
           <input id="hub-search-input" type="text" placeholder="Search providers, e.g. Groq, OpenRouter, no card gate…" aria-label="Search providers" autocomplete="off">
         </div>
+        <div id="keyboard-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
         <div class="hub-filters" id="hub-type-filters">
           <button type="button" class="hub-chip" data-filter="type" data-value="all" aria-pressed="true">All types</button>
           <button type="button" class="hub-chip" data-filter="type" data-value="LLM" aria-pressed="false">LLM</button>
@@ -363,6 +371,7 @@
         </div>
       </div>
     </footer>
+    <p class="footer-hint" aria-hidden="true">Press <kbd>?</kbd> for keyboard shortcuts</p>
   </div>
 
   <script id="hub-data" type="application/json">{{HUB_DATA_JSON}}</script>
@@ -622,5 +631,6 @@
       }
     })();
   </script>
+  <script src="/js/keyboard.js"></script>
 </body>
 </html>

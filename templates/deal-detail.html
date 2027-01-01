@@ -460,14 +460,6 @@
 {{BREADCRUMB_JSONLD}}
 {{PRODUCT_JSONLD}}
 {{DEAL_FAQ_JSONLD}}
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QV2CZSZP4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-9QV2CZSZP4');
-</script>
   <script type="module" src="../../js/webmcp.js"></script>
   <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7046934020222763"
@@ -482,7 +474,13 @@
         </a>
         <div class="nav-links">
           <a href="../../#deals" class="nav-link">All Deals</a>
+          <a href="../../rating-rubric/" class="nav-link">Rating Rubric</a>
+          <a href="../../transparency/" class="nav-link">Transparency</a>
+          <a href="../../archive" class="nav-link">Archive</a>
           <a href="../../how-verification-works/" class="nav-link">How verification works</a>
+          <a href="../../sponsors/" class="nav-link">Sponsors</a>
+          <a href="../../startup-programs/" class="nav-link">Startup Programs</a>
+          <a href="../../stack/" class="nav-link">Stack Builder</a>
           <a href="../../#newsletter" class="nav-link">Newsletter</a>
           <button type="button" id="theme-toggle" class="theme-btn" title="Toggle theme" aria-label="Toggle theme">
             <svg class="icon icon-moon" width="18" height="18" style="display:none"><use href="/images/icons.svg#icon-moon"/></svg>
@@ -496,7 +494,7 @@
       <div class="breadcrumb">
         <a href="../../">Home</a>
         <span class="sep">/</span>
-        <a href="../../?category={{DEAL_CATEGORY_SLUG}}">{{DEAL_CATEGORY}}</a>
+        <a href="../../category/{{DEAL_CATEGORY_SLUG}}">{{DEAL_CATEGORY}}</a>
         <span class="sep">/</span>
         <span>{{DEAL_NAME}}</span>
       </div>
@@ -564,6 +562,7 @@
             </div>
             <div class="report-box">
               <button type="button" id="report-deal-toggle" class="report-toggle" aria-expanded="false" aria-controls="report-deal-panel">Report an issue with this deal</button>
+              <span id="correction-count" class="correction-count" aria-label="Number of corrections reported for this deal">0</span>
               <div id="report-deal-panel" class="report-panel" hidden>
                 <form id="report-deal-form" data-deal-id="{{DEAL_ID}}">
                   <label class="report-field">What looks wrong?
@@ -615,7 +614,7 @@
       </div>
 
       <section class="related-section">
-        <h2 class="related-title">Other {{DEAL_CATEGORY}} Deals</h2>
+        <h2 class="related-title">More {{DEAL_CATEGORY}} Deals</h2>
         <div class="deals-grid">
           {{RELATED_DEALS}}
       {{LLM_HUB_LINK}}

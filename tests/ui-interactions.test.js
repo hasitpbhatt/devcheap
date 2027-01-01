@@ -33,9 +33,12 @@ describe('setupTheme', () => {
     document.documentElement.setAttribute('data-theme', 'dark');
   });
 
-  it('initializes with dark mode by default', () => {
+  it('initializes with system mode by default (resolves to light in test env)', () => {
     freshSetupTheme();
-    expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    // Default is 'system', which resolves to light in test env (matchMedia returns false)
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    // localStorage is not set until user clicks; default is 'system'
+    expect(localStorage.getItem('theme') === null || localStorage.getItem('theme') === 'system').toBe(true);
   });
 
   it('restores theme from localStorage', () => {
@@ -47,31 +50,43 @@ describe('setupTheme', () => {
   it('toggles theme on button click', () => {
     freshSetupTheme();
     const btn = document.getElementById('theme-toggle');
-    btn.click();
-    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
+    // Initial state is 'system', first click -> dark
     btn.click();
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark');
+    btn.click(); // dark -> light
+    expect(document.documentElement.getAttribute('data-theme')).toBe('light');
   });
 
   it('persists theme preference to localStorage', () => {
     freshSetupTheme();
     const btn = document.getElementById('theme-toggle');
-    btn.click();
-    expect(localStorage.getItem('theme')).toBe('light');
-    btn.click();
+    // Initial state is 'system'
+    btn.click(); // system -> dark
     expect(localStorage.getItem('theme')).toBe('dark');
+    btn.click(); // dark -> light
+    expect(localStorage.getItem('theme')).toBe('light');
+    btn.click(); // light -> system
+    expect(localStorage.getItem('theme')).toBe('system');
   });
 
-it('shows dark icon in dark mode and light icon in light mode', () => {
-  freshSetupTheme();
-  const darkIcon = document.querySelector('.icon-sun');
-  const lightIcon = document.querySelector('.icon-moon');
-  expect(window.getComputedStyle(darkIcon).display).not.toBe('none');
-  expect(window.getComputedStyle(lightIcon).display).toBe('none');
-  document.getElementById('theme-toggle').click();
-  expect(window.getComputedStyle(darkIcon).display).toBe('none');
-  expect(window.getComputedStyle(lightIcon).display).not.toBe('none');
-});
+  it('shows system indicator in system mode, dark icon in dark mode, light icon in light mode', () => {
+    freshSetupTheme();
+    const systemIcon = document.querySelector('.icon-monitor');
+    const darkIcon = document.querySelector('.icon-sun');
+    const lightIcon = document.querySelector('.icon-moon');
+    // Initial state is 'system'
+    expect(window.getComputedStyle(systemIcon).display).not.toBe('none');
+    expect(window.getComputedStyle(darkIcon).display).toBe('none');
+    expect(window.getComputedStyle(lightIcon).display).toBe('none');
+    document.getElementById('theme-toggle').click(); // system -> dark
+    expect(window.getComputedStyle(systemIcon).display).toBe('none');
+    expect(window.getComputedStyle(darkIcon).display).not.toBe('none');
+    expect(window.getComputedStyle(lightIcon).display).toBe('none');
+    document.getElementById('theme-toggle').click(); // dark -> light
+    expect(window.getComputedStyle(systemIcon).display).toBe('none');
+    expect(window.getComputedStyle(darkIcon).display).toBe('none');
+    expect(window.getComputedStyle(lightIcon).display).not.toBe('none');
+  });
 });
 
 describe('Category filtering', () => {

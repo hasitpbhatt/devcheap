@@ -2,7 +2,6 @@
 <html lang="en-US">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://that.promo/ccode-free-plan?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=ccode-free-plan">
   <link rel="canonical" href="https://devcheap.click/deals/ccode-free-plan/">
   <title>Redirecting to CCode Free Plan — DevCheap</title>
   <meta name="robots" content="noindex, follow">
@@ -12,13 +11,24 @@
     a { color: #38bdf8; }
   </style>
   <script>
-    window.location.replace("https://that.promo/ccode-free-plan?utm_source=devcheap.click&utm_medium=website&utm_campaign=deal_click&utm_content=ccode-free-plan");
+    // Extract target URL from query parameter
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get('target');
+    if (target) {
+      window.location.replace(target);
+    } else {
+      // Fallback to deal page
+      window.location.replace('/deals/ccode-free-plan/');
+    }
   </script>
 </head>
 <body>
   <div class="box">
     <p>Redirecting to <strong>CCode Free Plan</strong>…</p>
-    <p><a href="https://that.promo/ccode-free-plan?utm_source=devcheap.click&amp;utm_medium=website&amp;utm_campaign=deal_click&amp;utm_content=ccode-free-plan">Click here if you are not redirected automatically.</a></p>
+    <p><a href="#" id="fallback-link">Click here if you are not redirected automatically.</a></p>
   </div>
+  <script>
+    document.getElementById('fallback-link').href = target || '/deals/ccode-free-plan/';
+  </script>
 </body>
 </html>
